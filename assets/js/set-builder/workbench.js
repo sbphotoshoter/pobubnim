@@ -105,6 +105,7 @@ const SetBuilderWorkbench=(function createWorkbench(C,R){
    if(a.dir!=="out"||b.dir!=="in"||a.domain!==b.domain)conflicts.push("Направление или домен несовместимы");
    if(!a.protocol||!b.protocol)unknown.push("Не указан протокол");
    else if(!C.standards.protocolSame(a.protocol,b.protocol,a.domain))conflicts.push("Разные протоколы: нужен активный преобразователь");
+   else if(a.domain!=="mechanical"&&C.standards.equal("protocol",a.protocol,b.protocol)===false)unknown.push("Общее семейство протокола, но разные версии; сверить режим и полосу");
    if(!a.connector||!b.connector)unknown.push("Не указаны разъёмы");
    if(!["radio","mechanical"].includes(a.domain)){
     if(!l.cable||!l.endA||!l.endB||!l.cableProtocol)unknown.push("Не подтверждены кабель, оба конца и протокол");
@@ -157,7 +158,7 @@ const SetBuilderWorkbench=(function createWorkbench(C,R){
  function suggest(g,from,to){
   const a=g.devices.find(d=>d.id===from),b=g.devices.find(d=>d.id===to);if(!a||!b||from===to)return [];
   const busy=new Set(g.links.flatMap(l=>[l.from+":"+l.out,l.to+":"+l.in]));
-  return a.ports.filter(p=>p.dir==="out"&&!busy.has(from+":"+p.id)).flatMap(p=>b.ports.filter(q=>q.dir==="in"&&q.domain===p.domain&&p.protocol&&C.standards.protocolSame(p.protocol,q.protocol,p.domain)&&!busy.has(to+":"+q.id)).map(q=>({out:p.id,in:q.id,domain:p.domain,connectorA:p.connector,connectorB:q.connector,protocol:p.protocol,formats:p.formats.filter(f=>q.formats.includes(f))})));
+  return a.ports.filter(p=>p.dir==="out"&&!busy.has(from+":"+p.id)).flatMap(p=>b.ports.filter(q=>q.dir==="in"&&q.domain===p.domain&&p.protocol&&C.standards.protocolSame(p.protocol,q.protocol,p.domain)&&(p.domain!=="mechanical"||C.standards.portSame(p,q))&&!busy.has(to+":"+q.id)).map(q=>({out:p.id,in:q.id,domain:p.domain,connectorA:p.connector,connectorB:q.connector,protocol:p.protocol,formats:p.formats.filter(f=>q.formats.includes(f))})));
  }
  return {blank,validate,fromCatalog,custom,port,link,removeDevice,removePort,check,suggest,domains};
 })(typeof SetBuilderCatalog!=="undefined"?SetBuilderCatalog:require('./catalog.js'),typeof SetBuilderRouting!=="undefined"?SetBuilderRouting:require('./routing.js'));
