@@ -781,11 +781,47 @@ const SetBuilderCatalog=(function catalogAPI(models){
       "audioOut": [
         "XLR"
       ],
-      "phantomRequired": 48
+      "phantomRequired": 48,
+      "phantomCurrentmA": 2,
+      "massKg": 0.076
     },
-    "notes": "Требует фантомного питания 48 В.",
-    "checked": "2026-12-08",
-    "status": "partial"
+    "notes": "Требуется фантомное питание P48, проверить кабель и канал записи.",
+    "checked": "2026-12-09",
+    "status": "partial",
+    "fieldSources": {
+      "audioOut": {
+        "url": "https://rode.com/en-gb/products/ntg5",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "phantomRequired": {
+        "url": "https://rode.com/en-gb/products/ntg5",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "phantomCurrentmA": {
+        "url": "https://rode.com/en-gb/products/ntg5",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "massKg": {
+        "url": "https://rode.com/en-gb/products/ntg5",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "ports": [
+      {
+        "id": "xlr-out",
+        "dir": "out",
+        "domain": "audio",
+        "connector": "XLR3",
+        "protocol": "analog audio",
+        "source": "https://rode.com/en-gb/products/ntg5",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      }
+    ]
   },
   {
     "id": "zoom-f6",
@@ -2466,7 +2502,8 @@ const SetBuilderCatalog=(function catalogAPI(models){
         "1080p30",
         "1080p50",
         "1080p60"
-      ]
+      ],
+      "battery": "NP-F"
     },
     "notes": "Форматы внесены как подтверждённое подмножество; дробные частоты и режимы сверяются отдельно. Питание: разъём, полярность и ток проверяются по конкретному источнику.",
     "checked": "2026-12-09",
@@ -2533,6 +2570,11 @@ const SetBuilderCatalog=(function catalogAPI(models){
         "date": "2026-12-09"
       },
       "formats": {
+        "url": "https://www.hollyland.com/product/cosmo-c1",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "battery": {
         "url": "https://www.hollyland.com/product/cosmo-c1",
         "kind": "manufacturer",
         "date": "2026-12-09"
@@ -2640,6 +2682,18 @@ const SetBuilderCatalog=(function catalogAPI(models){
         "sourceKind": "manufacturer",
         "checked": "2026-12-09",
         "formatsComplete": false
+      },
+      {
+        "id": "battery",
+        "dir": "in",
+        "domain": "power",
+        "connector": "NP-F",
+        "protocol": "DC",
+        "minV": null,
+        "maxV": null,
+        "source": "https://www.hollyland.com/product/cosmo-c1",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
       }
     ]
   },
@@ -3329,7 +3383,8 @@ const SetBuilderCatalog=(function catalogAPI(models){
         "1080p30",
         "1080p50",
         "1080p60"
-      ]
+      ],
+      "battery": "NP-F"
     },
     "notes": "Форматы внесены как подтверждённое подмножество; дробные частоты и режимы сверяются отдельно. Питание: разъём, полярность и ток проверяются по конкретному источнику.",
     "checked": "2026-12-09",
@@ -3396,6 +3451,11 @@ const SetBuilderCatalog=(function catalogAPI(models){
         "date": "2026-12-09"
       },
       "formats": {
+        "url": "https://www.hollyland.com/product/cosmo-c1",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "battery": {
         "url": "https://www.hollyland.com/product/cosmo-c1",
         "kind": "manufacturer",
         "date": "2026-12-09"
@@ -3500,6 +3560,18 @@ const SetBuilderCatalog=(function catalogAPI(models){
         "domain": "radio",
         "connector": "Hollyland cosmo-c1",
         "protocol": "Hollyland cosmo-c1",
+        "source": "https://www.hollyland.com/product/cosmo-c1",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "battery",
+        "dir": "in",
+        "domain": "power",
+        "connector": "NP-F",
+        "protocol": "DC",
+        "minV": null,
+        "maxV": null,
         "source": "https://www.hollyland.com/product/cosmo-c1",
         "sourceKind": "manufacturer",
         "checked": "2026-12-09"
@@ -4483,11 +4555,113 @@ const SetBuilderCatalog=(function catalogAPI(models){
       "phantomOptions": [
         24,
         48
+      ],
+      "battery": "AA",
+      "batteryCount": 2,
+      "recordModes": [
+        "WAV 32-bit float"
+      ],
+      "media": [
+        "microSDHC",
+        "microSDXC"
       ]
     },
-    "notes": "Частичный паспорт. Проверить остальные параметры и точную ревизию по документации.",
-    "checked": "2026-12-08",
-    "status": "partial"
+    "notes": "Фантомное питание настраивается на канале, не отдельный кабель питания микрофона.",
+    "checked": "2026-12-09",
+    "status": "partial",
+    "fieldSources": {
+      "audioIn": {
+        "url": "https://zoomcorp.com/manuals/f3-en/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "audioInputCount": {
+        "url": "https://zoomcorp.com/manuals/f3-en/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "phantomOptions": {
+        "url": "https://zoomcorp.com/manuals/f3-en/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "battery": {
+        "url": "https://zoomcorp.com/manuals/f3-en/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "batteryCount": {
+        "url": "https://zoomcorp.com/manuals/f3-en/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "recordModes": {
+        "url": "https://zoomcorp.com/manuals/f3-en/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "media": {
+        "url": "https://zoomcorp.com/manuals/f3-en/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "ports": [
+      {
+        "id": "xlr-in-1",
+        "dir": "in",
+        "domain": "audio",
+        "connector": "XLR3",
+        "protocol": "analog audio",
+        "source": "https://zoomcorp.com/manuals/f3-en/",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "xlr-in-2",
+        "dir": "in",
+        "domain": "audio",
+        "connector": "XLR3",
+        "protocol": "analog audio",
+        "source": "https://zoomcorp.com/manuals/f3-en/",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "headphones",
+        "dir": "out",
+        "domain": "audio",
+        "connector": "3.5 mm TRS",
+        "protocol": "analog audio",
+        "source": "https://zoomcorp.com/manuals/f3-en/",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "battery",
+        "dir": "in",
+        "domain": "power",
+        "connector": "AA pack",
+        "protocol": "DC",
+        "minV": null,
+        "maxV": null,
+        "source": "https://zoomcorp.com/manuals/f3-en/",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "usb-power",
+        "dir": "in",
+        "domain": "power",
+        "connector": "USB-C",
+        "protocol": "DC",
+        "minV": 5,
+        "maxV": 5,
+        "source": "https://zoomcorp.com/manuals/f3-en/",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      }
+    ]
   },
   {
     "id": "zoom-f8n-pro",
@@ -6891,6 +7065,942 @@ const SetBuilderCatalog=(function catalogAPI(models){
         "checked": "2026-12-09"
       }
     ]
+  },
+  {
+    "id": "blackmagic-pyxis-6k-ef",
+    "type": "camera",
+    "name": "Blackmagic PYXIS 6K EF",
+    "spec": {
+      "mount": "EF",
+      "coverage": "Full Frame",
+      "sensorResolution": [
+        6048,
+        4032
+      ],
+      "videoOut": [
+        "SDI"
+      ],
+      "videoOutputCount": 1,
+      "videoMax": "2160p60",
+      "audioIn": [
+        "Mini XLR",
+        "3.5mm"
+      ],
+      "battery": "BP-U",
+      "media": [
+        "CFexpress Type B",
+        "USB-C SSD"
+      ],
+      "mediaSlots": 2,
+      "recordModes": [
+        "Blackmagic RAW",
+        "H.264 proxy"
+      ],
+      "control": [
+        "USB PTP",
+        "Ethernet"
+      ],
+      "powerInput": [
+        "BP-U",
+        "External 18V DC supply"
+      ]
+    },
+    "fieldSources": {
+      "mount": {
+        "url": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "coverage": {
+        "url": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "sensorResolution": {
+        "url": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoOut": {
+        "url": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoOutputCount": {
+        "url": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoMax": {
+        "url": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "audioIn": {
+        "url": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "battery": {
+        "url": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "media": {
+        "url": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "mediaSlots": {
+        "url": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "recordModes": {
+        "url": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "control": {
+        "url": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "powerInput": {
+        "url": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "source": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+    "status": "partial",
+    "checked": "2026-12-09",
+    "notes": "Отдельная версия байонета. Потребление и допустимый диапазон внешнего питания требуют проверки именно 6K; номинал блока питания не равен потреблению.",
+    "ports": [
+      {
+        "id": "sdi-out",
+        "dir": "out",
+        "domain": "video",
+        "connector": "BNC",
+        "protocol": "SDI",
+        "formats": [
+          "1080p23.98",
+          "1080p24",
+          "1080p25",
+          "1080p29.97",
+          "1080p30",
+          "1080p50",
+          "1080p59.94",
+          "1080p60",
+          "2160p25",
+          "2160p50",
+          "2160p60"
+        ],
+        "formatsComplete": false,
+        "source": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "mini-xlr",
+        "dir": "in",
+        "domain": "audio",
+        "connector": "Mini XLR",
+        "protocol": "analog audio",
+        "source": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "mic-in",
+        "dir": "in",
+        "domain": "audio",
+        "connector": "3.5 mm TRS",
+        "protocol": "analog audio",
+        "source": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "headphones",
+        "dir": "out",
+        "domain": "audio",
+        "connector": "3.5 mm TRS",
+        "protocol": "analog audio",
+        "source": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "battery",
+        "dir": "in",
+        "domain": "power",
+        "connector": "BP-U",
+        "protocol": "DC",
+        "minV": null,
+        "maxV": null,
+        "source": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "dc-in",
+        "dir": "in",
+        "domain": "power",
+        "connector": "2-pin Lemo compatible",
+        "protocol": "DC",
+        "minV": null,
+        "maxV": null,
+        "source": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "usb-media",
+        "dir": "out",
+        "domain": "data",
+        "connector": "USB-C",
+        "protocol": "USB",
+        "source": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "viewfinder",
+        "dir": "out",
+        "domain": "video",
+        "connector": "USB-C locking",
+        "protocol": "Blackmagic viewfinder USB-C",
+        "source": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "lens",
+        "dir": "out",
+        "domain": "mechanical",
+        "connector": "EF",
+        "protocol": "EF",
+        "source": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      }
+    ]
+  },
+  {
+    "id": "blackmagic-pyxis-6k-pl",
+    "type": "camera",
+    "name": "Blackmagic PYXIS 6K PL",
+    "spec": {
+      "mount": "PL",
+      "coverage": "Full Frame",
+      "sensorResolution": [
+        6048,
+        4032
+      ],
+      "videoOut": [
+        "SDI"
+      ],
+      "videoOutputCount": 1,
+      "videoMax": "2160p60",
+      "audioIn": [
+        "Mini XLR",
+        "3.5mm"
+      ],
+      "battery": "BP-U",
+      "media": [
+        "CFexpress Type B",
+        "USB-C SSD"
+      ],
+      "mediaSlots": 2,
+      "recordModes": [
+        "Blackmagic RAW",
+        "H.264 proxy"
+      ],
+      "control": [
+        "USB PTP",
+        "Ethernet"
+      ],
+      "powerInput": [
+        "BP-U",
+        "External 18V DC supply"
+      ]
+    },
+    "fieldSources": {
+      "mount": {
+        "url": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "coverage": {
+        "url": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "sensorResolution": {
+        "url": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoOut": {
+        "url": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoOutputCount": {
+        "url": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoMax": {
+        "url": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "audioIn": {
+        "url": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "battery": {
+        "url": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "media": {
+        "url": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "mediaSlots": {
+        "url": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "recordModes": {
+        "url": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "control": {
+        "url": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "powerInput": {
+        "url": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "source": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+    "status": "partial",
+    "checked": "2026-12-09",
+    "notes": "Отдельная версия байонета. Потребление и допустимый диапазон внешнего питания требуют проверки именно 6K; номинал блока питания не равен потреблению.",
+    "ports": [
+      {
+        "id": "sdi-out",
+        "dir": "out",
+        "domain": "video",
+        "connector": "BNC",
+        "protocol": "SDI",
+        "formats": [
+          "1080p23.98",
+          "1080p24",
+          "1080p25",
+          "1080p29.97",
+          "1080p30",
+          "1080p50",
+          "1080p59.94",
+          "1080p60",
+          "2160p25",
+          "2160p50",
+          "2160p60"
+        ],
+        "formatsComplete": false,
+        "source": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "mini-xlr",
+        "dir": "in",
+        "domain": "audio",
+        "connector": "Mini XLR",
+        "protocol": "analog audio",
+        "source": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "mic-in",
+        "dir": "in",
+        "domain": "audio",
+        "connector": "3.5 mm TRS",
+        "protocol": "analog audio",
+        "source": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "headphones",
+        "dir": "out",
+        "domain": "audio",
+        "connector": "3.5 mm TRS",
+        "protocol": "analog audio",
+        "source": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "battery",
+        "dir": "in",
+        "domain": "power",
+        "connector": "BP-U",
+        "protocol": "DC",
+        "minV": null,
+        "maxV": null,
+        "source": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "dc-in",
+        "dir": "in",
+        "domain": "power",
+        "connector": "2-pin Lemo compatible",
+        "protocol": "DC",
+        "minV": null,
+        "maxV": null,
+        "source": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "usb-media",
+        "dir": "out",
+        "domain": "data",
+        "connector": "USB-C",
+        "protocol": "USB",
+        "source": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "viewfinder",
+        "dir": "out",
+        "domain": "video",
+        "connector": "USB-C locking",
+        "protocol": "Blackmagic viewfinder USB-C",
+        "source": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "lens",
+        "dir": "out",
+        "domain": "mechanical",
+        "connector": "PL",
+        "protocol": "PL",
+        "source": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      }
+    ]
+  },
+  {
+    "id": "blackmagic-pyxis-6k-l",
+    "type": "camera",
+    "name": "Blackmagic PYXIS 6K L",
+    "spec": {
+      "mount": "L",
+      "coverage": "Full Frame",
+      "sensorResolution": [
+        6048,
+        4032
+      ],
+      "videoOut": [
+        "SDI"
+      ],
+      "videoOutputCount": 1,
+      "videoMax": "2160p60",
+      "audioIn": [
+        "Mini XLR",
+        "3.5mm"
+      ],
+      "battery": "BP-U",
+      "media": [
+        "CFexpress Type B",
+        "USB-C SSD"
+      ],
+      "mediaSlots": 2,
+      "recordModes": [
+        "Blackmagic RAW",
+        "H.264 proxy"
+      ],
+      "control": [
+        "USB PTP",
+        "Ethernet"
+      ],
+      "powerInput": [
+        "BP-U",
+        "External 18V DC supply"
+      ]
+    },
+    "fieldSources": {
+      "mount": {
+        "url": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "coverage": {
+        "url": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "sensorResolution": {
+        "url": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoOut": {
+        "url": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoOutputCount": {
+        "url": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoMax": {
+        "url": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "audioIn": {
+        "url": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "battery": {
+        "url": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "media": {
+        "url": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "mediaSlots": {
+        "url": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "recordModes": {
+        "url": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "control": {
+        "url": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "powerInput": {
+        "url": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "source": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+    "status": "partial",
+    "checked": "2026-12-09",
+    "notes": "Отдельная версия байонета. Потребление и допустимый диапазон внешнего питания требуют проверки именно 6K; номинал блока питания не равен потреблению.",
+    "ports": [
+      {
+        "id": "sdi-out",
+        "dir": "out",
+        "domain": "video",
+        "connector": "BNC",
+        "protocol": "SDI",
+        "formats": [
+          "1080p23.98",
+          "1080p24",
+          "1080p25",
+          "1080p29.97",
+          "1080p30",
+          "1080p50",
+          "1080p59.94",
+          "1080p60",
+          "2160p25",
+          "2160p50",
+          "2160p60"
+        ],
+        "formatsComplete": false,
+        "source": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "mini-xlr",
+        "dir": "in",
+        "domain": "audio",
+        "connector": "Mini XLR",
+        "protocol": "analog audio",
+        "source": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "mic-in",
+        "dir": "in",
+        "domain": "audio",
+        "connector": "3.5 mm TRS",
+        "protocol": "analog audio",
+        "source": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "headphones",
+        "dir": "out",
+        "domain": "audio",
+        "connector": "3.5 mm TRS",
+        "protocol": "analog audio",
+        "source": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "battery",
+        "dir": "in",
+        "domain": "power",
+        "connector": "BP-U",
+        "protocol": "DC",
+        "minV": null,
+        "maxV": null,
+        "source": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "dc-in",
+        "dir": "in",
+        "domain": "power",
+        "connector": "2-pin Lemo compatible",
+        "protocol": "DC",
+        "minV": null,
+        "maxV": null,
+        "source": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "usb-media",
+        "dir": "out",
+        "domain": "data",
+        "connector": "USB-C",
+        "protocol": "USB",
+        "source": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "viewfinder",
+        "dir": "out",
+        "domain": "video",
+        "connector": "USB-C locking",
+        "protocol": "Blackmagic viewfinder USB-C",
+        "source": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "lens",
+        "dir": "out",
+        "domain": "mechanical",
+        "connector": "L",
+        "protocol": "L",
+        "source": "https://www.blackmagicdesign.com/products/blackmagicpyxis/techspecs",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      }
+    ]
+  },
+  {
+    "id": "amaran-100x-s",
+    "type": "lamp",
+    "name": "amaran 100x S",
+    "spec": {
+      "lightType": "Bi-color LED",
+      "wattsMax": 113,
+      "cctRangeK": [
+        2700,
+        6500
+      ],
+      "control": [
+        "Manual",
+        "Sidus Link"
+      ],
+      "environment": "−10…40 °C",
+      "modifierMount": "Bowens",
+      "powerInput": [
+        "48V DC XLR via compatible power supply"
+      ]
+    },
+    "fieldSources": {
+      "lightType": {
+        "url": "https://help.aputure.com/en/amaran-100xs-200xs/technical-specifications-photometrics",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "wattsMax": {
+        "url": "https://help.aputure.com/en/amaran-100xs-200xs/technical-specifications-photometrics",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "cctRangeK": {
+        "url": "https://help.aputure.com/en/amaran-100xs-200xs/technical-specifications-photometrics",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "control": {
+        "url": "https://help.aputure.com/en/amaran-100xs-200xs/technical-specifications-photometrics",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "environment": {
+        "url": "https://help.aputure.com/en/amaran-100xs-200xs/technical-specifications-photometrics",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "modifierMount": {
+        "url": "https://help.aputure.com/en/amaran-100ds-200ds/battery-power",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "powerInput": {
+        "url": "https://help.aputure.com/en/amaran-100ds-200ds/battery-power",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "source": "https://help.aputure.com/en/amaran-100ds-200ds/battery-power",
+    "status": "partial",
+    "checked": "2026-12-09",
+    "notes": "Питание только через подтверждённый блок/решение; распиновка и ток не подтверждены.",
+    "ports": [
+      {
+        "id": "modifier",
+        "dir": "out",
+        "domain": "mechanical",
+        "connector": "Bowens",
+        "protocol": "Bowens",
+        "source": "https://help.aputure.com/en/amaran-100ds-200ds/battery-power",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "dc-in",
+        "dir": "in",
+        "domain": "power",
+        "connector": "48V DC XLR",
+        "protocol": "DC",
+        "minV": 48,
+        "maxV": 48,
+        "source": "https://help.aputure.com/en/amaran-100ds-200ds/battery-power",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      }
+    ]
+  },
+  {
+    "id": "amaran-200x-s",
+    "type": "lamp",
+    "name": "amaran 200x S",
+    "spec": {
+      "lightType": "Bi-color LED",
+      "wattsMax": 229,
+      "cctRangeK": [
+        2700,
+        6500
+      ],
+      "control": [
+        "Manual",
+        "Sidus Link"
+      ],
+      "environment": "−10…40 °C",
+      "modifierMount": "Bowens",
+      "powerInput": [
+        "48V DC XLR via compatible power supply"
+      ]
+    },
+    "fieldSources": {
+      "lightType": {
+        "url": "https://help.aputure.com/en/amaran-100xs-200xs/technical-specifications-photometrics",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "wattsMax": {
+        "url": "https://help.aputure.com/en/amaran-100xs-200xs/technical-specifications-photometrics",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "cctRangeK": {
+        "url": "https://help.aputure.com/en/amaran-100xs-200xs/technical-specifications-photometrics",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "control": {
+        "url": "https://help.aputure.com/en/amaran-100xs-200xs/technical-specifications-photometrics",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "environment": {
+        "url": "https://help.aputure.com/en/amaran-100xs-200xs/technical-specifications-photometrics",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "modifierMount": {
+        "url": "https://help.aputure.com/en/amaran-100ds-200ds/battery-power",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "powerInput": {
+        "url": "https://help.aputure.com/en/amaran-100ds-200ds/battery-power",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "source": "https://help.aputure.com/en/amaran-100ds-200ds/battery-power",
+    "status": "partial",
+    "checked": "2026-12-09",
+    "notes": "Питание только через подтверждённый блок/решение; распиновка и ток не подтверждены.",
+    "ports": [
+      {
+        "id": "modifier",
+        "dir": "out",
+        "domain": "mechanical",
+        "connector": "Bowens",
+        "protocol": "Bowens",
+        "source": "https://help.aputure.com/en/amaran-100ds-200ds/battery-power",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "dc-in",
+        "dir": "in",
+        "domain": "power",
+        "connector": "48V DC XLR",
+        "protocol": "DC",
+        "minV": 48,
+        "maxV": 48,
+        "source": "https://help.aputure.com/en/amaran-100ds-200ds/battery-power",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      }
+    ]
+  },
+  {
+    "id": "smallrig-2956",
+    "type": "cable",
+    "name": "SmallRig Ultra Slim 4K HDMI 35 cm (2956)",
+    "spec": {
+      "endA": "HDMI A",
+      "endB": "HDMI A",
+      "protocol": "HDMI",
+      "lengthM": 0.35
+    },
+    "fieldSources": {
+      "endA": {
+        "url": "https://www.smallrig.com/smallrig-ultra-slim-4k-hdmi-cable-35cm-2956.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "endB": {
+        "url": "https://www.smallrig.com/smallrig-ultra-slim-4k-hdmi-cable-35cm-2956.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "protocol": {
+        "url": "https://www.smallrig.com/smallrig-ultra-slim-4k-hdmi-cable-35cm-2956.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "lengthM": {
+        "url": "https://www.smallrig.com/smallrig-ultra-slim-4k-hdmi-cable-35cm-2956.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "source": "https://www.smallrig.com/smallrig-ultra-slim-4k-hdmi-cable-35cm-2956.html",
+    "status": "partial",
+    "checked": "2026-12-09",
+    "notes": "Проверить требуемую полосу и формат по паспорту; длина 35 см."
+  },
+  {
+    "id": "belden-1694a",
+    "type": "cable",
+    "name": "Belden 1694A — коаксиальный кабель (без разъёмов)",
+    "spec": {
+      "protocol": "SDI",
+      "impedanceOhm": 75,
+      "cableType": "RG-6"
+    },
+    "fieldSources": {
+      "protocol": {
+        "url": "https://www.belden.com/products/cable/coax-triax-cable/75-ohm-coax-cable/1694a",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "impedanceOhm": {
+        "url": "https://www.belden.com/products/cable/coax-triax-cable/75-ohm-coax-cable/1694a",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "cableType": {
+        "url": "https://www.belden.com/products/cable/coax-triax-cable/75-ohm-coax-cable/1694a",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "source": "https://www.belden.com/products/cable/coax-triax-cable/75-ohm-coax-cable/1694a",
+    "status": "partial",
+    "checked": "2026-12-09",
+    "notes": "Это кабельный материал, не готовый BNC–BNC шнур; длина, разъёмы и итоговый тракт отдельно."
+  },
+  {
+    "id": "angelbird-av-pro-se-cfb-512",
+    "type": "media",
+    "name": "Angelbird AV PRO SE CFexpress B 2.0 512 GB",
+    "spec": {
+      "mediaType": "CFexpress Type B",
+      "capacityGB": 512,
+      "minSustainedMBps": 800
+    },
+    "fieldSources": {
+      "mediaType": {
+        "url": "https://www.angelbird.com/prod/av-pro-cfexpress-se-type-b-2919/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "capacityGB": {
+        "url": "https://www.angelbird.com/prod/av-pro-cfexpress-se-type-b-2919/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "minSustainedMBps": {
+        "url": "https://www.angelbird.com/prod/av-pro-cfexpress-se-type-b-2919/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "source": "https://www.angelbird.com/prod/av-pro-cfexpress-se-type-b-2919/",
+    "status": "partial",
+    "checked": "2026-12-09",
+    "notes": "Заявленная длительная скорость; совместимость камеры и режима по списку производителя."
   }
 ]);
 if(typeof module!=="undefined")module.exports=SetBuilderCatalog;
