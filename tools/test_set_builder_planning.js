@@ -1,0 +1,12 @@
+"use strict";
+const assert=require("node:assert/strict");
+const W=require("../assets/js/set-builder/workbench.js"),A=require("../assets/js/set-builder/assemblies.js"),L=require("../assets/js/set-builder/planning.js");
+let g=W.blank();g.devices=[W.fromCatalog("aputure-storm-400x","light"),W.fromCatalog("lightdome3","mod"),W.fromCatalog("bmpcc6k-original","cam")];A.migrate(g);
+g.links=[W.link("m","light","modifier","mod","mount")];
+let q=L.ensure(g,"light-1");q.items.push({device:"light",x:1,y:2,angle:90,height:2});q.markers.push({id:"hero",kind:"subject",label:"Герой",x:3,y:2});L.validate(g);
+let snap=L.snapshot(g,"light-1");assert.equal(snap.graph.devices.length,2);assert.equal(snap.graph.links.length,1);
+let i=0;let newGroup=L.instantiate(g,snap.graph,()=>`clone-${++i}`);
+assert.equal(g.devices.length,5);assert.notEqual(L.layout(g,newGroup).items[0].device,"light");assert.notEqual(L.layout(g,newGroup).markers[0].id,"hero");
+W.removeDevice(g,"light");L.reconcile(g);L.validate(g);assert.equal(L.layout(g,"light-1").items.length,0);
+assert.throws(()=>L.validate({...g,layouts:[{...L.layout(g,newGroup),width:0}]}));
+console.log("Planning regression passed");

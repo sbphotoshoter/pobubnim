@@ -30,15 +30,19 @@ const SetBuilderCatalog=(function catalogAPI(models){
         "HDMI"
       ],
       "media": [
-        "CFast",
+        "CFast 2.0",
         "SD UHS-II",
         "USB-C SSD"
       ],
       "videoOutputCount": 1,
-      "videoMax": "1080p60"
+      "videoMax": "1080p60",
+      "coverage": "Super 35",
+      "mediaSlots": 2,
+      "dcMinV": 12,
+      "dcMaxV": 20
     },
-    "notes": "Не путать с оригинальной 6K и 6K Pro; проверить режим записи и носитель.",
-    "checked": "2026-12-08",
+    "notes": "Два физических слота и отдельный USB-C для внешнего диска. Режим записи и одобренный носитель сверяются отдельно. Не переносить паспорт на оригинальную 6K 2019.",
+    "checked": "2026-12-09",
     "status": "partial"
   },
   {
@@ -53,10 +57,19 @@ const SetBuilderCatalog=(function catalogAPI(models){
         "HDMI"
       ],
       "videoOutputCount": 1,
-      "videoMax": "1080p60"
+      "videoMax": "1080p60",
+      "coverage": "Super 35",
+      "media": [
+        "CFast 2.0",
+        "SD UHS-II",
+        "USB-C SSD"
+      ],
+      "mediaSlots": 2,
+      "dcMinV": 12,
+      "dcMaxV": 20
     },
-    "notes": "Встроенные ND; проверка внешнего питания отдельно.",
-    "checked": "2026-12-08",
+    "notes": "Два физических слота и отдельный USB-C для внешнего диска. Режим записи и одобренный носитель сверяются отдельно. Не переносить паспорт на оригинальную 6K 2019.",
+    "checked": "2026-12-09",
     "status": "partial"
   },
   {
@@ -492,11 +505,22 @@ const SetBuilderCatalog=(function catalogAPI(models){
     "id": "blackmagic-cinema-camera-6k",
     "type": "camera",
     "name": "Blackmagic Cinema Camera 6K",
-    "source": "https://www.blackmagicdesign.com/uk/products",
-    "spec": {},
-    "notes": "Индекс модели/семейства. Точный вариант, порты, питание и комплектность требуют проверки по паспорту.",
-    "checked": null,
-    "status": "indexed"
+    "source": "https://www.blackmagicdesign.com/developer/products/camera/techspecs",
+    "spec": {
+      "mount": "L",
+      "coverage": "Full Frame",
+      "battery": "NP-F570",
+      "media": [
+        "CFexpress Type B",
+        "USB-C SSD"
+      ],
+      "mediaSlots": 1,
+      "dcMinV": 12,
+      "dcMaxV": 20
+    },
+    "notes": "Отдельная Cinema Camera 6K, не Pocket 6K. Режим записи и поддерживаемые носители проверяются отдельно.",
+    "checked": "2026-12-09",
+    "status": "partial"
   },
   {
     "id": "blackmagic-pyxis-6k",
@@ -2754,6 +2778,73 @@ const SetBuilderCatalog=(function catalogAPI(models){
     "notes": "Частичный паспорт. Проверить совместимость точной ревизии и режима записи/питания.",
     "checked": "2026-12-08",
     "status": "partial"
+  },
+  {
+    "id": "canon-lp-e6n",
+    "type": "battery",
+    "name": "Canon LP-E6N",
+    "source": "https://www.usa.canon.com/support/p/eos-r?subtab=downloads-software",
+    "spec": {
+      "battery": "LP-E6N",
+      "family": "LP-E6"
+    },
+    "notes": "Семейство не означает подтверждение совместимости с каждой камерой.",
+    "status": "partial",
+    "checked": "2026-12-09"
+  },
+  {
+    "id": "canon-lp-e6nh",
+    "type": "battery",
+    "name": "Canon LP-E6NH",
+    "source": "https://www.usa.canon.com/shop/p/battery-pack-lp-e6nh",
+    "spec": {
+      "battery": "LP-E6NH",
+      "family": "LP-E6"
+    },
+    "notes": "Проверить поддержку конкретной камерой; не считать автоматически эквивалентом LP-E6.",
+    "status": "partial",
+    "checked": "2026-12-09"
+  },
+  {
+    "id": "sony-npf970",
+    "type": "battery",
+    "name": "Sony NP-F970",
+    "source": "https://www.sony.com/electronics/support/batteries/np-f970",
+    "spec": {
+      "battery": "NP-F970",
+      "family": "NP-F"
+    },
+    "notes": "Точные ёмкость и ток по паспорту ещё сверить.",
+    "status": "partial",
+    "checked": "2026-12-09"
+  },
+  {
+    "id": "sony-cea-g160t",
+    "type": "media",
+    "name": "Sony CEA-G160T",
+    "source": "https://electronics.sony.com/imaging/imaging-accessories/media/p/ceag160t?sku=ceag160t",
+    "spec": {
+      "mediaType": "CFexpress Type A",
+      "capacityGB": 160,
+      "maxWriteMBps": 700
+    },
+    "notes": "700 МБ/с — заявленная максимальная скорость, не гарантия непрерывной записи.",
+    "status": "partial",
+    "checked": "2026-12-09"
+  },
+  {
+    "id": "sony-cea-g80t",
+    "type": "media",
+    "name": "Sony CEA-G80T",
+    "source": "https://www.sony.com/en-ae/electronics/xqd-memory-cards/cea-g-series/specifications",
+    "spec": {
+      "mediaType": "CFexpress Type A",
+      "capacityGB": 80,
+      "maxWriteMBps": 700
+    },
+    "notes": "Сверить VPG и поддерживаемый режим записи.",
+    "status": "partial",
+    "checked": "2026-12-09"
   }
 ]);
 if(typeof module!=="undefined")module.exports=SetBuilderCatalog;

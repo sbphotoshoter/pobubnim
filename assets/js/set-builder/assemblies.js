@@ -68,7 +68,7 @@ const SetBuilderAssemblies=(function assemblyAPI(){
   const add=(label,type,field,value,check,detail)=>{const models=C.models.filter(x=>x.type===type&&x.status==="partial"&&check(x.spec)).slice(0,5);rows.push({label,type,field,value,detail,models,existing:types.has(type)})};
   if(d.category==="camera"){
    add("Объектив","lens","mount",s.mount||"неизвестен",x=>!!s.mount&&x.mount===s.mount,"Байонет — первичная проверка; покрытие сенсора и управление проверяются отдельно.");
-   add("Штатная батарея","battery","battery",s.battery||"неизвестна",x=>!!s.battery&&x.battery===s.battery,"Проверить точную модель, зарядку и автономность; внешнее питание — альтернатива.");
+   add("Штатная батарея","battery","battery",s.battery||"неизвестна",x=>!!s.battery&&(x.battery===s.battery||x.family===s.battery),"Проверить точную модель, зарядку и автономность; внешнее питание — альтернатива.");
    const media=s.media||[];
    add("Носитель записи","media","media",media.join(", ")||"неизвестен",x=>!!x.mediaType&&media.some(t=>t===x.mediaType||t==="SD"&&x.mediaType.startsWith("SD")||t==="CFast"&&x.mediaType==="CFast 2.0"),"Тип носителя совпадает; режим записи, скорость, объём и одобрение производителем ещё проверить.");
    add("Накамерный монитор (опционально)","monitor","video",s.videoOut?.join(", ")||"неизвестен",x=>(s.videoOut||[]).some(t=>(x.videoIn||[]).includes(t)),"Проверьте свободный порт, сигнал и кабель.");
@@ -83,6 +83,21 @@ const SetBuilderAssemblies=(function assemblyAPI(){
   if(d.category==="mic")add("Рекордер / вход","recorder","audio",s.audioOut?.join(", ")||"неизвестен",x=>(s.audioOut||[]).some(t=>(x.audioIn||[]).includes(t)),"Проверить фантомное питание и уровень сигнала.");
   return rows;
  }
- return {classes,allowed,classify,defaults,groups,groupFor,migrate,validate,view,required,guide};
+ function passportAudit(m,device){
+ const s=m?.spec||{},ports=device?.ports||[];
+ const present=(...keys)=>keys.some(k=>s[k]!==undefined&&s[k]!==null&&s[k]!==""&&(!Array.isArray(s[k])||s[k].length));
+ const has=domain=>ports.some(p=>p.domain===domain);
+ const checks={
+ camera:[["Байонет",present("mount")],["Сенсор",present("coverage","sensor")],["Видео",has("video")||present("videoOut")],["Аудио",has("audio")],["Управление / TC",has("control")],["Штатная батарея",present("battery")],["Питание",has("power")||present("dcMinV")],["Носители",present("media")],["Режимы / битрейт",present("recordModes")],["Масса / крепления",present("massKg","mountPoints")]],
+ lens:[["Байонет",present("mount")],["Покрытие",present("coverage")],["Фокусное / диафрагма",present("focalRange")&&present("aperture")],["Фильтры",present("filterDiameter")],["Управление",present("focusControl")],["Масса",present("massKg")]],
+ lamp:[["Тип источника",present("lightType")],["Потребление",present("wattsMax")||device?.watts!=null],["Питание",present("acRange","dcMinV")||has("power")],["Контроллер",present("controllerMassKg","controller")],["Модификатор",present("modifierMount")],["Управление",present("control")],["Масса / опора",present("headMassKg","massKg")],["Ограничения среды",present("environment")]],
+ battery:[["Ёмкость",present("capacityWh")],["Диапазон напряжения",present("minV")&&present("maxV")],["Тип крепления",present("battery","mount")],["Допустимый ток",present("maxA")],["Зарядка",present("chargers")]],
+ extBattery:[["Ёмкость",present("capacityWh")],["Крепление",present("mount")],["Выходы",has("power")],["Диапазон напряжения",ports.filter(p=>p.domain==="power").length>0&&ports.filter(p=>p.domain==="power").every(p=>p.minV!==null&&p.maxV!==null)],["Ток каждого выхода",ports.filter(p=>p.domain==="power").length>0&&ports.filter(p=>p.domain==="power").every(p=>p.maxA!==null)],["Суммарный лимит",present("maxWatts")||device?.maxWatts!=null],["Зарядка",present("chargers")]],
+ media:[["Формат",present("mediaType")],["Ёмкость",present("capacityGB")],["Гарантированная скорость",present("minSustainedMBps")],["Режимы записи",present("approvedModes")],["Ридер",present("reader")]]
+ };
+ const rows=checks[m?.type||device?.category]||required(m?.type||device?.category).map(x=>[x,false]);
+ return rows.map(([label,known])=>({label,known:!!known}));
+ }
+ return {classes,allowed,classify,defaults,groups,groupFor,migrate,validate,view,required,guide,passportAudit};
 })();
 if(typeof module!=="undefined")module.exports=SetBuilderAssemblies;

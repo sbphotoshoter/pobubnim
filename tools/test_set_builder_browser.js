@@ -1,0 +1,27 @@
+"use strict";
+// Browser smoke test using Chromium's CDP; no runtime dependency in the application.
+const assert=require("node:assert/strict"),{spawn}=require("node:child_process"),fs=require("node:fs"),os=require("node:os"),path=require("node:path");
+const dir=fs.mkdtempSync(path.join(os.tmpdir(),"set-builder-"));
+const browser=spawn(process.env.CHROME_BIN||"google-chrome",["--headless=new","--no-sandbox","--disable-dev-shm-usage","--remote-debugging-port=9223","--user-data-dir="+dir,"about:blank"],{stdio:"ignore"});
+const pause=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{
+let targets;for(let i=0;i<50;i++){try{targets=await (await fetch("http://127.0.0.1:9223/json/list")).json();if(targets.length)break}catch{}await pause(200)}
+assert(targets?.length,"Chromium did not start");
+const ws=new WebSocket(targets.find(x=>x.type==="page").webSocketDebuggerUrl);await new Promise((r,j)=>{ws.onopen=r;ws.onerror=j});
+let seq=0;const pending=new Map(),errors=[];
+ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id&&pending.has(m.id)){const [r,j]=pending.get(m.id);pending.delete(m.id);m.error?j(Error(m.error.message)):r(m.result)}if(m.method==="Runtime.exceptionThrown")errors.push(m.params.exceptionDetails.text)};
+function cdp(method,params={}){return new Promise((r,j)=>{const id=++seq;pending.set(id,[r,j]);ws.send(JSON.stringify({id,method,params}));setTimeout(()=>{if(pending.delete(id))j(Error("CDP timeout: "+method))},10000).unref()})}
+async function evalJS(expression){const q=await cdp("Runtime.evaluate",{expression,returnByValue:true,awaitPromise:true});if(q.exceptionDetails)throw Error(q.exceptionDetails.exception?.description||q.exceptionDetails.text);return q.result.value}
+await cdp("Runtime.enable");await cdp("Page.enable");await cdp("Page.navigate",{url:"http://127.0.0.1:8765/instrumenty/komplektovshchik-proekta.html"});
+for(let i=0;i<50;i++){if(await evalJS("document.querySelector('#workspace h1')!==null"))break;await pause(100)}
+assert(await evalJS("document.querySelector('#workspace h1')!==null"),"Workspace failed to render");
+await evalJS("window.confirm=()=>true;window.prompt=()=> 'Smoke preset'; true");
+const click=async selector=>{assert(await evalJS("!!document.querySelector("+JSON.stringify(selector)+")"),selector);await evalJS("document.querySelector("+JSON.stringify(selector)+").click();true")};
+await click('[data-tab="workbench"]');await click('[data-action="wb-assembly"][data-value="light-1"]');
+await evalJS("(()=>{const x=document.querySelector('[data-scope=wb-view][data-key=model]');x.value='aputure-storm-400x';x.dispatchEvent(new Event('change',{bubbles:true}));return true})()");
+await click('[data-action="wb-add-model"]');await click('[data-action="wb-plan-view"][data-value="layout"]');await click('[data-action="lp-add"]');await click('[data-action="lp-marker"][data-value="subject"]');
+assert.equal(await evalJS("JSON.parse(localStorage.getItem('pobubnim-set-builder-v1')).engineering.layouts[0].items.length"),1);
+await click('[data-action="wb-save-assembly"]');await click('[data-tab="profile"]');assert(await evalJS("document.body.innerText.includes('Smoke preset')"));
+for(const [width,height] of [[390,844],[844,390],[768,1024],[1440,900]]){await cdp("Emulation.setDeviceMetricsOverride",{width,height,deviceScaleFactor:1,mobile:width<768});await click('[data-tab="workbench"]');assert(await evalJS("document.documentElement.scrollWidth<=innerWidth+2"),"Horizontal overflow at "+width);await click('[data-tab="profile"]');assert(await evalJS("document.documentElement.scrollWidth<=innerWidth+2"),"Profile overflow at "+width)}
+assert.deepEqual(errors,[]);ws.close();console.log("Chromium smoke passed");
+})().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>{browser.kill();try{fs.rmSync(dir,{recursive:true,force:true})}catch{}});
