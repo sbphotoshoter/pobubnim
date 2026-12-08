@@ -1,5 +1,83 @@
 /* Manufacturer-backed seed catalogue. Partial fields only; no certification. */
 const SetBuilderCatalog=(function catalogAPI(models){
+ const T=(function taxonomyAPI(){
+ const groups={
+ camera:["Камера","camera,lens,filter,mattebox,focus,hand,monitor,tx,rx,director,playback,monitorMount,txMount,receiverMount,directorStand,gearRing,rods,plate,tripod,gimbal".split(",")],
+ lighting:["Свет","lamp,modifier,stand,adapter,sandbag".split(",")],
+ audio:["Звук","mic,recorder,headphones,audioCable,audioPower,audioMedia,micMount,wind".split(",")],
+ broadcast:["Трансляция","switcher,router,converter,capture,encoder,control,network".split(",")],
+ power:["Питание","battery,extBattery,charger,extCharger,extPlate,distribution,dcCable,monitorPower,txPower,rxPower,directorPower,playPower,focusPower,handPower,lightPower".split(",")],
+ storage:["Носители и DIT","media,ssd,usb,ssdMount,playMedia,computer".split(",")],
+ grip:["Грип и механика","grip".split(",")],
+ comms:["Связь и синхронизация","intercom,timecode".split(",")],
+ cables:["Кабели","cable,videoCable".split(",")],
+ other:["Прочее",["custom"]]
+ };
+ // Keep original type IDs stable for imported projects. Subclass and record kind are separate dimensions.
+ function classify(m){
+  const id=m.id,t=m.type;let group=Object.keys(groups).find(k=>groups[k][1].includes(t))||"other",subtype=t,kind="device";
+  if(t==="camera"){
+   subtype=/^nikon-|^sony-a[0-9]/.test(id)?"mirrorless":/studio-camera|ursa-broadcast|alexa-35-live/.test(id)?"studio":id==="sony-fr7"?"ptz":"cinema";
+   if(/pyxis|ursa-cine|venice-2|alexa-mini-lf|alexa-35/.test(id))kind="variant-sensitive";
+  }
+  if(t==="lens")subtype=/[0-9]+[-–][0-9]+mm|sigma-1835|nikon-2470|sony-1655/.test(id)?"zoom":"prime";
+  if(t==="mic"){subtype=/lark|wireless|ew-d/.test(id)?"wireless-audio":/interview-pro/.test(id)?"handheld":"shotgun";if(/lark|wireless|ew-d/.test(id)&&!id.endsWith("-tx"))kind=/ew-d/.test(id)?"family":"kit-variant";if(id.endsWith("-tx"))subtype="audio-transmitter";}
+  if(t==="intercom")kind="kit-variant";
+  if(t==="monitor")subtype=/hollyland/.test(id)?"wireless-monitor":/atomos/.test(id)?"monitor-recorder":"field-monitor";
+  if(t==="tripod"&&/fluid-video-head/.test(id))subtype="tripod-head";
+  if(t==="focus"){subtype=/lidar/.test(id)?"focus-sensor":/motor/.test(id)?"focus-motor":"focus-system";if(subtype==="focus-system")kind="kit-variant";}
+  if(t==="modifier")subtype=/fresnel|parallel-beam/.test(id)?"optical-modifier":/barn-doors/.test(id)?"barn-doors":"soft-modifier";
+  if(t==="lamp")subtype=/skypanel/.test(id)?"panel":"point-source";
+  if(t==="extBattery")subtype="v-mount";
+  if(t==="media")subtype=m.spec.mediaType||"recording-media";
+  if(t==="capture")subtype=/decklink/.test(id)?"pcie-capture":"external-capture";
+  if(t==="grip")subtype=/clamp/.test(id)?"clamp":/boom/.test(id)?"boom":"vehicle-rig";
+  if(t==="router")subtype="video-matrix";
+  return {group,subtype,kind};
+ }
+ const req={
+ camera:["mount","coverage","videoOut","audioIn","control","battery","dcMinV","dcMaxV","media","mediaSlots","recordModes","massKg","mountPoints"],
+ lens:["mount","coverage","focalRange","aperture","filterDiameter|filterType","focusControl","massKg"],
+ monitor:["videoIn","videoOut","formats","battery","dcMinV","dcMaxV","wattsMax","mountPoints","loop"],
+ tx:["videoIn","videoOut","radio","formats","battery","dcMinV","dcMaxV","wattsMax|wattsTypicalUpper","massKg","loop","mountPoints"],
+ rx:["videoOut","radio","formats","battery","dcMinV","dcMaxV","wattsMax|wattsTypicalUpper","massKg","mountPoints"],
+ lamp:["lightType","wattsMax","powerInput|acRange","modifierMount","control","headMassKg|massKg","environment","mountPoints"],
+ modifier:["modifierMount","dimensionsMm","massKg","compatibleModels","loadLimits"],
+ stand:["standMount","loadLimits","heightRange","massKg"],
+ mic:["audioOut","powerInput|phantomRequired","massKg","mountPoints","includedItems"],
+ recorder:["audioIn","audioInputCount","recordModes","media","battery","powerInput","massKg","phantomOptions|plugInPowerV"],
+ battery:["battery","capacityWh","nominalV","minV","maxV","maxA","chargers"],
+ extBattery:["mount","capacityWh","nominalV","powerOutputs","minV","maxV","maxWatts","chargers","massKg"],
+ media:["mediaType","capacityGB","minSustainedMBps","approvedModes","reader"],
+ switcher:["videoIn","videoOut","videoInputCount","videoOutputCount","formats","powerInput","control","recordModes"],
+ playback:["videoIn","videoOut","formats","media","recordModes","powerInput","control"],
+ router:["videoIn","videoOut","videoInputCount","videoOutputCount","formats","powerInput","control"],
+ converter:["videoIn","videoOut","formats","powerInput","loop"],
+ capture:["videoIn","videoOut","formats","hostInterface","powerInput"],
+ encoder:["videoIn","formats","network","recordModes","powerInput"],
+ director:["videoIn","videoOut","formats","powerInput","mountPoints"],
+ control:["control","compatibleModels","powerInput","interfaces"],
+ intercom:["radio","battery","batteryLifeMin","chargers","includedItems"],
+ timecode:["formats","interfaces","battery","batteryLifeMin","syncModes"],
+ focus:["mountPoints","control","powerInput","compatibleModels","includedItems"],
+ grip:["mountPoints","loadLimits","massKg","dimensionsMm","environment"],
+ mattebox:["mountPoints","filterType","massKg","coverage"],
+ gimbal:["loadLimits","mountPoints","control","battery","batteryLifeMin","includedItems"],
+ tripod:["mountPoints","loadLimits","massKg","heightRange"],
+ cable:["endA","endB","protocol","lengthM","bandwidth","maxA"],
+ filter:["filterType","dimensionsMm","density","mountPoints"],
+ distribution:["powerInput","powerOutputs","maxWatts","minV","maxV"],
+ network:["interfaces","network","powerInput"],
+ computer:["interfaces","storage","powerInput","system"],
+ ssd:["mediaType","capacityGB","minSustainedMBps","interfaces","approvedModes"],
+ charger:["compatibleModels","powerInput","powerOutputs"],extCharger:["compatibleModels","powerInput","powerOutputs"],
+ };
+ function audit(m){
+  const fields=req[m.type]||["interfaces","powerInput","mountPoints","includedItems","environment"];
+  return fields.map(key=>{const ks=key.split("|"),k=ks.find(k=>Object.hasOwn(m.spec,k)&&m.spec[k]!==null&&m.spec[k]!==""&&(!Array.isArray(m.spec[k])||m.spec[k].length>0));const src=k&&m.fieldSources?.[k];return {key,field:k||ks[0],value:k?m.spec[k]:null,status:k?(src?"sourced":"legacy"):"missing",source:src||null}})
+ }
+ return {groups,classify,audit,requirements:req};
+})();
  const byId=new Map(models.map(x=>[x.id,x]));
  const get=id=>byId.get(id);
  const find=(q="",type="")=>models.filter(x=>(!type||type===x.type)&&`${x.name} ${x.notes}`.toLowerCase().includes(q.toLowerCase()));
@@ -16,7 +94,7 @@ const SetBuilderCatalog=(function catalogAPI(models){
   }
   return {status:"unknown",text:"Недостаточно данных для этой связи"};
  }
- return {models,get,find,check};
+ return {models,get,find,check,groups:T.groups,classify:T.classify,audit:T.audit,requirements:T.requirements};
 })([
   {
     "id": "bmpcc6kg2",
@@ -142,7 +220,8 @@ const SetBuilderCatalog=(function catalogAPI(models){
         ],
         "source": "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs",
         "sourceKind": "manufacturer",
-        "checked": "2026-12-09"
+        "checked": "2026-12-09",
+        "formatsComplete": false
       },
       {
         "id": "dc-in",
@@ -356,7 +435,8 @@ const SetBuilderCatalog=(function catalogAPI(models){
         ],
         "source": "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs",
         "sourceKind": "manufacturer",
-        "checked": "2026-12-09"
+        "checked": "2026-12-09",
+        "formatsComplete": false
       },
       {
         "id": "dc-in",
@@ -1932,7 +2012,6 @@ const SetBuilderCatalog=(function catalogAPI(models){
       "loop": false,
       "dcMinV": 6,
       "dcMaxV": 16,
-      "wattsMax": 8.5,
       "powerRating": "typical upper estimate",
       "massKg": 0.223,
       "latencyMs": 60,
@@ -1948,7 +2027,8 @@ const SetBuilderCatalog=(function catalogAPI(models){
         "1080p60"
       ],
       "battery": "NP-F",
-      "rangeLOSmeters": 150
+      "rangeLOSmeters": 150,
+      "wattsTypicalUpper": 8.5
     },
     "notes": "Форматы внесены как подтверждённое подмножество; дробные частоты и режимы сверяются отдельно. Питание: разъём, полярность и ток проверяются по конкретному источнику.",
     "checked": "2026-12-09",
@@ -1994,11 +2074,6 @@ const SetBuilderCatalog=(function catalogAPI(models){
         "kind": "manufacturer",
         "date": "2026-12-09"
       },
-      "wattsMax": {
-        "url": "https://www.hollyland.com/product/mars-4k",
-        "kind": "manufacturer",
-        "date": "2026-12-09"
-      },
       "powerRating": {
         "url": "https://www.hollyland.com/product/mars-4k",
         "kind": "manufacturer",
@@ -2025,6 +2100,11 @@ const SetBuilderCatalog=(function catalogAPI(models){
         "date": "2026-12-09"
       },
       "rangeLOSmeters": {
+        "url": "https://www.hollyland.com/product/mars-4k",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "wattsTypicalUpper": {
         "url": "https://www.hollyland.com/product/mars-4k",
         "kind": "manufacturer",
         "date": "2026-12-09"
@@ -2092,7 +2172,8 @@ const SetBuilderCatalog=(function catalogAPI(models){
         ],
         "source": "https://www.hollyland.com/product/mars-4k",
         "sourceKind": "manufacturer",
-        "checked": "2026-12-09"
+        "checked": "2026-12-09",
+        "formatsComplete": false
       },
       {
         "id": "sdi-in",
@@ -2113,7 +2194,8 @@ const SetBuilderCatalog=(function catalogAPI(models){
         ],
         "source": "https://www.hollyland.com/product/mars-4k",
         "sourceKind": "manufacturer",
-        "checked": "2026-12-09"
+        "checked": "2026-12-09",
+        "formatsComplete": false
       },
       {
         "id": "rf-out",
@@ -2314,7 +2396,8 @@ const SetBuilderCatalog=(function catalogAPI(models){
         ],
         "source": "https://www.hollyland.com/product/pyro-s",
         "sourceKind": "manufacturer",
-        "checked": "2026-12-09"
+        "checked": "2026-12-09",
+        "formatsComplete": false
       },
       {
         "id": "sdi-in",
@@ -2335,7 +2418,8 @@ const SetBuilderCatalog=(function catalogAPI(models){
         ],
         "source": "https://www.hollyland.com/product/pyro-s",
         "sourceKind": "manufacturer",
-        "checked": "2026-12-09"
+        "checked": "2026-12-09",
+        "formatsComplete": false
       },
       {
         "id": "rf-out",
@@ -2500,7 +2584,8 @@ const SetBuilderCatalog=(function catalogAPI(models){
         ],
         "source": "https://www.hollyland.com/product/cosmo-c1",
         "sourceKind": "manufacturer",
-        "checked": "2026-12-09"
+        "checked": "2026-12-09",
+        "formatsComplete": false
       },
       {
         "id": "sdi-in",
@@ -2521,7 +2606,8 @@ const SetBuilderCatalog=(function catalogAPI(models){
         ],
         "source": "https://www.hollyland.com/product/cosmo-c1",
         "sourceKind": "manufacturer",
-        "checked": "2026-12-09"
+        "checked": "2026-12-09",
+        "formatsComplete": false
       },
       {
         "id": "rf-out",
@@ -2552,7 +2638,8 @@ const SetBuilderCatalog=(function catalogAPI(models){
         ],
         "source": "https://www.hollyland.com/product/cosmo-c1",
         "sourceKind": "manufacturer",
-        "checked": "2026-12-09"
+        "checked": "2026-12-09",
+        "formatsComplete": false
       }
     ]
   },
@@ -2580,11 +2667,9 @@ const SetBuilderCatalog=(function catalogAPI(models){
       "massKg": 0.21,
       "latencyMs": 33,
       "formats": [
-        "720p50",
         "720p60",
         "1080i50",
         "1080i60",
-        "1080p24",
         "1080p25",
         "1080p30",
         "1080p50",
@@ -2592,7 +2677,8 @@ const SetBuilderCatalog=(function catalogAPI(models){
       ],
       "battery": "NP-F",
       "rangeLOSmeters": 1000,
-      "maxTxPerRx": 2
+      "maxTxPerRx": 2,
+      "latencyCondition": "от 33 мс, лабораторные условия"
     },
     "notes": "Форматы внесены как подтверждённое подмножество; дробные частоты и режимы сверяются отдельно. Питание: разъём, полярность и ток проверяются по конкретному источнику.",
     "checked": "2026-12-09",
@@ -2713,11 +2799,9 @@ const SetBuilderCatalog=(function catalogAPI(models){
         "connector": "HDMI A",
         "protocol": "HDMI",
         "formats": [
-          "720p50",
           "720p60",
           "1080i50",
           "1080i60",
-          "1080p24",
           "1080p25",
           "1080p30",
           "1080p50",
@@ -2725,7 +2809,8 @@ const SetBuilderCatalog=(function catalogAPI(models){
         ],
         "source": "https://www.hollyland.com/product/cosmo-c2",
         "sourceKind": "manufacturer",
-        "checked": "2026-12-09"
+        "checked": "2026-12-09",
+        "formatsComplete": false
       },
       {
         "id": "sdi-in",
@@ -2734,11 +2819,9 @@ const SetBuilderCatalog=(function catalogAPI(models){
         "connector": "BNC",
         "protocol": "SDI",
         "formats": [
-          "720p50",
           "720p60",
           "1080i50",
           "1080i60",
-          "1080p24",
           "1080p25",
           "1080p30",
           "1080p50",
@@ -2746,7 +2829,8 @@ const SetBuilderCatalog=(function catalogAPI(models){
         ],
         "source": "https://www.hollyland.com/product/cosmo-c2",
         "sourceKind": "manufacturer",
-        "checked": "2026-12-09"
+        "checked": "2026-12-09",
+        "formatsComplete": false
       },
       {
         "id": "rf-out",
@@ -2765,11 +2849,9 @@ const SetBuilderCatalog=(function catalogAPI(models){
         "connector": "BNC",
         "protocol": "SDI",
         "formats": [
-          "720p50",
           "720p60",
           "1080i50",
           "1080i60",
-          "1080p24",
           "1080p25",
           "1080p30",
           "1080p50",
@@ -2777,7 +2859,8 @@ const SetBuilderCatalog=(function catalogAPI(models){
         ],
         "source": "https://www.hollyland.com/product/cosmo-c2",
         "sourceKind": "manufacturer",
-        "checked": "2026-12-09"
+        "checked": "2026-12-09",
+        "formatsComplete": false
       }
     ]
   },
@@ -2798,7 +2881,6 @@ const SetBuilderCatalog=(function catalogAPI(models){
       "loop": false,
       "dcMinV": 6,
       "dcMaxV": 16,
-      "wattsMax": 5,
       "powerRating": "typical upper estimate",
       "massKg": 0.223,
       "latencyMs": 60,
@@ -2814,7 +2896,8 @@ const SetBuilderCatalog=(function catalogAPI(models){
         "1080p60"
       ],
       "battery": "NP-F",
-      "rangeLOSmeters": 150
+      "rangeLOSmeters": 150,
+      "wattsTypicalUpper": 5
     },
     "notes": "Форматы внесены как подтверждённое подмножество; дробные частоты и режимы сверяются отдельно. Питание: разъём, полярность и ток проверяются по конкретному источнику.",
     "checked": "2026-12-09",
@@ -2860,11 +2943,6 @@ const SetBuilderCatalog=(function catalogAPI(models){
         "kind": "manufacturer",
         "date": "2026-12-09"
       },
-      "wattsMax": {
-        "url": "https://www.hollyland.com/product/mars-4k",
-        "kind": "manufacturer",
-        "date": "2026-12-09"
-      },
       "powerRating": {
         "url": "https://www.hollyland.com/product/mars-4k",
         "kind": "manufacturer",
@@ -2891,6 +2969,11 @@ const SetBuilderCatalog=(function catalogAPI(models){
         "date": "2026-12-09"
       },
       "rangeLOSmeters": {
+        "url": "https://www.hollyland.com/product/mars-4k",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "wattsTypicalUpper": {
         "url": "https://www.hollyland.com/product/mars-4k",
         "kind": "manufacturer",
         "date": "2026-12-09"
@@ -2958,7 +3041,8 @@ const SetBuilderCatalog=(function catalogAPI(models){
         ],
         "source": "https://www.hollyland.com/product/mars-4k",
         "sourceKind": "manufacturer",
-        "checked": "2026-12-09"
+        "checked": "2026-12-09",
+        "formatsComplete": false
       },
       {
         "id": "sdi-out",
@@ -2979,7 +3063,8 @@ const SetBuilderCatalog=(function catalogAPI(models){
         ],
         "source": "https://www.hollyland.com/product/mars-4k",
         "sourceKind": "manufacturer",
-        "checked": "2026-12-09"
+        "checked": "2026-12-09",
+        "formatsComplete": false
       },
       {
         "id": "rf-in",
@@ -3176,7 +3261,8 @@ const SetBuilderCatalog=(function catalogAPI(models){
         ],
         "source": "https://www.hollyland.com/product/pyro-s",
         "sourceKind": "manufacturer",
-        "checked": "2026-12-09"
+        "checked": "2026-12-09",
+        "formatsComplete": false
       },
       {
         "id": "sdi-out",
@@ -3197,7 +3283,8 @@ const SetBuilderCatalog=(function catalogAPI(models){
         ],
         "source": "https://www.hollyland.com/product/pyro-s",
         "sourceKind": "manufacturer",
-        "checked": "2026-12-09"
+        "checked": "2026-12-09",
+        "formatsComplete": false
       },
       {
         "id": "rf-in",
@@ -3360,7 +3447,8 @@ const SetBuilderCatalog=(function catalogAPI(models){
         ],
         "source": "https://www.hollyland.com/product/cosmo-c1",
         "sourceKind": "manufacturer",
-        "checked": "2026-12-09"
+        "checked": "2026-12-09",
+        "formatsComplete": false
       },
       {
         "id": "sdi-out",
@@ -3381,7 +3469,8 @@ const SetBuilderCatalog=(function catalogAPI(models){
         ],
         "source": "https://www.hollyland.com/product/cosmo-c1",
         "sourceKind": "manufacturer",
-        "checked": "2026-12-09"
+        "checked": "2026-12-09",
+        "formatsComplete": false
       },
       {
         "id": "sdi-out-2",
@@ -3402,7 +3491,8 @@ const SetBuilderCatalog=(function catalogAPI(models){
         ],
         "source": "https://www.hollyland.com/product/cosmo-c1",
         "sourceKind": "manufacturer",
-        "checked": "2026-12-09"
+        "checked": "2026-12-09",
+        "formatsComplete": false
       },
       {
         "id": "rf-in",
@@ -3438,11 +3528,9 @@ const SetBuilderCatalog=(function catalogAPI(models){
       "massKg": 0.44,
       "latencyMs": 33,
       "formats": [
-        "720p50",
         "720p60",
         "1080i50",
         "1080i60",
-        "1080p24",
         "1080p25",
         "1080p30",
         "1080p50",
@@ -3450,7 +3538,8 @@ const SetBuilderCatalog=(function catalogAPI(models){
       ],
       "battery": "V-mount",
       "rangeLOSmeters": 1000,
-      "maxTxPerRx": 2
+      "maxTxPerRx": 2,
+      "latencyCondition": "от 33 мс, лабораторные условия"
     },
     "notes": "Форматы внесены как подтверждённое подмножество; дробные частоты и режимы сверяются отдельно. Питание: разъём, полярность и ток проверяются по конкретному источнику.",
     "checked": "2026-12-09",
@@ -3575,7 +3664,6 @@ const SetBuilderCatalog=(function catalogAPI(models){
           "720p60",
           "1080i50",
           "1080i60",
-          "1080p24",
           "1080p25",
           "1080p30",
           "1080p50",
@@ -3583,7 +3671,8 @@ const SetBuilderCatalog=(function catalogAPI(models){
         ],
         "source": "https://www.hollyland.com/product/cosmo-c2",
         "sourceKind": "manufacturer",
-        "checked": "2026-12-09"
+        "checked": "2026-12-09",
+        "formatsComplete": false
       },
       {
         "id": "hdmi-out-2",
@@ -3596,7 +3685,6 @@ const SetBuilderCatalog=(function catalogAPI(models){
           "720p60",
           "1080i50",
           "1080i60",
-          "1080p24",
           "1080p25",
           "1080p30",
           "1080p50",
@@ -3604,7 +3692,8 @@ const SetBuilderCatalog=(function catalogAPI(models){
         ],
         "source": "https://www.hollyland.com/product/cosmo-c2",
         "sourceKind": "manufacturer",
-        "checked": "2026-12-09"
+        "checked": "2026-12-09",
+        "formatsComplete": false
       },
       {
         "id": "sdi-out",
@@ -3617,7 +3706,6 @@ const SetBuilderCatalog=(function catalogAPI(models){
           "720p60",
           "1080i50",
           "1080i60",
-          "1080p24",
           "1080p25",
           "1080p30",
           "1080p50",
@@ -3625,7 +3713,8 @@ const SetBuilderCatalog=(function catalogAPI(models){
         ],
         "source": "https://www.hollyland.com/product/cosmo-c2",
         "sourceKind": "manufacturer",
-        "checked": "2026-12-09"
+        "checked": "2026-12-09",
+        "formatsComplete": false
       },
       {
         "id": "sdi-out-2",
@@ -3638,7 +3727,6 @@ const SetBuilderCatalog=(function catalogAPI(models){
           "720p60",
           "1080i50",
           "1080i60",
-          "1080p24",
           "1080p25",
           "1080p30",
           "1080p50",
@@ -3646,7 +3734,8 @@ const SetBuilderCatalog=(function catalogAPI(models){
         ],
         "source": "https://www.hollyland.com/product/cosmo-c2",
         "sourceKind": "manufacturer",
-        "checked": "2026-12-09"
+        "checked": "2026-12-09",
+        "formatsComplete": false
       },
       {
         "id": "rf-in",
@@ -6723,7 +6812,8 @@ const SetBuilderCatalog=(function catalogAPI(models){
         "formats": [],
         "source": "https://www.sony.com/electronics/support/e-mount-body-ilce-6000-series/ilce-6300/specifications",
         "sourceKind": "manufacturer",
-        "checked": "2026-12-09"
+        "checked": "2026-12-09",
+        "formatsComplete": false
       },
       {
         "id": "battery",
