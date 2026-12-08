@@ -71,7 +71,7 @@ const SetBuilderAssemblies=(function assemblyAPI(){
    add("Штатная батарея","battery","battery",s.battery||"неизвестна",x=>!!s.battery&&(x.battery===s.battery||x.family===s.battery),"Проверить точную модель, зарядку и автономность; внешнее питание — альтернатива.");
    const media=s.media||[];
    add("Носитель записи","media","media",media.join(", ")||"неизвестен",x=>!!x.mediaType&&media.some(t=>C.standards.mediaMatch(t,x.mediaType)!==false&&C.standards.mediaMatch(t,x.mediaType)!==null),"Тип носителя совпадает; режим записи, скорость, объём и одобрение производителем ещё проверить.");
-   add("Накамерный монитор (опционально)","monitor","video",s.videoOut?.join(", ")||"неизвестен",x=>(s.videoOut||[]).some(t=>(x.videoIn||[]).some(q=>C.standards.same("protocol",t,q))),"Проверьте свободный порт, сигнал и кабель.");
+   add("Накамерный монитор (опционально)","monitor","video",s.videoOut?.join(", ")||"неизвестен",x=>(s.videoOut||[]).some(t=>(x.videoIn||[]).some(q=>C.standards.protocolSame(t,q,"video"))),"Проверьте свободный порт, сигнал и кабель.");
    add("Передатчик (опционально)","tx","video",s.videoOut?.join(", ")||"неизвестен",x=>(s.videoOut||[]).some(t=>(x.videoIn||[]).includes(t)),"Если выход уже занят, нужен проходной тракт или активное распределение.");
   }
   if(d.category==="lamp"){
