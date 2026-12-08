@@ -1,0 +1,34 @@
+name: SET BUILDER checks
+on:
+  pull_request:
+    paths:
+      - 'assets/js/set-builder/**'
+      - 'assets/css/set-builder.css'
+      - 'instrumenty/komplektovshchik-proekta.html'
+      - 'tools/test_set_builder*'
+      - '.github/workflows/set-builder-checks.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Logic regressions
+        run: |
+          node tools/test_set_builder.js
+          node tools/test_set_builder_workbench.js
+          node tools/test_set_builder_assemblies.js
+          node tools/test_set_builder_planning.js
+      - name: Chromium smoke
+        run: |
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
+          python3 -m http.server 8765 >/tmp/set-builder-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          node tools/test_set_builder_browser.js
