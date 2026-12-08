@@ -81,6 +81,9 @@ const SetBuilderCatalog=(function catalogAPI(models){
  const byId=new Map(models.map(x=>[x.id,x]));
  const get=id=>byId.get(id);
  const find=(q="",type="")=>models.filter(x=>(!type||type===x.type)&&`${x.name} ${x.notes}`.toLowerCase().includes(q.toLowerCase()));
+ function cablesFor(a,b){if(!a||!b||a.dir!=="out"||b.dir!=="in"||a.domain!==b.domain||!a.protocol||a.protocol!==b.protocol||!["video","audio","data","control"].includes(a.domain))return [];
+ return models.filter(m=>m.type==="cable"&&m.spec.protocol===a.protocol&&((m.spec.endA===a.connector&&m.spec.endB===b.connector)||(m.spec.endB===a.connector&&m.spec.endA===b.connector))&&["endA","endB","protocol"].every(k=>m.fieldSources?.[k])).sort((x,y)=>(x.spec.lengthM??Infinity)-(y.spec.lengthM??Infinity));
+ }
  function check(a,b,domain){
   if(!a||!b)return {status:"unknown",text:"Нужны точные модели обоих устройств"};
   const x=a.spec,y=b.spec;
@@ -94,7 +97,7 @@ const SetBuilderCatalog=(function catalogAPI(models){
   }
   return {status:"unknown",text:"Недостаточно данных для этой связи"};
  }
- return {models,get,find,check,groups:T.groups,classify:T.classify,audit:T.audit,requirements:T.requirements};
+ return {models,get,find,check,cablesFor,groups:T.groups,classify:T.classify,audit:T.audit,requirements:T.requirements};
 })([
   {
     "id": "bmpcc6kg2",
@@ -8001,6 +8004,259 @@ const SetBuilderCatalog=(function catalogAPI(models){
     "status": "partial",
     "checked": "2026-12-09",
     "notes": "Заявленная длительная скорость; совместимость камеры и режима по списку производителя."
+  },
+  {
+    "id": "smallrig-3042b",
+    "type": "cable",
+    "name": "SmallRig HDMI D–A 35 cm (3042B)",
+    "source": "https://www.smallrig.com/Ultra-Slim-4K-HDMI-Data-Cable-D-to-A-35cm-3042B.html",
+    "spec": {
+      "endA": "HDMI D",
+      "endB": "HDMI A",
+      "protocol": "HDMI",
+      "lengthM": 0.35
+    },
+    "fieldSources": {
+      "endA": {
+        "url": "https://www.smallrig.com/Ultra-Slim-4K-HDMI-Data-Cable-D-to-A-35cm-3042B.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "endB": {
+        "url": "https://www.smallrig.com/Ultra-Slim-4K-HDMI-Data-Cable-D-to-A-35cm-3042B.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "protocol": {
+        "url": "https://www.smallrig.com/Ultra-Slim-4K-HDMI-Data-Cable-D-to-A-35cm-3042B.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "lengthM": {
+        "url": "https://www.smallrig.com/Ultra-Slim-4K-HDMI-Data-Cable-D-to-A-35cm-3042B.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "status": "partial",
+    "checked": "2026-12-09",
+    "notes": "Совпадение концов и протокола не гарантирует полосу, направление, длину трассы, полярность и безопасность. Коаксиальный материал без разъёмов не предлагается как готовый кабель."
+  },
+  {
+    "id": "smallrig-3040",
+    "type": "cable",
+    "name": "SmallRig HDMI C–A 35 cm (3040)",
+    "source": "https://www.smallrig.com/smallrig-ultra-slim-4k-hdmi-cable-c-to-a-35cm-3040.html",
+    "spec": {
+      "endA": "HDMI C",
+      "endB": "HDMI A",
+      "protocol": "HDMI",
+      "lengthM": 0.35
+    },
+    "fieldSources": {
+      "endA": {
+        "url": "https://www.smallrig.com/smallrig-ultra-slim-4k-hdmi-cable-c-to-a-35cm-3040.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "endB": {
+        "url": "https://www.smallrig.com/smallrig-ultra-slim-4k-hdmi-cable-c-to-a-35cm-3040.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "protocol": {
+        "url": "https://www.smallrig.com/smallrig-ultra-slim-4k-hdmi-cable-c-to-a-35cm-3040.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "lengthM": {
+        "url": "https://www.smallrig.com/smallrig-ultra-slim-4k-hdmi-cable-c-to-a-35cm-3040.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "status": "partial",
+    "checked": "2026-12-09",
+    "notes": "Совпадение концов и протокола не гарантирует полосу, направление, длину трассы, полярность и безопасность. Коаксиальный материал без разъёмов не предлагается как готовый кабель."
+  },
+  {
+    "id": "smallrig-3043",
+    "type": "cable",
+    "name": "SmallRig HDMI D–A 55 cm (3043)",
+    "source": "https://www.smallrig.com/smallrig-ultra-slim-4k-hdmi-cable-d-to-a-55cm-3043.html",
+    "spec": {
+      "endA": "HDMI D",
+      "endB": "HDMI A",
+      "protocol": "HDMI",
+      "lengthM": 0.55
+    },
+    "fieldSources": {
+      "endA": {
+        "url": "https://www.smallrig.com/smallrig-ultra-slim-4k-hdmi-cable-d-to-a-55cm-3043.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "endB": {
+        "url": "https://www.smallrig.com/smallrig-ultra-slim-4k-hdmi-cable-d-to-a-55cm-3043.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "protocol": {
+        "url": "https://www.smallrig.com/smallrig-ultra-slim-4k-hdmi-cable-d-to-a-55cm-3043.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "lengthM": {
+        "url": "https://www.smallrig.com/smallrig-ultra-slim-4k-hdmi-cable-d-to-a-55cm-3043.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "status": "partial",
+    "checked": "2026-12-09",
+    "notes": "Совпадение концов и протокола не гарантирует полосу, направление, длину трассы, полярность и безопасность. Коаксиальный материал без разъёмов не предлагается как готовый кабель."
+  },
+  {
+    "id": "smallrig-4795",
+    "type": "cable",
+    "name": "SmallRig HDMI D–A 100 cm (4795)",
+    "source": "https://www.smallrig.com/Ultra-Slim-4K-HDMI-Data-Cable-D-to-A-100cm-4795.html",
+    "spec": {
+      "endA": "HDMI D",
+      "endB": "HDMI A",
+      "protocol": "HDMI",
+      "lengthM": 1
+    },
+    "fieldSources": {
+      "endA": {
+        "url": "https://www.smallrig.com/Ultra-Slim-4K-HDMI-Data-Cable-D-to-A-100cm-4795.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "endB": {
+        "url": "https://www.smallrig.com/Ultra-Slim-4K-HDMI-Data-Cable-D-to-A-100cm-4795.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "protocol": {
+        "url": "https://www.smallrig.com/Ultra-Slim-4K-HDMI-Data-Cable-D-to-A-100cm-4795.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "lengthM": {
+        "url": "https://www.smallrig.com/Ultra-Slim-4K-HDMI-Data-Cable-D-to-A-100cm-4795.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "status": "partial",
+    "checked": "2026-12-09",
+    "notes": "Совпадение концов и протокола не гарантирует полосу, направление, длину трассы, полярность и безопасность. Коаксиальный материал без разъёмов не предлагается как готовый кабель."
+  },
+  {
+    "id": "rode-xlr-3m",
+    "type": "cable",
+    "name": "RØDE XLR-3, 3 m",
+    "source": "https://rode.com/en-nl/products/xlr-to-xlr",
+    "spec": {
+      "endA": "XLR3",
+      "endB": "XLR3",
+      "protocol": "analog audio",
+      "lengthM": 3
+    },
+    "fieldSources": {
+      "endA": {
+        "url": "https://rode.com/en-nl/products/xlr-to-xlr",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "endB": {
+        "url": "https://rode.com/en-nl/products/xlr-to-xlr",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "protocol": {
+        "url": "https://rode.com/en-nl/products/xlr-to-xlr",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "lengthM": {
+        "url": "https://rode.com/en-nl/products/xlr-to-xlr",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "status": "partial",
+    "checked": "2026-12-09",
+    "notes": "Совпадение концов и протокола не гарантирует полосу, направление, длину трассы, полярность и безопасность. Коаксиальный материал без разъёмов не предлагается как готовый кабель."
+  },
+  {
+    "id": "rode-xlr-6m",
+    "type": "cable",
+    "name": "RØDE XLR-6, 6 m",
+    "source": "https://rode.com/en-nl/products/xlr-to-xlr",
+    "spec": {
+      "endA": "XLR3",
+      "endB": "XLR3",
+      "protocol": "analog audio",
+      "lengthM": 6
+    },
+    "fieldSources": {
+      "endA": {
+        "url": "https://rode.com/en-nl/products/xlr-to-xlr",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "endB": {
+        "url": "https://rode.com/en-nl/products/xlr-to-xlr",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "protocol": {
+        "url": "https://rode.com/en-nl/products/xlr-to-xlr",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "lengthM": {
+        "url": "https://rode.com/en-nl/products/xlr-to-xlr",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "status": "partial",
+    "checked": "2026-12-09",
+    "notes": "Совпадение концов и протокола не гарантирует полосу, направление, длину трассы, полярность и безопасность. Коаксиальный материал без разъёмов не предлагается как готовый кабель."
+  },
+  {
+    "id": "canare-l5cfb",
+    "type": "cable",
+    "name": "Canare L-5CFB — коаксиальный кабель (без разъёмов)",
+    "source": "https://www.canare.com/75ohmcoaxcable",
+    "spec": {
+      "protocol": "SDI",
+      "impedanceOhm": 75,
+      "cableType": "coax"
+    },
+    "fieldSources": {
+      "protocol": {
+        "url": "https://www.canare.com/75ohmcoaxcable",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "impedanceOhm": {
+        "url": "https://www.canare.com/75ohmcoaxcable",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "cableType": {
+        "url": "https://www.canare.com/75ohmcoaxcable",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "status": "partial",
+    "checked": "2026-12-09",
+    "notes": "Совпадение концов и протокола не гарантирует полосу, направление, длину трассы, полярность и безопасность. Коаксиальный материал без разъёмов не предлагается как готовый кабель."
   }
 ]);
 if(typeof module!=="undefined")module.exports=SetBuilderCatalog;
