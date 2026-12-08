@@ -12,11 +12,48 @@ const SetBuilderWorkbench=(function createWorkbench(C,R){
   "zoom-f3":{source:"https://zoomcorp.com/manuals/f3-en/",ports:[{id:"xlr-in-1",dir:"in",connector:"XLR3",protocol:"analog audio",domain:"audio"},{id:"xlr-in-2",dir:"in",connector:"XLR3",protocol:"analog audio",domain:"audio"}]},
   "rode-ntg5":{source:"https://rode.com/en-gb/products/ntg5",ports:[{id:"xlr-out",dir:"out",connector:"XLR3",protocol:"analog audio",domain:"audio"}]}
  };
+ const video=(id,dir,connector="HDMI A",formats=[])=>({id,dir,connector,protocol:connector==="BNC"?"SDI":"HDMI",domain:"video",formats});
+ const power=(id,dir,connector,minV=null,maxV=null)=>({id,dir,connector,protocol:"DC",domain:"power",minV,maxV});
+ const other=(id,dir,connector,protocol,domain)=>({id,dir,connector,protocol,domain});
+ const pyFormats=["720p50","720p60","1080p24","1080p25","1080p30","1080p50","1080p60","2160p24","2160p25","2160p30"];
+ const sonyPorts=[video("hdmi-out","out"),other("mic-in","in","3.5 mm TRS","analog audio","audio"),other("headphones","out","3.5 mm TRS","analog audio","audio"),other("usb-c","out","USB-C","USB","data")];
+ const extra={
+ "sony-fx3":{source:"https://www.sony.com/electronics/support/camcorders-and-video-cameras-interchangeable-lens-camcorders/ilme-fx3/specifications",ports:sonyPorts},
+ "sony-fx30":{source:"https://www.sony.com/electronics/support/camcorders-and-video-cameras-interchangeable-lens-camcorders/ilme-fx30/specifications",ports:sonyPorts},
+ "hollyland-pyro-h-tx":{source:"https://www.hollyland.com/product/pyro-h",watts:7,ports:[video("hdmi-in","in","HDMI A",pyFormats),video("hdmi-loop","out","HDMI A",pyFormats),other("rf-out","out","Pyro H RF","Pyro H RF","radio"),power("dc-in","in","DC 2.0mm core",6,16),power("npf","in","NP-F",6.8,8.4),power("usb-power","in","USB-C",5,5)]},
+ "hollyland-pyro-h-rx":{source:"https://www.hollyland.com/product/pyro-h",watts:4,ports:[video("hdmi-out","out","HDMI A",pyFormats),other("rf-in","in","Pyro H RF","Pyro H RF","radio"),power("dc-in","in","DC 2.0mm core",6,16),power("npf","in","NP-F",6.8,8.4),power("usb-power","in","USB-C",5,5)]},
+ "aputure-storm-400x":{source:"https://help.aputure.com/en/storm-400x/technical-specifications-and-photometrics",watts:500,ports:[other("ac-in","in","AC connector уточнить","AC","power"),other("modifier","out","ProLock Bowens","Bowens","mechanical")]},
+ "lightdome3":{source:"https://aputure.com/EN-US/products/light-dome-iii",ports:[other("mount","in","Bowens","Bowens","mechanical")]},
+ "zoom-f8n-pro":{source:"https://zoomcorp.com/manuals/f8n_pro-en/",ports:[...Array.from({length:8},(_,i)=>other("input-"+(i+1),"in","XLR/TRS combo","analog audio","audio")),power("ext-dc","in","EXT DC (тип уточнить)",9,18)]}
+ };
+ Object.assign(known,extra);
+ // Extend the earlier verified subset without inventing current limits or pinout.
+ const supplemental={
+ "bmpcc6k-original":[power("dc-in","in","2-pin locking DC",10.8,20),power("battery","in","LP-E6"),other("usb-c","out","USB-C","USB","data"),other("lens","out","EF","EF","mechanical"),other("mini-xlr","in","Mini XLR","analog audio","audio"),other("mic-in","in","3.5 mm TRS","analog audio","audio"),other("headphones","out","3.5 mm TRS","analog audio","audio")],
+ "bmpcc6kg2":[video("hdmi-out","out","HDMI A",["1080p25","1080p50","1080p60"]),power("battery","in","NP-F570"),other("lens","out","EF","EF","mechanical"),other("usb-c","out","USB-C","USB","data")],
+ "bmpcc6kpro":[video("hdmi-out","out","HDMI A",["1080p25","1080p50","1080p60"]),power("battery","in","NP-F570"),other("lens","out","EF","EF","mechanical")],
+ "nikon-z6iii":[video("hdmi-out","out"),power("battery","in","EN-EL15c"),other("lens","out","Z","Z","mechanical")],
+ "sony-a6700":[video("hdmi-out","out","HDMI D"),power("battery","in","NP-FZ100"),other("lens","out","E","E","mechanical")],
+ "atomos-ninja":[power("battery","in","NP-F"),power("dc-adapter","in","Battery Eliminator",6.2,16.8)],
+ "mars400s-ii-tx":[power("dc-in","in","DC (тип уточнить)",6,16),power("battery","in","NP-F"),power("usb-power","in","USB-C",5,5)],
+ "mars400s-ii-rx":[power("dc-in","in","DC (тип уточнить)",6,16),power("battery","in","NP-F"),power("usb-power","in","USB-C",5,5)],
+ "sony-npfz100":[power("battery-out","out","NP-FZ100")],
+ "sigma-1835-ef":[other("mount","in","EF","EF","mechanical")],
+ "nikon-2470-z":[other("mount","in","Z","Z","mechanical")],
+ "sony-1655g":[other("mount","in","E","E","mechanical")],
+ "sony-fe-24-70mm-f2-8-gm-ii":[other("mount","in","E","E","mechanical")],
+ "aputure600dpro":[other("modifier","out","Bowens","Bowens","mechanical")],
+ "aputure600d":[other("modifier","out","Bowens","Bowens","mechanical")],
+ "smallrig-vb99se-4608":[power("d-tap","out","D-Tap"),power("bp","out","BP"),power("usb-c","out","USB-C"),power("dc-8v","out","DC 8V"),power("dc-12v","out","DC 12V")],
+ "sony-fx3":[power("battery","in","NP-FZ100"),other("lens","out","E","E","mechanical")],
+ "sony-fx30":[power("battery","in","NP-FZ100"),other("lens","out","E","E","mechanical")]
+ };
  function fromCatalog(model,id){
   const m=C.get(model);if(!m)throw Error("Модель отсутствует");
   const r=R.ports[model],k=known[model];
-  const ports=(r?r.ports.map(p=>({...p,domain:p.connector==="Mars II RF"?"radio":"video",protocol:p.connector==="Mars II RF"?"Mars II RF":p.connector.includes("HDMI")?"HDMI":"SDI"})):k?.ports||[]).map(p=>({...p,formats:p.formats||[],source:r?.source||k?.source||m.source,evidence:"partial",minV:null,maxV:null,maxA:null,polarity:""}));
-  return {id,model,name:m.name,category:m.type,ports,watts:r?.watts??null,capacity:m.spec.capacityWh??null,maxWatts:null,notes:"",source:r?.source||k?.source||m.source,group:"1"};
+  const base=r?r.ports.map(p=>({...p,domain:p.connector==="Mars II RF"?"radio":"video",protocol:p.connector==="Mars II RF"?"Mars II RF":p.connector.includes("HDMI")?"HDMI":"SDI"})):k?.ports||[];
+  const ports=[...base,...(supplemental[model]||[])].map(p=>({minV:null,maxV:null,maxA:null,polarity:"",...p,formats:p.formats||[],source:r?.source||k?.source||m.source,evidence:"partial"}));
+  return {id,model,name:m.name,category:m.type,ports,watts:r?.watts??k?.watts??null,capacity:m.spec.capacityWh??null,maxWatts:null,notes:"",source:r?.source||k?.source||m.source,group:"1"};
  }
  function custom(id,name,category="custom"){return {id,model:"",name,category,ports:[],watts:null,capacity:null,maxWatts:null,notes:"",source:"",group:"1"}}
  function validate(g){
