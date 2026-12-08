@@ -20,7 +20,7 @@ const SetBuilder = (function createEngine(){
     mic:[["recorder","signal","Аудиосигнал"],["audioCable","micMount"]],
     recorder:[null,["audioPower","headphones","audioMedia"]]
   };
-  function blank(){return {version:1,title:"Новый проект",idea:"",problem:"",solution:"",setups:[],crew:[],scenes:[],rates:{},stock:{}}}
+  function blank(){return {version:1,title:"Новый проект",idea:"",problem:"",solution:"",setups:[],crew:[],scenes:[],rates:{},stock:{},routingLab:{}}}
   function setup(kind="camera",id="s1"){return {id,kind,title:kind==="camera"?"Камера":kind==="light"?"Свет":"Звук",shift:"1",hours:4,features:[],notes:"",assignments:{},models:{}}}
   function expand(s){
     if(!["camera","light","audio"].includes(s.kind))throw Error("unknown setup");
@@ -80,6 +80,7 @@ const SetBuilder = (function createEngine(){
   function validate(p){
     if(!p||p.version!==1||!Array.isArray(p.setups)||p.setups.length>100||!Array.isArray(p.crew)||p.crew.length>200||!Array.isArray(p.scenes)||p.scenes.length>200||!p.rates||!p.stock)throw Error("Неверный формат проекта");
     for(const k of ["title","idea","problem","solution"])if(typeof p[k]!=="string"||p[k].length>20000)throw Error("Некорректное поле "+k);
+    if(p.routingLab!==undefined){const q=p.routingLab;const enums={mode:["loop","split","direct"],format:["1080p25","1080p50","1080p60","2160p25"],power:["shared","separate"]};const nums=new Set(["hours","usable","reserve","sharedWh","camW","ninjaW","txW","rxW","camWh","ninjaWh","txWh","rxWh","monitorW","monitorWh","splitW","splitWh"]);if(!q||typeof q!=="object"||Array.isArray(q)||Object.entries(q).some(([k,v])=>Object.hasOwn(enums,k)?!enums[k].includes(v):!nums.has(k)||!(v===null||typeof v==="number"&&Number.isFinite(v)&&v>=0)))throw Error("Некорректная лаборатория коммутации");}
     const ids=new Set();for(const s of p.setups){if(!s||typeof s.id!=="string"||ids.has(s.id)||!["camera","light","audio"].includes(s.kind)||typeof s.title!=="string"||typeof s.shift!=="string"||!Array.isArray(s.features)||s.features.some(f=>!Object.hasOwn(features,f))||!Number.isFinite(s.hours)||s.hours<0||typeof s.notes!=="string")throw Error("Некорректный комплект");ids.add(s.id);
       if(s.models!==undefined){if(!s.models||typeof s.models!=="object"||Array.isArray(s.models)||Object.keys(s.models).length>100||Object.entries(s.models).some(([k,v])=>!/^[A-Za-z][A-Za-z0-9-]{0,100}$/.test(k)||["constructor","prototype","__proto__"].includes(k)||typeof v!=="string"||!/^[a-z0-9-]{1,100}$/.test(v)))throw Error("Некорректный выбор каталога");}
       if(s.assignments!==undefined){
