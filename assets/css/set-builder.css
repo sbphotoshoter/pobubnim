@@ -16,3 +16,6 @@ details summary{cursor:pointer;min-height:44px;padding:12px 0}.graph{scrollbar-w
 @media(max-width:767px){.catalog-filter{grid-template-columns:1fr}.device-card{padding:13px}.device-card .actions button{flex:1}.rigwork .panel{min-width:0}}
 @media(max-height:480px) and (orientation:landscape){.top{position:static}nav{position:static}.rigwork{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+/* Department workspace */
+.assembly-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:8px}.assembly-tabs button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:5px;padding:12px;min-height:66px}.assembly-tabs button[aria-pressed=true]{background:#36362e;border-color:#b4aea2}.assembly-tabs small{font-size:12px;color:var(--muted)}@media(max-width:767px){.assembly-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.assembly-tabs button{font-size:12px;padding:8px;min-height:60px}}

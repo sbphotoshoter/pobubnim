@@ -1,0 +1,23 @@
+"use strict";
+const assert=require("node:assert/strict");
+const C=require("../assets/js/set-builder/catalog.js"),W=require("../assets/js/set-builder/workbench.js"),A=require("../assets/js/set-builder/assemblies.js");
+let g=W.blank();
+g.devices=[W.fromCatalog("bmpcc6k-original","cam"),W.fromCatalog("atomos-ninja","mon"),W.fromCatalog("aputure-storm-400x","light"),W.fromCatalog("blackmagic-atem-mini-pro","atem")];
+g.links=[W.link("a","cam","hdmi-out","mon","hdmi-in"),W.link("b","mon","hdmi-out","atem","hdmi-in-1")];
+W.validate(g);A.migrate(g);A.validate(g);
+assert.equal(A.groups(g).length,8);
+assert.equal(A.view(g,"camera-1").devices.length,2);
+assert.equal(A.view(g,"light-1").devices.length,1);
+assert.equal(A.view(g,"camera-1").links.length,1);
+assert.equal(A.view(g,"interfaces").links.length,1);
+assert.equal(A.view(g,"camera-1","power").links.length,0);
+assert.equal(A.view(g,"camera-1").crossing.length,1);
+assert(A.guide(C,g,g.devices[0]).find(x=>x.type==="lens").models.some(x=>x.id==="sigma-1835-ef"));
+assert(!A.guide(C,g,g.devices[0]).find(x=>x.type==="lens").models.some(x=>x.id==="nikon-2470-z"));
+assert(A.guide(C,g,g.devices[2]).find(x=>x.type==="modifier").models.some(x=>x.id==="lightdome3"));
+assert(W.fromCatalog("hollyland-pyro-h-tx","tx").ports.some(x=>x.id==="hdmi-loop"));
+assert(!W.fromCatalog("mars400s-ii-tx","tx").ports.some(x=>x.id==="hdmi-loop"));
+assert.equal(W.fromCatalog("blackmagic-videohub-80x80-12g","router").ports.length,160);
+for(const m of C.models){const q=W.blank();q.devices=[W.fromCatalog(m.id,"model")];W.validate(q);assert(A.required(m.type).length>0);}
+assert(C.models.filter(m=>m.status==="indexed").every(x=>!Object.keys(x.spec).length));
+console.log("Department and model passport regression passed");
