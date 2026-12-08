@@ -21,7 +21,7 @@ const SetBuilder = (function createEngine(){
     recorder:[null,["audioPower","headphones","audioMedia"]]
   };
   function blank(){return {version:1,title:"Новый проект",idea:"",problem:"",solution:"",setups:[],crew:[],scenes:[],rates:{},stock:{}}}
-  function setup(kind="camera",id="s1"){return {id,kind,title:kind==="camera"?"Камера":kind==="light"?"Свет":"Звук",shift:"1",hours:4,features:[],notes:""}}
+  function setup(kind="camera",id="s1"){return {id,kind,title:kind==="camera"?"Камера":kind==="light"?"Свет":"Звук",shift:"1",hours:4,features:[],notes:"",assignments:{}}}
   function expand(s){
     if(!["camera","light","audio"].includes(s.kind))throw Error("unknown setup");
     const f=new Set(s.features), nodes=[],edges=[],seen=new Set();
@@ -80,7 +80,14 @@ const SetBuilder = (function createEngine(){
   function validate(p){
     if(!p||p.version!==1||!Array.isArray(p.setups)||p.setups.length>100||!Array.isArray(p.crew)||p.crew.length>200||!Array.isArray(p.scenes)||p.scenes.length>200||!p.rates||!p.stock)throw Error("Неверный формат проекта");
     for(const k of ["title","idea","problem","solution"])if(typeof p[k]!=="string"||p[k].length>20000)throw Error("Некорректное поле "+k);
-    const ids=new Set();for(const s of p.setups){if(!s||typeof s.id!=="string"||ids.has(s.id)||!["camera","light","audio"].includes(s.kind)||typeof s.title!=="string"||typeof s.shift!=="string"||!Array.isArray(s.features)||s.features.some(f=>!Object.hasOwn(features,f))||!Number.isFinite(s.hours)||s.hours<0||typeof s.notes!=="string")throw Error("Некорректный комплект");ids.add(s.id);}
+    const ids=new Set();for(const s of p.setups){if(!s||typeof s.id!=="string"||ids.has(s.id)||!["camera","light","audio"].includes(s.kind)||typeof s.title!=="string"||typeof s.shift!=="string"||!Array.isArray(s.features)||s.features.some(f=>!Object.hasOwn(features,f))||!Number.isFinite(s.hours)||s.hours<0||typeof s.notes!=="string")throw Error("Некорректный комплект");ids.add(s.id);
+      if(s.assignments!==undefined){
+        if(!s.assignments||typeof s.assignments!=="object"||Array.isArray(s.assignments)||Object.keys(s.assignments).length>100)throw Error("Некорректные назначения техники");
+        for(const [key,a] of Object.entries(s.assignments)){
+          if(!/^[A-Za-z][A-Za-z0-9-]{0,100}$/.test(key)||["constructor","prototype","__proto__"].includes(key)||!a||!Object.hasOwn(catalog,a.type)||typeof a.gearId!=="string"||!a.gearId||a.gearId.length>128||typeof a.model!=="string"||!a.model.trim()||a.model.length>300||!["own","rental","other"].includes(a.source)||typeof a.vendor!=="string"||a.vendor.length>300||!(a.rate===null||(Number.isFinite(a.rate)&&a.rate>=0)))throw Error("Некорректная модель оборудования");
+        }
+      }
+    }
     for(const arr of [p.crew,p.scenes])for(const x of arr)if(!x||!Object.values(x).every(v=>typeof v==="string"&&v.length<20000))throw Error("Некорректная строка");
     for(const field of ["rates","stock"])for(const [k,v] of Object.entries(p[field]))if(!Object.hasOwn(catalog,k)||!(typeof v==="number"&&Number.isFinite(v)&&v>=0))throw Error("Некорректные расчёты");
     return p;
