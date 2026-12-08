@@ -56,6 +56,8 @@ const SetBuilderWorkbench=(function createWorkbench(C,R){
  "mars400s-ii-tx":[power("dc-in","in","DC (тип уточнить)",6,16),power("battery","in","NP-F"),power("usb-power","in","USB-C",5,5)],
  "mars400s-ii-rx":[power("dc-in","in","DC (тип уточнить)",6,16),power("battery","in","NP-F"),power("usb-power","in","USB-C",5,5)],
  "sony-npfz100":[power("battery-out","out","NP-FZ100")],
+ "nikon-en-el15c":[power("battery-out","out","EN-EL15c")],
+ "sony-npf570":[power("battery-out","out","NP-F570")],
  "sigma-1835-ef":[other("mount","in","EF","EF","mechanical")],
  "nikon-2470-z":[other("mount","in","Z","Z","mechanical")],
  "sony-1655g":[other("mount","in","E","E","mechanical")],
@@ -92,7 +94,8 @@ const SetBuilderWorkbench=(function createWorkbench(C,R){
  function removeDevice(g,id){g.devices=g.devices.filter(d=>d.id!==id);g.links=g.links.filter(l=>l.from!==id&&l.to!==id)}
  function removePort(g,d,id){const dev=g.devices.find(x=>x.id===d);dev.ports=dev.ports.filter(p=>p.id!==id);g.links=g.links.filter(l=>!(l.from===d&&l.out===id||l.to===d&&l.in===id))}
  function check(g){
-  validate(g);const ds=new Map(g.devices.map(d=>[d.id,d])),used=new Map(),issues=[],rows=[];
+  validate(g);const ds=new Map(g.devices.map(d=>[d.id,d])),used=new Map(),issues=[],issueDetails=[],rows=[];
+  function report(d,message){const text=d.name+": "+message;issues.push(text);issueDetails.push({device:d.id,text})}
   const key=(d,p)=>d+":"+p;
   for(const l of g.links)for(const k of [key(l.from,l.out),key(l.to,l.in)])used.set(k,(used.get(k)||0)+1);
   for(const l of g.links){
@@ -123,9 +126,9 @@ const SetBuilderWorkbench=(function createWorkbench(C,R){
    rows.push({...l,domain:a.domain,status,reasons:[...conflicts,...unknown,...notes].concat(status==="partial"?["Предварительно совпадает; проверить по паспорту и на стенде"]:[])});
   }
   for(const d of g.devices){
-   if(!d.ports.length)issues.push(d.name+": паспорт портов отсутствует");
-   if(d.watts!==null&&d.watts>0&&!g.links.some(l=>l.to===d.id&&d.ports.find(p=>p.id===l.in)?.domain==="power"))issues.push(d.name+": источник питания не назначен или штатная батарея не описана");
-   if(d.category==="lamp"||d.category==="stand"||d.category==="grip")issues.push(d.name+": механическая устойчивость и нагрузки не сертифицированы");
+   if(!d.ports.length)report(d,"паспорт портов отсутствует");
+   if(d.watts!==null&&d.watts>0&&!g.links.some(l=>l.to===d.id&&d.ports.find(p=>p.id===l.in)?.domain==="power"))report(d,"источник питания не назначен или штатная батарея не описана");
+   if(d.category==="lamp"||d.category==="stand"||d.category==="grip")report(d,"механическая устойчивость и нагрузки не сертифицированы");
   }
   const energy=[];
   for(const d of g.devices.filter(x=>x.capacity!==null||x.maxWatts!==null)){
@@ -133,13 +136,13 @@ const SetBuilderWorkbench=(function createWorkbench(C,R){
    const unique=[...new Map(targets.map(x=>[x.id,x])).values()];
    const total=unique.length&&unique.every(x=>x.watts!==null)?unique.reduce((v,x)=>v+x.watts,0):null;
    const overload=total!==null&&d.maxWatts!==null&&total>d.maxWatts;
-   if(overload)issues.push(d.name+": превышена суммарная заявленная мощность");
-   if(unique.length&&d.maxWatts===null)issues.push(d.name+": суммарный лимит выходов неизвестен");
+   if(overload)report(d,"превышена суммарная заявленная мощность");
+   if(unique.length&&d.maxWatts===null)report(d,"суммарный лимит выходов неизвестен");
    const calc=total>0&&d.capacity>0?R.energy([total],d.capacity,g.usable/100,g.hours,g.reserve/100):null;
-   energy.push({name:d.name,targets:unique.map(x=>x.name),total,overload,runtime:calc?.runtime??null,count:calc?.count??null});
+   energy.push({id:d.id,name:d.name,targets:unique.map(x=>x.name),total,overload,runtime:calc?.runtime??null,count:calc?.count??null});
   }
   const bom=new Map();for(const d of g.devices)bom.set(d.name,(bom.get(d.name)||0)+1);for(const l of g.links){const row=rows.find(x=>x.id===l.id);if(!["radio","mechanical"].includes(row.domain)){const name=l.cable||"Кабель: уточнить";bom.set(name,(bom.get(name)||0)+1)}}
-  return {rows,issues,energy,bom:[...bom].map(([name,qty])=>({name,qty}))};
+  return {rows,issues,issueDetails,energy,bom:[...bom].map(([name,qty])=>({name,qty}))};
  }
  function suggest(g,from,to){
   const a=g.devices.find(d=>d.id===from),b=g.devices.find(d=>d.id===to);if(!a||!b||from===to)return [];
