@@ -92,7 +92,7 @@ const SetBuilderCatalog=(function catalogAPI(models){
  function matchingStandard(key){return models.filter(m=>standardRefs(m).refs.includes(key));}
  const find=(q="",type="")=>models.filter(x=>(!type||type===x.type)&&`${x.name} ${x.notes}`.toLowerCase().includes(q.toLowerCase()));
  function cablesFor(a,b){if(!a||!b||a.dir!=="out"||b.dir!=="in"||a.domain!==b.domain||!a.protocol||!S.protocolSame(a.protocol,b.protocol,a.domain)||!["video","audio","data","control"].includes(a.domain))return [];
- return models.filter(m=>m.type==="cable"&&S.same("protocol",m.spec.protocol,a.protocol)&&((S.same("connector",m.spec.endA,a.connector)&&S.same("connector",m.spec.endB,b.connector))||(S.same("connector",m.spec.endB,a.connector)&&S.same("connector",m.spec.endA,b.connector)))&&["endA","endB","protocol"].every(k=>m.fieldSources?.[k])).sort((x,y)=>(x.spec.lengthM??Infinity)-(y.spec.lengthM??Infinity));
+ return models.filter(m=>m.type==="cable"&&S.protocolSame(m.spec.protocol,a.protocol,a.domain)&&((S.same("connector",m.spec.endA,a.connector)&&S.same("connector",m.spec.endB,b.connector))||(S.same("connector",m.spec.endB,a.connector)&&S.same("connector",m.spec.endA,b.connector)))&&["endA","endB","protocol"].every(k=>m.fieldSources?.[k])).sort((x,y)=>(x.spec.lengthM??Infinity)-(y.spec.lengthM??Infinity));
  }
  function check(a,b,domain){
   if(!a||!b)return {status:"unknown",text:"Нужны точные модели обоих устройств"};
@@ -103,7 +103,7 @@ const SetBuilderCatalog=(function catalogAPI(models){
   if(domain==="signal"){
    if(a.type==="tx"&&b.type==="rx")return match(x.radio,y.radio,"Семейство радиосистемы");
    const out=x.videoOut||x.audioOut,inp=y.videoIn||y.audioIn;
-   if(out&&inp){const common=out.filter(i=>inp.some(j=>S.same("protocol",i,j)));return common.length?{status:"partial",text:"Общий интерфейс: "+common.join(", ")+"; кабель, формат и настройки проверить"}:{status:"conflict",text:"Нет общего интерфейса; требуется проверенный преобразователь"}}
+   if(out&&inp){const common=out.filter(i=>inp.some(j=>S.protocolSame(i,j,"video")));return common.length?{status:"partial",text:"Общий интерфейс: "+common.join(", ")+"; кабель, формат и настройки проверить"}:{status:"conflict",text:"Нет общего интерфейса; требуется проверенный преобразователь"}}
   }
   return {status:"unknown",text:"Недостаточно данных для этой связи"};
  }
