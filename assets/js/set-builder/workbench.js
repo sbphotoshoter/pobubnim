@@ -72,8 +72,8 @@ const SetBuilderWorkbench=(function createWorkbench(C,R){
   const m=C.get(model);if(!m)throw Error("Модель отсутствует");
   const r=R.ports[model],k=known[model];
   const base=r?r.ports.map(p=>({...p,connector:p.connector==="BNC SDI"?"BNC":p.connector,domain:p.connector==="Mars II RF"?"radio":"video",protocol:p.connector==="Mars II RF"?"Mars II RF":p.connector.includes("HDMI")?"HDMI":"SDI"})):k?.ports||[];
-  const ports=[...base,...(supplemental[model]||[])].map(p=>({minV:null,maxV:null,maxA:null,polarity:"",...p,formats:p.formats||[],source:r?.source||k?.source||m.source,evidence:"partial"}));
-  return {id,model,name:m.name,category:m.type,ports,watts:r?.watts??k?.watts??null,capacity:m.spec.capacityWh??null,maxWatts:null,notes:"",source:r?.source||k?.source||m.source,group:"1"};
+  const ports=(m.ports?.length?m.ports:[...base,...(supplemental[model]||[])]).map(p=>({minV:null,maxV:null,maxA:null,polarity:"",...p,formats:p.formats||[],source:p.source||r?.source||k?.source||m.source,evidence:"partial"}));
+  return {id,model,name:m.name,category:m.type,ports,watts:r?.watts??k?.watts??(m.fieldSources?.wattsMax?m.spec.wattsMax:null)??(m.fieldSources?.wattsTypicalUpper?m.spec.wattsTypicalUpper:null),capacity:m.spec.capacityWh??null,maxWatts:m.fieldSources?.maxWatts?m.spec.maxWatts:null,notes:m.ports?.length?m.notes:"",source:r?.source||k?.source||m.source,group:"1"};
  }
  function custom(id,name,category="custom"){return {id,model:"",name,category,ports:[],watts:null,capacity:null,maxWatts:null,notes:"",source:"",group:"1"}}
  function validate(g){
@@ -86,7 +86,7 @@ const SetBuilderWorkbench=(function createWorkbench(C,R){
    ds.set(d.id,d)
   }
   const ids=new Set();
-  for(const l of g.links){if(!l||!validId(l.id)||ids.has(l.id)||!ds.has(l.from)||!ds.has(l.to)||l.from===l.to||!ds.get(l.from).ports.some(p=>p.id===l.out)||!ds.get(l.to).ports.some(p=>p.id===l.in)||!str(l.cable,250)||!str(l.format,100)||!str(l.endA,100)||!str(l.endB,100)||!str(l.cableProtocol,100)||!num(l.cableA))throw Error("Некорректное соединение");ids.add(l.id)}
+  for(const l of g.links){if(!l||!validId(l.id)||ids.has(l.id)||!ds.has(l.from)||!ds.has(l.to)||l.from===l.to||!ds.get(l.from).ports.some(p=>p.id===l.out)||!ds.get(l.to).ports.some(p=>p.id===l.in)||!str(l.cable,250)||!str(l.format,100)||!str(l.endA,100)||!str(l.endB,100)||!str(l.cableProtocol,100)||!num(l.cableA)||(l.cableModel!==undefined&&!str(l.cableModel,100)))throw Error("Некорректное соединение");ids.add(l.id)}
   return g;
  }
  function port(id,dir,domain,connector,protocol){return {id,dir,domain,connector,protocol,formats:[],source:"",evidence:"user",minV:null,maxV:null,maxA:null,polarity:""}}
@@ -110,9 +110,10 @@ const SetBuilderWorkbench=(function createWorkbench(C,R){
     if(!l.cable||!l.endA||!l.endB||!l.cableProtocol)unknown.push("Не подтверждены кабель, оба конца и протокол");
     else {if(l.endA!==a.connector||l.endB!==b.connector)conflicts.push("Концы кабеля не совпадают с разъёмами");if(l.cableProtocol!==a.protocol||l.cableProtocol!==b.protocol)conflicts.push("Протокол кабеля не совпадает")}
    }
+   if(l.cableModel){const m=C.get(l.cableModel);if(!m||!C.cablesFor(a,b).some(x=>x.id===m.id)||l.cable!==m.name)unknown.push("Выбранный кабель не совпадает с текущей записью каталога; перепроверить модель");}
    if(a.domain==="video"){
     if(!l.format||!a.formats.length||!b.formats.length)unknown.push("Не подтверждён формат сигнала обоих портов");
-    else if(!a.formats.includes(l.format)||!b.formats.includes(l.format))conflicts.push("Выбранный формат отсутствует в паспорте");
+    else if(!a.formats.includes(l.format)||!b.formats.includes(l.format)){if((!a.formats.includes(l.format)&&a.formatsComplete===false)||(!b.formats.includes(l.format)&&b.formatsComplete===false))unknown.push("Формат не входит в подтверждённое подмножество; сверить полную таблицу");else conflicts.push("Выбранный формат отсутствует в паспорте");}
    }
    if(a.domain==="power"){
     if(![a.minV,a.maxV,b.minV,b.maxV,a.maxA,b.maxA,l.cableA].every(Number.isFinite)||!a.polarity||!b.polarity)unknown.push("Не хватает напряжения по диапазону, тока или полярности");
@@ -126,7 +127,8 @@ const SetBuilderWorkbench=(function createWorkbench(C,R){
    rows.push({...l,domain:a.domain,status,reasons:[...conflicts,...unknown,...notes].concat(status==="partial"?["Предварительно совпадает; проверить по паспорту и на стенде"]:[])});
   }
   for(const d of g.devices){
-   if(!d.ports.length)report(d,"паспорт портов отсутствует");
+   if(!d.ports.length&&!["media","filter","modifier","grip","stand","tripod","mattebox","cable"].includes(d.category))report(d,"паспорт портов отсутствует");
+   const model=C.get(d.model);if(model&&C.classify&&["family","kit-variant","variant-sensitive"].includes(C.classify(model).kind))report(d,"Уточнить точную ревизию/комплектацию: запись не гарантирует единичный физический прибор");
    if(d.watts!==null&&d.watts>0&&!g.links.some(l=>l.to===d.id&&d.ports.find(p=>p.id===l.in)?.domain==="power"))report(d,"источник питания не назначен или штатная батарея не описана");
    if(d.category==="lamp"||d.category==="stand"||d.category==="grip")report(d,"механическая устойчивость и нагрузки не сертифицированы");
   }
