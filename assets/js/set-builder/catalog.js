@@ -33,7 +33,9 @@ const SetBuilderCatalog=(function catalogAPI(models){
         "CFast",
         "SD UHS-II",
         "USB-C SSD"
-      ]
+      ],
+      "videoOutputCount": 1,
+      "videoMax": "1080p60"
     },
     "notes": "Не путать с оригинальной 6K и 6K Pro; проверить режим записи и носитель.",
     "checked": "2026-12-08",
@@ -49,7 +51,9 @@ const SetBuilderCatalog=(function catalogAPI(models){
       "battery": "NP-F570",
       "videoOut": [
         "HDMI"
-      ]
+      ],
+      "videoOutputCount": 1,
+      "videoMax": "1080p60"
     },
     "notes": "Встроенные ND; проверка внешнего питания отдельно.",
     "checked": "2026-12-08",
@@ -255,6 +259,62 @@ const SetBuilderCatalog=(function catalogAPI(models){
       "battery": "NP-FZ100"
     },
     "notes": "Семейство аккумулятора, не универсальное внешнее питание.",
+    "checked": "2026-12-08",
+    "status": "partial"
+  },
+  {
+    "id": "sony-1655g",
+    "type": "lens",
+    "name": "Sony E 16–55mm F2.8 G",
+    "source": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel1655g/specifications",
+    "spec": {
+      "mount": "E",
+      "coverage": "APS-C"
+    },
+    "notes": "Версия E-mount; проверить режим покрытия.",
+    "checked": "2026-12-08",
+    "status": "partial"
+  },
+  {
+    "id": "smallrig-vb99se-4608",
+    "type": "extBattery",
+    "name": "SmallRig VB99 SE (4608)",
+    "source": "https://www.smallrig.com/VB99-SE-mini-V-Mount-Battery-4608.html",
+    "spec": {
+      "capacityWh": 99,
+      "powerOutputs": [
+        "BP",
+        "D-Tap",
+        "USB-C",
+        "USB-A",
+        "DC 8V",
+        "DC 12V"
+      ]
+    },
+    "notes": "Тип выходов не доказывает допустимое подключение. Уточнить напряжение, полярность, ток и суммарную нагрузку.",
+    "checked": "2026-12-08",
+    "status": "partial"
+  },
+  {
+    "id": "bmpcc6k-original",
+    "type": "camera",
+    "name": "Blackmagic Pocket Cinema Camera 6K (2019)",
+    "source": "https://d16lwq5o0fvd7.cloudfront.net/files/documents/Product%20Documents/blackmagic-pocket-cinema-camera-6k-techspecs.pdf",
+    "spec": {
+      "mount": "EF",
+      "battery": "LP-E6",
+      "videoOut": [
+        "HDMI"
+      ],
+      "videoConnector": "HDMI Type A",
+      "videoOutputCount": 1,
+      "media": [
+        "CFast 2.0",
+        "SD UHS-II",
+        "USB-C SSD"
+      ]
+    },
+    "notes": "Архивный паспорт производителя в зеркале. Отдельная модель, не G2/Pro. Визуальное открытие PDF не удалось; текстовые поля сверены по извлечённой спецификации и независимому обзору.",
     "checked": "2026-12-08",
     "status": "partial"
   }
