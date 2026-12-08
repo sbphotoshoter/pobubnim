@@ -22,6 +22,15 @@ await evalJS("(()=>{const x=document.querySelector('[data-scope=wb-view][data-ke
 await click('[data-action="wb-add-model"]');await click('[data-action="wb-plan-view"][data-value="layout"]');await click('[data-action="lp-add"]');await click('[data-action="lp-marker"][data-value="subject"]');
 assert.equal(await evalJS("JSON.parse(localStorage.getItem('pobubnim-set-builder-v1')).engineering.layouts[0].items.length"),1);
 await click('[data-action="wb-save-assembly"]');await click('[data-tab="profile"]');assert(await evalJS("document.body.innerText.includes('Smoke preset')"));
-for(const [width,height] of [[390,844],[844,390],[768,1024],[1440,900]]){await cdp("Emulation.setDeviceMetricsOverride",{width,height,deviceScaleFactor:1,mobile:width<768});await click('[data-tab="workbench"]');assert(await evalJS("document.documentElement.scrollWidth<=innerWidth+2"),"Horizontal overflow at "+width);await click('[data-tab="profile"]');assert(await evalJS("document.documentElement.scrollWidth<=innerWidth+2"),"Profile overflow at "+width)}
+await click('[data-tab="catalog"]');assert.equal(await evalJS("document.querySelectorAll('.catalog-grid article.device-card').length"),24);
+await click('[data-action="catalog-group"][data-value="lighting"]');
+await evalJS("(()=>{const x=document.querySelector('[data-scope=catalog][data-key=query]');x.value='amaran 200x S';x.dispatchEvent(new Event('change',{bubbles:true}));return true})()");
+await click('[data-action="catalog-add-assembly"][data-value="amaran-200x-s"]');
+assert(await evalJS("JSON.parse(localStorage.getItem('pobubnim-set-builder-v1')).engineering.devices.some(x=>x.model==='amaran-200x-s')"));
+await click('[data-action="wb-starter"][data-value="camera-wireless"]');
+assert(await evalJS("JSON.parse(localStorage.getItem('pobubnim-set-builder-v1')).engineering.links.length===4"));
+await evalJS("(()=>{const x=document.querySelector('[data-action=wb-cable-model]');if(!x)return false;x.click();return true})()");
+assert(await evalJS("JSON.parse(localStorage.getItem('pobubnim-set-builder-v1')).engineering.links.some(x=>x.cableModel==='smallrig-2956')"));
+for(const [width,height] of [[390,844],[844,390],[768,1024],[1440,900]]){await cdp("Emulation.setDeviceMetricsOverride",{width,height,deviceScaleFactor:1,mobile:width<768});await click('[data-tab="workbench"]');assert(await evalJS("document.documentElement.scrollWidth<=innerWidth+2"),"Horizontal overflow at "+width);await click('[data-tab="profile"]');assert(await evalJS("document.documentElement.scrollWidth<=innerWidth+2"),"Profile overflow at "+width);await click('[data-tab="catalog"]');assert(await evalJS("document.documentElement.scrollWidth<=innerWidth+2"),"Catalogue overflow at "+width)}
 assert.deepEqual(errors,[]);ws.close();console.log("Chromium smoke passed");
 })().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>{browser.kill();try{fs.rmSync(dir,{recursive:true,force:true})}catch{}});
