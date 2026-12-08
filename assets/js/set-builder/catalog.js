@@ -22,7 +22,7 @@ const SetBuilderCatalog=(function catalogAPI(models){
     "id": "bmpcc6kg2",
     "type": "camera",
     "name": "Blackmagic Pocket Cinema Camera 6K G2",
-    "source": "https://www.blackmagicdesign.com/uk/products/blackmagicpocketcinemacamera/techspecs",
+    "source": "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs",
     "spec": {
       "mount": "EF",
       "battery": "NP-F570",
@@ -39,17 +39,204 @@ const SetBuilderCatalog=(function catalogAPI(models){
       "coverage": "Super 35",
       "mediaSlots": 2,
       "dcMinV": 12,
-      "dcMaxV": 20
+      "dcMaxV": 20,
+      "audioIn": [
+        "Mini XLR",
+        "3.5mm"
+      ],
+      "audioInputCount": 3,
+      "phantomOptions": [
+        48
+      ],
+      "recordModes": [
+        "BRAW CBR 3:1/5:1/8:1/12:1",
+        "BRAW CQ Q0/Q1/Q3/Q5",
+        "ProRes 422 HQ/422/LT/Proxy"
+      ],
+      "control": [
+        "Bluetooth",
+        "USB PTP",
+        "HDMI ATEM"
+      ],
+      "batteryLifeMin": 60,
+      "batteryLifeCondition": "6K RAW 24fps CFast, экран 50%"
     },
     "notes": "Два физических слота и отдельный USB-C для внешнего диска. Режим записи и одобренный носитель сверяются отдельно. Не переносить паспорт на оригинальную 6K 2019.",
     "checked": "2026-12-09",
-    "status": "partial"
+    "status": "partial",
+    "fieldSources": {
+      "audioIn": {
+        "url": "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "audioInputCount": {
+        "url": "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "phantomOptions": {
+        "url": "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "recordModes": {
+        "url": "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "control": {
+        "url": "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "dcMinV": {
+        "url": "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "dcMaxV": {
+        "url": "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "media": {
+        "url": "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "mediaSlots": {
+        "url": "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "battery": {
+        "url": "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "batteryLifeMin": {
+        "url": "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "batteryLifeCondition": {
+        "url": "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "ports": [
+      {
+        "id": "hdmi-out",
+        "dir": "out",
+        "domain": "video",
+        "connector": "HDMI A",
+        "protocol": "HDMI",
+        "formats": [
+          "1080p24",
+          "1080p25",
+          "1080p30",
+          "1080p50",
+          "1080p60"
+        ],
+        "source": "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "dc-in",
+        "dir": "in",
+        "domain": "power",
+        "connector": "2-pin locking DC",
+        "protocol": "DC",
+        "minV": 12,
+        "maxV": 20,
+        "maxA": null,
+        "source": "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "battery",
+        "dir": "in",
+        "domain": "power",
+        "connector": "NP-F570",
+        "protocol": "DC",
+        "minV": null,
+        "maxV": null,
+        "maxA": null,
+        "source": "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "mini-xlr-1",
+        "dir": "in",
+        "domain": "audio",
+        "connector": "Mini XLR",
+        "protocol": "analog audio",
+        "source": "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "mini-xlr-2",
+        "dir": "in",
+        "domain": "audio",
+        "connector": "Mini XLR",
+        "protocol": "analog audio",
+        "source": "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "mic-in",
+        "dir": "in",
+        "domain": "audio",
+        "connector": "3.5 mm TRS",
+        "protocol": "analog audio",
+        "source": "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "headphones",
+        "dir": "out",
+        "domain": "audio",
+        "connector": "3.5 mm TRS",
+        "protocol": "analog audio",
+        "source": "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "usb-c",
+        "dir": "out",
+        "domain": "data",
+        "connector": "USB-C",
+        "protocol": "USB",
+        "source": "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "lens",
+        "dir": "out",
+        "domain": "mechanical",
+        "connector": "EF",
+        "protocol": "EF",
+        "source": "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      }
+    ]
   },
   {
     "id": "bmpcc6kpro",
     "type": "camera",
     "name": "Blackmagic Pocket Cinema Camera 6K Pro",
-    "source": "https://www.blackmagicdesign.com/uk/products/blackmagicpocketcinemacamera/techspecs",
+    "source": "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs",
     "spec": {
       "mount": "EF",
       "battery": "NP-F570",
@@ -66,11 +253,198 @@ const SetBuilderCatalog=(function catalogAPI(models){
       ],
       "mediaSlots": 2,
       "dcMinV": 12,
-      "dcMaxV": 20
+      "dcMaxV": 20,
+      "audioIn": [
+        "Mini XLR",
+        "3.5mm"
+      ],
+      "audioInputCount": 3,
+      "phantomOptions": [
+        48
+      ],
+      "recordModes": [
+        "BRAW CBR 3:1/5:1/8:1/12:1",
+        "BRAW CQ Q0/Q1/Q3/Q5",
+        "ProRes 422 HQ/422/LT/Proxy"
+      ],
+      "control": [
+        "Bluetooth",
+        "USB PTP",
+        "HDMI ATEM"
+      ],
+      "batteryLifeMin": 60,
+      "batteryLifeCondition": "6K RAW 24fps CFast, экран 50%"
     },
     "notes": "Два физических слота и отдельный USB-C для внешнего диска. Режим записи и одобренный носитель сверяются отдельно. Не переносить паспорт на оригинальную 6K 2019.",
     "checked": "2026-12-09",
-    "status": "partial"
+    "status": "partial",
+    "fieldSources": {
+      "audioIn": {
+        "url": "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "audioInputCount": {
+        "url": "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "phantomOptions": {
+        "url": "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "recordModes": {
+        "url": "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "control": {
+        "url": "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "dcMinV": {
+        "url": "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "dcMaxV": {
+        "url": "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "media": {
+        "url": "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "mediaSlots": {
+        "url": "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "battery": {
+        "url": "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "batteryLifeMin": {
+        "url": "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "batteryLifeCondition": {
+        "url": "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "ports": [
+      {
+        "id": "hdmi-out",
+        "dir": "out",
+        "domain": "video",
+        "connector": "HDMI A",
+        "protocol": "HDMI",
+        "formats": [
+          "1080p24",
+          "1080p25",
+          "1080p30",
+          "1080p50",
+          "1080p60"
+        ],
+        "source": "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "dc-in",
+        "dir": "in",
+        "domain": "power",
+        "connector": "2-pin locking DC",
+        "protocol": "DC",
+        "minV": 12,
+        "maxV": 20,
+        "maxA": null,
+        "source": "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "battery",
+        "dir": "in",
+        "domain": "power",
+        "connector": "NP-F570",
+        "protocol": "DC",
+        "minV": null,
+        "maxV": null,
+        "maxA": null,
+        "source": "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "mini-xlr-1",
+        "dir": "in",
+        "domain": "audio",
+        "connector": "Mini XLR",
+        "protocol": "analog audio",
+        "source": "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "mini-xlr-2",
+        "dir": "in",
+        "domain": "audio",
+        "connector": "Mini XLR",
+        "protocol": "analog audio",
+        "source": "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "mic-in",
+        "dir": "in",
+        "domain": "audio",
+        "connector": "3.5 mm TRS",
+        "protocol": "analog audio",
+        "source": "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "headphones",
+        "dir": "out",
+        "domain": "audio",
+        "connector": "3.5 mm TRS",
+        "protocol": "analog audio",
+        "source": "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "usb-c",
+        "dir": "out",
+        "domain": "data",
+        "connector": "USB-C",
+        "protocol": "USB",
+        "source": "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "lens",
+        "dir": "out",
+        "domain": "mechanical",
+        "connector": "EF",
+        "protocol": "EF",
+        "source": "https://www.blackmagicdesign.com/products/blackmagicpocketcinemacamera/techspecs",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      }
+    ]
   },
   {
     "id": "nikon-z6iii",
@@ -115,14 +489,98 @@ const SetBuilderCatalog=(function catalogAPI(models){
     "id": "sigma-1835-ef",
     "type": "lens",
     "name": "Sigma 18–35mm F1.8 DC HSM Art (Canon EF)",
-    "source": "https://www.sigma-global.com/en/lenses/a013_18_35_18/?tab=specification",
+    "source": "https://www.bhphotovideo.com/c/product/967344-REG/sigma_18_35mm_f1_8_dc_hsm.html",
     "spec": {
       "mount": "EF",
-      "coverage": "APS-C"
+      "coverage": "APS-C",
+      "focalRange": [
+        18,
+        35
+      ],
+      "aperture": "1.8",
+      "minAperture": 16,
+      "filterDiameter": 72,
+      "massKg": 0.81,
+      "focusControl": "AF",
+      "minFocusM": 0.28,
+      "stabilization": "none",
+      "dimensionsMm": [
+        78,
+        121
+      ]
     },
-    "notes": "Версия EF; проверить электронное управление и покрытие выбранного режима.",
-    "checked": "2026-12-08",
-    "status": "partial"
+    "notes": "Данные конкретной EF-версии по карточке B&H; другие байонеты не объединены.",
+    "checked": "2026-12-09",
+    "status": "partial",
+    "fieldSources": {
+      "mount": {
+        "url": "https://www.bhphotovideo.com/c/product/967344-REG/sigma_18_35mm_f1_8_dc_hsm.html",
+        "kind": "retailer",
+        "date": "2026-12-09"
+      },
+      "coverage": {
+        "url": "https://www.bhphotovideo.com/c/product/967344-REG/sigma_18_35mm_f1_8_dc_hsm.html",
+        "kind": "retailer",
+        "date": "2026-12-09"
+      },
+      "focalRange": {
+        "url": "https://www.bhphotovideo.com/c/product/967344-REG/sigma_18_35mm_f1_8_dc_hsm.html",
+        "kind": "retailer",
+        "date": "2026-12-09"
+      },
+      "aperture": {
+        "url": "https://www.bhphotovideo.com/c/product/967344-REG/sigma_18_35mm_f1_8_dc_hsm.html",
+        "kind": "retailer",
+        "date": "2026-12-09"
+      },
+      "minAperture": {
+        "url": "https://www.bhphotovideo.com/c/product/967344-REG/sigma_18_35mm_f1_8_dc_hsm.html",
+        "kind": "retailer",
+        "date": "2026-12-09"
+      },
+      "filterDiameter": {
+        "url": "https://www.bhphotovideo.com/c/product/967344-REG/sigma_18_35mm_f1_8_dc_hsm.html",
+        "kind": "retailer",
+        "date": "2026-12-09"
+      },
+      "massKg": {
+        "url": "https://www.bhphotovideo.com/c/product/967344-REG/sigma_18_35mm_f1_8_dc_hsm.html",
+        "kind": "retailer",
+        "date": "2026-12-09"
+      },
+      "focusControl": {
+        "url": "https://www.bhphotovideo.com/c/product/967344-REG/sigma_18_35mm_f1_8_dc_hsm.html",
+        "kind": "retailer",
+        "date": "2026-12-09"
+      },
+      "minFocusM": {
+        "url": "https://www.bhphotovideo.com/c/product/967344-REG/sigma_18_35mm_f1_8_dc_hsm.html",
+        "kind": "retailer",
+        "date": "2026-12-09"
+      },
+      "stabilization": {
+        "url": "https://www.bhphotovideo.com/c/product/967344-REG/sigma_18_35mm_f1_8_dc_hsm.html",
+        "kind": "retailer",
+        "date": "2026-12-09"
+      },
+      "dimensionsMm": {
+        "url": "https://www.bhphotovideo.com/c/product/967344-REG/sigma_18_35mm_f1_8_dc_hsm.html",
+        "kind": "retailer",
+        "date": "2026-12-09"
+      }
+    },
+    "ports": [
+      {
+        "id": "mount",
+        "dir": "in",
+        "domain": "mechanical",
+        "connector": "EF",
+        "protocol": "EF",
+        "source": "https://www.bhphotovideo.com/c/product/967344-REG/sigma_18_35mm_f1_8_dc_hsm.html",
+        "sourceKind": "retailer",
+        "checked": "2026-12-09"
+      }
+    ]
   },
   {
     "id": "nikon-2470-z",
@@ -284,11 +742,74 @@ const SetBuilderCatalog=(function catalogAPI(models){
     "source": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel1655g/specifications",
     "spec": {
       "mount": "E",
-      "coverage": "APS-C"
+      "coverage": "APS-C",
+      "focalRange": [
+        16,
+        55
+      ],
+      "aperture": "2.8",
+      "filterDiameter": 67,
+      "massKg": 0.494,
+      "zoomControl": "manual",
+      "minFocusM": 0.33
     },
     "notes": "Версия E-mount; проверить режим покрытия.",
-    "checked": "2026-12-08",
-    "status": "partial"
+    "checked": "2026-12-09",
+    "status": "partial",
+    "fieldSources": {
+      "mount": {
+        "url": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel1655g/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "coverage": {
+        "url": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel1655g/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "focalRange": {
+        "url": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel1655g/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "aperture": {
+        "url": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel1655g/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "filterDiameter": {
+        "url": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel1655g/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "massKg": {
+        "url": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel1655g/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "zoomControl": {
+        "url": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel1655g/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "minFocusM": {
+        "url": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel1655g/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "ports": [
+      {
+        "id": "mount",
+        "dir": "in",
+        "domain": "mechanical",
+        "connector": "E",
+        "protocol": "E",
+        "source": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel1655g/specifications",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      }
+    ]
   },
   {
     "id": "smallrig-vb99se-4608",
@@ -314,7 +835,7 @@ const SetBuilderCatalog=(function catalogAPI(models){
     "id": "bmpcc6k-original",
     "type": "camera",
     "name": "Blackmagic Pocket Cinema Camera 6K (2019)",
-    "source": "https://d16lwq5o0fvd7.cloudfront.net/files/documents/Product%20Documents/blackmagic-pocket-cinema-camera-6k-techspecs.pdf",
+    "source": "https://www.bhphotovideo.com/c/product/1556560-REG/blackmagic_design_cinecampochdef6k_azden_mickit_pocket_cinema_camera_6k.html",
     "spec": {
       "mount": "EF",
       "battery": "LP-E6",
@@ -327,11 +848,70 @@ const SetBuilderCatalog=(function catalogAPI(models){
         "CFast 2.0",
         "SD UHS-II",
         "USB-C SSD"
-      ]
+      ],
+      "audioInputCount": 2,
+      "audioIn": [
+        "Mini XLR",
+        "3.5mm"
+      ],
+      "phantomOptions": [
+        48
+      ],
+      "massKg": 0.898,
+      "mountPoints": [
+        "1/4-20"
+      ],
+      "sensorResolution": [
+        6144,
+        3456
+      ],
+      "builtInND": false
     },
-    "notes": "Архивный паспорт производителя в зеркале. Отдельная модель, не G2/Pro. Визуальное открытие PDF не удалось; текстовые поля сверены по извлечённой спецификации и независимому обзору.",
-    "checked": "2026-12-08",
-    "status": "partial"
+    "notes": "Архивная оригинальная 6K: данные конкретной модели B&H; прежние источники портов сохраняются. Не переносить на G2/Pro.",
+    "checked": "2026-12-09",
+    "status": "partial",
+    "fieldSources": {
+      "audioInputCount": {
+        "url": "https://www.bhphotovideo.com/c/product/1556560-REG/blackmagic_design_cinecampochdef6k_azden_mickit_pocket_cinema_camera_6k.html",
+        "kind": "retailer",
+        "date": "2026-12-09"
+      },
+      "audioIn": {
+        "url": "https://www.bhphotovideo.com/c/product/1556560-REG/blackmagic_design_cinecampochdef6k_azden_mickit_pocket_cinema_camera_6k.html",
+        "kind": "retailer",
+        "date": "2026-12-09"
+      },
+      "phantomOptions": {
+        "url": "https://www.bhphotovideo.com/c/product/1556560-REG/blackmagic_design_cinecampochdef6k_azden_mickit_pocket_cinema_camera_6k.html",
+        "kind": "retailer",
+        "date": "2026-12-09"
+      },
+      "massKg": {
+        "url": "https://www.bhphotovideo.com/c/product/1556560-REG/blackmagic_design_cinecampochdef6k_azden_mickit_pocket_cinema_camera_6k.html",
+        "kind": "retailer",
+        "date": "2026-12-09"
+      },
+      "mountPoints": {
+        "url": "https://www.bhphotovideo.com/c/product/1556560-REG/blackmagic_design_cinecampochdef6k_azden_mickit_pocket_cinema_camera_6k.html",
+        "kind": "retailer",
+        "date": "2026-12-09"
+      },
+      "sensorResolution": {
+        "url": "https://www.bhphotovideo.com/c/product/1556560-REG/blackmagic_design_cinecampochdef6k_azden_mickit_pocket_cinema_camera_6k.html",
+        "kind": "retailer",
+        "date": "2026-12-09"
+      },
+      "builtInND": {
+        "url": "https://www.bhphotovideo.com/c/product/1556560-REG/blackmagic_design_cinecampochdef6k_azden_mickit_pocket_cinema_camera_6k.html",
+        "kind": "retailer",
+        "date": "2026-12-09"
+      },
+      "battery": {
+        "url": "https://www.bhphotovideo.com/c/product/1556560-REG/blackmagic_design_cinecampochdef6k_azden_mickit_pocket_cinema_camera_6k.html",
+        "kind": "retailer",
+        "date": "2026-12-09"
+      }
+    }
   },
   {
     "id": "sony-fx3",
@@ -1339,11 +1919,213 @@ const SetBuilderCatalog=(function catalogAPI(models){
     "id": "hollyland-mars-4k-tx",
     "type": "tx",
     "name": "Hollyland Mars 4K TX",
-    "source": "https://faq.hollyland.com/firmware-updates/video-solutions/pyro-7-ultra",
-    "spec": {},
-    "notes": "Индекс модели/семейства. Точный вариант, порты, питание и комплектность требуют проверки по паспорту.",
-    "checked": null,
-    "status": "indexed"
+    "source": "https://www.hollyland.com/product/mars-4k",
+    "spec": {
+      "radio": "mars-4k",
+      "videoIn": [
+        "HDMI",
+        "SDI"
+      ],
+      "videoOut": [],
+      "videoInputCount": 2,
+      "videoOutputCount": 0,
+      "loop": false,
+      "dcMinV": 6,
+      "dcMaxV": 16,
+      "wattsMax": 8.5,
+      "powerRating": "typical upper estimate",
+      "massKg": 0.223,
+      "latencyMs": 60,
+      "formats": [
+        "720p50",
+        "720p60",
+        "1080i50",
+        "1080i60",
+        "1080p24",
+        "1080p25",
+        "1080p30",
+        "1080p50",
+        "1080p60"
+      ],
+      "battery": "NP-F",
+      "rangeLOSmeters": 150
+    },
+    "notes": "Форматы внесены как подтверждённое подмножество; дробные частоты и режимы сверяются отдельно. Питание: разъём, полярность и ток проверяются по конкретному источнику.",
+    "checked": "2026-12-09",
+    "status": "partial",
+    "fieldSources": {
+      "radio": {
+        "url": "https://www.hollyland.com/product/mars-4k",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoIn": {
+        "url": "https://www.hollyland.com/product/mars-4k",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoOut": {
+        "url": "https://www.hollyland.com/product/mars-4k",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoInputCount": {
+        "url": "https://www.hollyland.com/product/mars-4k",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoOutputCount": {
+        "url": "https://www.hollyland.com/product/mars-4k",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "loop": {
+        "url": "https://www.hollyland.com/product/mars-4k",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "dcMinV": {
+        "url": "https://www.hollyland.com/product/mars-4k",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "dcMaxV": {
+        "url": "https://www.hollyland.com/product/mars-4k",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "wattsMax": {
+        "url": "https://www.hollyland.com/product/mars-4k",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "powerRating": {
+        "url": "https://www.hollyland.com/product/mars-4k",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "massKg": {
+        "url": "https://www.hollyland.com/product/mars-4k",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "latencyMs": {
+        "url": "https://www.hollyland.com/product/mars-4k",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "formats": {
+        "url": "https://www.hollyland.com/product/mars-4k",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "battery": {
+        "url": "https://www.hollyland.com/product/mars-4k",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "rangeLOSmeters": {
+        "url": "https://www.hollyland.com/product/mars-4k",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "ports": [
+      {
+        "id": "dc-in",
+        "dir": "in",
+        "domain": "power",
+        "connector": "DC 2.0mm core",
+        "protocol": "DC",
+        "minV": 6,
+        "maxV": 16,
+        "maxA": null,
+        "source": "https://www.hollyland.com/product/mars-4k",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "battery",
+        "dir": "in",
+        "domain": "power",
+        "connector": "NP-F",
+        "protocol": "DC",
+        "minV": 6.8,
+        "maxV": 8.4,
+        "maxA": null,
+        "source": "https://www.hollyland.com/product/mars-4k",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "usb-power",
+        "dir": "in",
+        "domain": "power",
+        "connector": "USB-C",
+        "protocol": "DC",
+        "minV": 5,
+        "maxV": 5,
+        "maxA": 2.5,
+        "source": "https://www.hollyland.com/product/mars-4k",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "hdmi-in",
+        "dir": "in",
+        "domain": "video",
+        "connector": "HDMI A",
+        "protocol": "HDMI",
+        "formats": [
+          "720p50",
+          "720p60",
+          "1080i50",
+          "1080i60",
+          "1080p24",
+          "1080p25",
+          "1080p30",
+          "1080p50",
+          "1080p60",
+          "2160p24",
+          "2160p25",
+          "2160p30"
+        ],
+        "source": "https://www.hollyland.com/product/mars-4k",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "sdi-in",
+        "dir": "in",
+        "domain": "video",
+        "connector": "BNC",
+        "protocol": "SDI",
+        "formats": [
+          "720p50",
+          "720p60",
+          "1080i50",
+          "1080i60",
+          "1080p24",
+          "1080p25",
+          "1080p30",
+          "1080p50",
+          "1080p60"
+        ],
+        "source": "https://www.hollyland.com/product/mars-4k",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "rf-out",
+        "dir": "out",
+        "domain": "radio",
+        "connector": "Hollyland mars-4k",
+        "protocol": "Hollyland mars-4k",
+        "source": "https://www.hollyland.com/product/mars-4k",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      }
+    ]
   },
   {
     "id": "hollyland-pyro-h-tx",
@@ -1372,41 +2154,844 @@ const SetBuilderCatalog=(function catalogAPI(models){
     "id": "hollyland-pyro-s-tx",
     "type": "tx",
     "name": "Hollyland Pyro S TX",
-    "source": "https://faq.hollyland.com/firmware-updates/video-solutions/pyro-7-ultra",
-    "spec": {},
-    "notes": "Индекс модели/семейства. Точный вариант, порты, питание и комплектность требуют проверки по паспорту.",
-    "checked": null,
-    "status": "indexed"
+    "source": "https://www.hollyland.com/product/pyro-s",
+    "spec": {
+      "radio": "pyro-s",
+      "videoIn": [
+        "HDMI",
+        "SDI"
+      ],
+      "videoOut": [],
+      "videoInputCount": 2,
+      "videoOutputCount": 0,
+      "loop": false,
+      "dcMinV": 6,
+      "dcMaxV": 16,
+      "wattsMax": 11,
+      "powerRating": "manufacturer upper estimate",
+      "massKg": 0.207,
+      "latencyMs": 50,
+      "formats": [
+        "720p50",
+        "720p60",
+        "1080i50",
+        "1080i60",
+        "1080p24",
+        "1080p25",
+        "1080p30",
+        "1080p50",
+        "1080p60"
+      ],
+      "battery": "NP-F",
+      "rangeLOSmeters": 400
+    },
+    "notes": "Форматы внесены как подтверждённое подмножество; дробные частоты и режимы сверяются отдельно. Питание: разъём, полярность и ток проверяются по конкретному источнику.",
+    "checked": "2026-12-09",
+    "status": "partial",
+    "fieldSources": {
+      "radio": {
+        "url": "https://www.hollyland.com/product/pyro-s",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoIn": {
+        "url": "https://www.hollyland.com/product/pyro-s",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoOut": {
+        "url": "https://www.hollyland.com/product/pyro-s",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoInputCount": {
+        "url": "https://www.hollyland.com/product/pyro-s",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoOutputCount": {
+        "url": "https://www.hollyland.com/product/pyro-s",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "loop": {
+        "url": "https://www.hollyland.com/product/pyro-s",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "dcMinV": {
+        "url": "https://www.hollyland.com/product/pyro-s",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "dcMaxV": {
+        "url": "https://www.hollyland.com/product/pyro-s",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "wattsMax": {
+        "url": "https://www.hollyland.com/product/pyro-s",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "powerRating": {
+        "url": "https://www.hollyland.com/product/pyro-s",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "massKg": {
+        "url": "https://www.hollyland.com/product/pyro-s",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "latencyMs": {
+        "url": "https://www.hollyland.com/product/pyro-s",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "formats": {
+        "url": "https://www.hollyland.com/product/pyro-s",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "battery": {
+        "url": "https://www.hollyland.com/product/pyro-s",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "rangeLOSmeters": {
+        "url": "https://www.hollyland.com/product/pyro-s",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "ports": [
+      {
+        "id": "dc-in",
+        "dir": "in",
+        "domain": "power",
+        "connector": "DC 2.0mm core",
+        "protocol": "DC",
+        "minV": 6,
+        "maxV": 16,
+        "maxA": null,
+        "source": "https://www.hollyland.com/product/pyro-s",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "battery",
+        "dir": "in",
+        "domain": "power",
+        "connector": "NP-F",
+        "protocol": "DC",
+        "minV": 6.8,
+        "maxV": 8.4,
+        "maxA": null,
+        "source": "https://www.hollyland.com/product/pyro-s",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "hdmi-in",
+        "dir": "in",
+        "domain": "video",
+        "connector": "HDMI A",
+        "protocol": "HDMI",
+        "formats": [
+          "720p50",
+          "720p60",
+          "1080i50",
+          "1080i60",
+          "1080p24",
+          "1080p25",
+          "1080p30",
+          "1080p50",
+          "1080p60",
+          "2160p24",
+          "2160p25",
+          "2160p30"
+        ],
+        "source": "https://www.hollyland.com/product/pyro-s",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "sdi-in",
+        "dir": "in",
+        "domain": "video",
+        "connector": "BNC",
+        "protocol": "SDI",
+        "formats": [
+          "720p50",
+          "720p60",
+          "1080i50",
+          "1080i60",
+          "1080p24",
+          "1080p25",
+          "1080p30",
+          "1080p50",
+          "1080p60"
+        ],
+        "source": "https://www.hollyland.com/product/pyro-s",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "rf-out",
+        "dir": "out",
+        "domain": "radio",
+        "connector": "Hollyland pyro-s",
+        "protocol": "Hollyland pyro-s",
+        "source": "https://www.hollyland.com/product/pyro-s",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      }
+    ]
   },
   {
     "id": "hollyland-cosmo-c1-tx",
     "type": "tx",
     "name": "Hollyland Cosmo C1 TX",
-    "source": "https://faq.hollyland.com/firmware-updates/video-solutions/pyro-7-ultra",
-    "spec": {},
-    "notes": "Индекс модели/семейства. Точный вариант, порты, питание и комплектность требуют проверки по паспорту.",
-    "checked": null,
-    "status": "indexed"
+    "source": "https://www.hollyland.com/product/cosmo-c1",
+    "spec": {
+      "radio": "cosmo-c1",
+      "videoIn": [
+        "HDMI",
+        "SDI"
+      ],
+      "videoOut": [
+        "SDI"
+      ],
+      "videoInputCount": 2,
+      "videoOutputCount": 1,
+      "loop": true,
+      "dcMinV": 6,
+      "dcMaxV": 16,
+      "wattsMax": 9,
+      "powerRating": "manufacturer upper estimate",
+      "massKg": 0.214,
+      "latencyMs": 40,
+      "formats": [
+        "720p50",
+        "720p60",
+        "1080i50",
+        "1080i60",
+        "1080p24",
+        "1080p25",
+        "1080p30",
+        "1080p50",
+        "1080p60"
+      ]
+    },
+    "notes": "Форматы внесены как подтверждённое подмножество; дробные частоты и режимы сверяются отдельно. Питание: разъём, полярность и ток проверяются по конкретному источнику.",
+    "checked": "2026-12-09",
+    "status": "partial",
+    "fieldSources": {
+      "radio": {
+        "url": "https://www.hollyland.com/product/cosmo-c1",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoIn": {
+        "url": "https://www.hollyland.com/product/cosmo-c1",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoOut": {
+        "url": "https://www.hollyland.com/product/cosmo-c1",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoInputCount": {
+        "url": "https://www.hollyland.com/product/cosmo-c1",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoOutputCount": {
+        "url": "https://www.hollyland.com/product/cosmo-c1",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "loop": {
+        "url": "https://www.hollyland.com/product/cosmo-c1",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "dcMinV": {
+        "url": "https://www.hollyland.com/product/cosmo-c1",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "dcMaxV": {
+        "url": "https://www.hollyland.com/product/cosmo-c1",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "wattsMax": {
+        "url": "https://www.hollyland.com/product/cosmo-c1",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "powerRating": {
+        "url": "https://www.hollyland.com/product/cosmo-c1",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "massKg": {
+        "url": "https://www.hollyland.com/product/cosmo-c1",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "latencyMs": {
+        "url": "https://www.hollyland.com/product/cosmo-c1",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "formats": {
+        "url": "https://www.hollyland.com/product/cosmo-c1",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "ports": [
+      {
+        "id": "dc-in",
+        "dir": "in",
+        "domain": "power",
+        "connector": "DC (тип уточнить)",
+        "protocol": "DC",
+        "minV": 6,
+        "maxV": 16,
+        "maxA": null,
+        "source": "https://www.hollyland.com/product/cosmo-c1",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "usb-power",
+        "dir": "in",
+        "domain": "power",
+        "connector": "USB-C",
+        "protocol": "DC",
+        "minV": 5,
+        "maxV": 5,
+        "maxA": 2,
+        "source": "https://www.hollyland.com/product/cosmo-c1",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "hdmi-in",
+        "dir": "in",
+        "domain": "video",
+        "connector": "HDMI A",
+        "protocol": "HDMI",
+        "formats": [
+          "720p50",
+          "720p60",
+          "1080i50",
+          "1080i60",
+          "1080p24",
+          "1080p25",
+          "1080p30",
+          "1080p50",
+          "1080p60"
+        ],
+        "source": "https://www.hollyland.com/product/cosmo-c1",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "sdi-in",
+        "dir": "in",
+        "domain": "video",
+        "connector": "BNC",
+        "protocol": "SDI",
+        "formats": [
+          "720p50",
+          "720p60",
+          "1080i50",
+          "1080i60",
+          "1080p24",
+          "1080p25",
+          "1080p30",
+          "1080p50",
+          "1080p60"
+        ],
+        "source": "https://www.hollyland.com/product/cosmo-c1",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "rf-out",
+        "dir": "out",
+        "domain": "radio",
+        "connector": "Hollyland cosmo-c1",
+        "protocol": "Hollyland cosmo-c1",
+        "source": "https://www.hollyland.com/product/cosmo-c1",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "sdi-loop",
+        "dir": "out",
+        "domain": "video",
+        "connector": "BNC",
+        "protocol": "SDI",
+        "formats": [
+          "720p50",
+          "720p60",
+          "1080i50",
+          "1080i60",
+          "1080p24",
+          "1080p25",
+          "1080p30",
+          "1080p50",
+          "1080p60"
+        ],
+        "source": "https://www.hollyland.com/product/cosmo-c1",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      }
+    ]
   },
   {
     "id": "hollyland-cosmo-c2-tx",
     "type": "tx",
     "name": "Hollyland Cosmo C2 TX",
-    "source": "https://faq.hollyland.com/firmware-updates/video-solutions/pyro-7-ultra",
-    "spec": {},
-    "notes": "Индекс модели/семейства. Точный вариант, порты, питание и комплектность требуют проверки по паспорту.",
-    "checked": null,
-    "status": "indexed"
+    "source": "https://www.hollyland.com/product/cosmo-c2",
+    "spec": {
+      "radio": "cosmo-c2",
+      "videoIn": [
+        "HDMI",
+        "SDI"
+      ],
+      "videoOut": [
+        "SDI"
+      ],
+      "videoInputCount": 2,
+      "videoOutputCount": 1,
+      "loop": true,
+      "dcMinV": 6,
+      "dcMaxV": 16,
+      "wattsMax": 10,
+      "powerRating": "manufacturer upper estimate",
+      "massKg": 0.21,
+      "latencyMs": 33,
+      "formats": [
+        "720p50",
+        "720p60",
+        "1080i50",
+        "1080i60",
+        "1080p24",
+        "1080p25",
+        "1080p30",
+        "1080p50",
+        "1080p60"
+      ],
+      "battery": "NP-F",
+      "rangeLOSmeters": 1000,
+      "maxTxPerRx": 2
+    },
+    "notes": "Форматы внесены как подтверждённое подмножество; дробные частоты и режимы сверяются отдельно. Питание: разъём, полярность и ток проверяются по конкретному источнику.",
+    "checked": "2026-12-09",
+    "status": "partial",
+    "fieldSources": {
+      "radio": {
+        "url": "https://www.hollyland.com/product/cosmo-c2",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoIn": {
+        "url": "https://www.hollyland.com/product/cosmo-c2",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoOut": {
+        "url": "https://www.hollyland.com/product/cosmo-c2",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoInputCount": {
+        "url": "https://www.hollyland.com/product/cosmo-c2",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoOutputCount": {
+        "url": "https://www.hollyland.com/product/cosmo-c2",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "loop": {
+        "url": "https://www.hollyland.com/product/cosmo-c2",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "dcMinV": {
+        "url": "https://www.hollyland.com/product/cosmo-c2",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "dcMaxV": {
+        "url": "https://www.hollyland.com/product/cosmo-c2",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "wattsMax": {
+        "url": "https://www.hollyland.com/product/cosmo-c2",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "powerRating": {
+        "url": "https://www.hollyland.com/product/cosmo-c2",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "massKg": {
+        "url": "https://www.hollyland.com/product/cosmo-c2",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "latencyMs": {
+        "url": "https://www.hollyland.com/product/cosmo-c2",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "formats": {
+        "url": "https://www.hollyland.com/product/cosmo-c2",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "battery": {
+        "url": "https://www.hollyland.com/product/cosmo-c2",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "rangeLOSmeters": {
+        "url": "https://www.hollyland.com/product/cosmo-c2",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "maxTxPerRx": {
+        "url": "https://www.hollyland.com/product/cosmo-c2",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "ports": [
+      {
+        "id": "dc-in",
+        "dir": "in",
+        "domain": "power",
+        "connector": "DC 2.0mm core",
+        "protocol": "DC",
+        "minV": 6,
+        "maxV": 16,
+        "maxA": null,
+        "source": "https://www.hollyland.com/product/cosmo-c2",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "battery",
+        "dir": "in",
+        "domain": "power",
+        "connector": "NP-F",
+        "protocol": "DC",
+        "minV": 6.8,
+        "maxV": 8.4,
+        "maxA": null,
+        "source": "https://www.hollyland.com/product/cosmo-c2",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "hdmi-in",
+        "dir": "in",
+        "domain": "video",
+        "connector": "HDMI A",
+        "protocol": "HDMI",
+        "formats": [
+          "720p50",
+          "720p60",
+          "1080i50",
+          "1080i60",
+          "1080p24",
+          "1080p25",
+          "1080p30",
+          "1080p50",
+          "1080p60"
+        ],
+        "source": "https://www.hollyland.com/product/cosmo-c2",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "sdi-in",
+        "dir": "in",
+        "domain": "video",
+        "connector": "BNC",
+        "protocol": "SDI",
+        "formats": [
+          "720p50",
+          "720p60",
+          "1080i50",
+          "1080i60",
+          "1080p24",
+          "1080p25",
+          "1080p30",
+          "1080p50",
+          "1080p60"
+        ],
+        "source": "https://www.hollyland.com/product/cosmo-c2",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "rf-out",
+        "dir": "out",
+        "domain": "radio",
+        "connector": "Hollyland cosmo-c2",
+        "protocol": "Hollyland cosmo-c2",
+        "source": "https://www.hollyland.com/product/cosmo-c2",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "sdi-loop",
+        "dir": "out",
+        "domain": "video",
+        "connector": "BNC",
+        "protocol": "SDI",
+        "formats": [
+          "720p50",
+          "720p60",
+          "1080i50",
+          "1080i60",
+          "1080p24",
+          "1080p25",
+          "1080p30",
+          "1080p50",
+          "1080p60"
+        ],
+        "source": "https://www.hollyland.com/product/cosmo-c2",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      }
+    ]
   },
   {
     "id": "hollyland-mars-4k-rx",
     "type": "rx",
     "name": "Hollyland Mars 4K RX",
-    "source": "https://faq.hollyland.com/firmware-updates/video-solutions/pyro-7-ultra",
-    "spec": {},
-    "notes": "Индекс модели/семейства. Точный вариант, порты, питание и комплектность требуют проверки по паспорту.",
-    "checked": null,
-    "status": "indexed"
+    "source": "https://www.hollyland.com/product/mars-4k",
+    "spec": {
+      "radio": "mars-4k",
+      "videoIn": [],
+      "videoOut": [
+        "HDMI",
+        "SDI"
+      ],
+      "videoInputCount": 0,
+      "videoOutputCount": 2,
+      "loop": false,
+      "dcMinV": 6,
+      "dcMaxV": 16,
+      "wattsMax": 5,
+      "powerRating": "typical upper estimate",
+      "massKg": 0.223,
+      "latencyMs": 60,
+      "formats": [
+        "720p50",
+        "720p60",
+        "1080i50",
+        "1080i60",
+        "1080p24",
+        "1080p25",
+        "1080p30",
+        "1080p50",
+        "1080p60"
+      ],
+      "battery": "NP-F",
+      "rangeLOSmeters": 150
+    },
+    "notes": "Форматы внесены как подтверждённое подмножество; дробные частоты и режимы сверяются отдельно. Питание: разъём, полярность и ток проверяются по конкретному источнику.",
+    "checked": "2026-12-09",
+    "status": "partial",
+    "fieldSources": {
+      "radio": {
+        "url": "https://www.hollyland.com/product/mars-4k",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoIn": {
+        "url": "https://www.hollyland.com/product/mars-4k",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoOut": {
+        "url": "https://www.hollyland.com/product/mars-4k",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoInputCount": {
+        "url": "https://www.hollyland.com/product/mars-4k",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoOutputCount": {
+        "url": "https://www.hollyland.com/product/mars-4k",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "loop": {
+        "url": "https://www.hollyland.com/product/mars-4k",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "dcMinV": {
+        "url": "https://www.hollyland.com/product/mars-4k",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "dcMaxV": {
+        "url": "https://www.hollyland.com/product/mars-4k",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "wattsMax": {
+        "url": "https://www.hollyland.com/product/mars-4k",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "powerRating": {
+        "url": "https://www.hollyland.com/product/mars-4k",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "massKg": {
+        "url": "https://www.hollyland.com/product/mars-4k",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "latencyMs": {
+        "url": "https://www.hollyland.com/product/mars-4k",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "formats": {
+        "url": "https://www.hollyland.com/product/mars-4k",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "battery": {
+        "url": "https://www.hollyland.com/product/mars-4k",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "rangeLOSmeters": {
+        "url": "https://www.hollyland.com/product/mars-4k",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "ports": [
+      {
+        "id": "dc-in",
+        "dir": "in",
+        "domain": "power",
+        "connector": "DC 2.0mm core",
+        "protocol": "DC",
+        "minV": 6,
+        "maxV": 16,
+        "maxA": null,
+        "source": "https://www.hollyland.com/product/mars-4k",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "battery",
+        "dir": "in",
+        "domain": "power",
+        "connector": "NP-F",
+        "protocol": "DC",
+        "minV": 6.8,
+        "maxV": 8.4,
+        "maxA": null,
+        "source": "https://www.hollyland.com/product/mars-4k",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "usb-power",
+        "dir": "in",
+        "domain": "power",
+        "connector": "USB-C",
+        "protocol": "DC",
+        "minV": 5,
+        "maxV": 5,
+        "maxA": 2.5,
+        "source": "https://www.hollyland.com/product/mars-4k",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "hdmi-out",
+        "dir": "out",
+        "domain": "video",
+        "connector": "HDMI A",
+        "protocol": "HDMI",
+        "formats": [
+          "720p50",
+          "720p60",
+          "1080i50",
+          "1080i60",
+          "1080p24",
+          "1080p25",
+          "1080p30",
+          "1080p50",
+          "1080p60",
+          "2160p24",
+          "2160p25",
+          "2160p30"
+        ],
+        "source": "https://www.hollyland.com/product/mars-4k",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "sdi-out",
+        "dir": "out",
+        "domain": "video",
+        "connector": "BNC",
+        "protocol": "SDI",
+        "formats": [
+          "720p50",
+          "720p60",
+          "1080i50",
+          "1080i60",
+          "1080p24",
+          "1080p25",
+          "1080p30",
+          "1080p50",
+          "1080p60"
+        ],
+        "source": "https://www.hollyland.com/product/mars-4k",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "rf-in",
+        "dir": "in",
+        "domain": "radio",
+        "connector": "Hollyland mars-4k",
+        "protocol": "Hollyland mars-4k",
+        "source": "https://www.hollyland.com/product/mars-4k",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      }
+    ]
   },
   {
     "id": "hollyland-pyro-h-rx",
@@ -1431,31 +3016,669 @@ const SetBuilderCatalog=(function catalogAPI(models){
     "id": "hollyland-pyro-s-rx",
     "type": "rx",
     "name": "Hollyland Pyro S RX",
-    "source": "https://faq.hollyland.com/firmware-updates/video-solutions/pyro-7-ultra",
-    "spec": {},
-    "notes": "Индекс модели/семейства. Точный вариант, порты, питание и комплектность требуют проверки по паспорту.",
-    "checked": null,
-    "status": "indexed"
+    "source": "https://www.hollyland.com/product/pyro-s",
+    "spec": {
+      "radio": "pyro-s",
+      "videoIn": [],
+      "videoOut": [
+        "HDMI",
+        "SDI"
+      ],
+      "videoInputCount": 0,
+      "videoOutputCount": 2,
+      "loop": false,
+      "dcMinV": 6,
+      "dcMaxV": 16,
+      "wattsMax": 8,
+      "powerRating": "manufacturer upper estimate",
+      "massKg": 0.207,
+      "latencyMs": 50,
+      "formats": [
+        "720p50",
+        "720p60",
+        "1080i50",
+        "1080i60",
+        "1080p24",
+        "1080p25",
+        "1080p30",
+        "1080p50",
+        "1080p60"
+      ],
+      "battery": "NP-F",
+      "rangeLOSmeters": 400
+    },
+    "notes": "Форматы внесены как подтверждённое подмножество; дробные частоты и режимы сверяются отдельно. Питание: разъём, полярность и ток проверяются по конкретному источнику.",
+    "checked": "2026-12-09",
+    "status": "partial",
+    "fieldSources": {
+      "radio": {
+        "url": "https://www.hollyland.com/product/pyro-s",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoIn": {
+        "url": "https://www.hollyland.com/product/pyro-s",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoOut": {
+        "url": "https://www.hollyland.com/product/pyro-s",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoInputCount": {
+        "url": "https://www.hollyland.com/product/pyro-s",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoOutputCount": {
+        "url": "https://www.hollyland.com/product/pyro-s",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "loop": {
+        "url": "https://www.hollyland.com/product/pyro-s",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "dcMinV": {
+        "url": "https://www.hollyland.com/product/pyro-s",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "dcMaxV": {
+        "url": "https://www.hollyland.com/product/pyro-s",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "wattsMax": {
+        "url": "https://www.hollyland.com/product/pyro-s",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "powerRating": {
+        "url": "https://www.hollyland.com/product/pyro-s",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "massKg": {
+        "url": "https://www.hollyland.com/product/pyro-s",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "latencyMs": {
+        "url": "https://www.hollyland.com/product/pyro-s",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "formats": {
+        "url": "https://www.hollyland.com/product/pyro-s",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "battery": {
+        "url": "https://www.hollyland.com/product/pyro-s",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "rangeLOSmeters": {
+        "url": "https://www.hollyland.com/product/pyro-s",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "ports": [
+      {
+        "id": "dc-in",
+        "dir": "in",
+        "domain": "power",
+        "connector": "DC 2.0mm core",
+        "protocol": "DC",
+        "minV": 6,
+        "maxV": 16,
+        "maxA": null,
+        "source": "https://www.hollyland.com/product/pyro-s",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "battery",
+        "dir": "in",
+        "domain": "power",
+        "connector": "NP-F",
+        "protocol": "DC",
+        "minV": 6.8,
+        "maxV": 8.4,
+        "maxA": null,
+        "source": "https://www.hollyland.com/product/pyro-s",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "hdmi-out",
+        "dir": "out",
+        "domain": "video",
+        "connector": "HDMI A",
+        "protocol": "HDMI",
+        "formats": [
+          "720p50",
+          "720p60",
+          "1080i50",
+          "1080i60",
+          "1080p24",
+          "1080p25",
+          "1080p30",
+          "1080p50",
+          "1080p60",
+          "2160p24",
+          "2160p25",
+          "2160p30"
+        ],
+        "source": "https://www.hollyland.com/product/pyro-s",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "sdi-out",
+        "dir": "out",
+        "domain": "video",
+        "connector": "BNC",
+        "protocol": "SDI",
+        "formats": [
+          "720p50",
+          "720p60",
+          "1080i50",
+          "1080i60",
+          "1080p24",
+          "1080p25",
+          "1080p30",
+          "1080p50",
+          "1080p60"
+        ],
+        "source": "https://www.hollyland.com/product/pyro-s",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "rf-in",
+        "dir": "in",
+        "domain": "radio",
+        "connector": "Hollyland pyro-s",
+        "protocol": "Hollyland pyro-s",
+        "source": "https://www.hollyland.com/product/pyro-s",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      }
+    ]
   },
   {
     "id": "hollyland-cosmo-c1-rx",
     "type": "rx",
     "name": "Hollyland Cosmo C1 RX",
-    "source": "https://faq.hollyland.com/firmware-updates/video-solutions/pyro-7-ultra",
-    "spec": {},
-    "notes": "Индекс модели/семейства. Точный вариант, порты, питание и комплектность требуют проверки по паспорту.",
-    "checked": null,
-    "status": "indexed"
+    "source": "https://www.hollyland.com/product/cosmo-c1",
+    "spec": {
+      "radio": "cosmo-c1",
+      "videoIn": [],
+      "videoOut": [
+        "HDMI",
+        "SDI"
+      ],
+      "videoInputCount": 0,
+      "videoOutputCount": 3,
+      "loop": false,
+      "dcMinV": 6,
+      "dcMaxV": 16,
+      "wattsMax": 9,
+      "powerRating": "manufacturer upper estimate",
+      "massKg": 0.21,
+      "latencyMs": 40,
+      "formats": [
+        "720p50",
+        "720p60",
+        "1080i50",
+        "1080i60",
+        "1080p24",
+        "1080p25",
+        "1080p30",
+        "1080p50",
+        "1080p60"
+      ]
+    },
+    "notes": "Форматы внесены как подтверждённое подмножество; дробные частоты и режимы сверяются отдельно. Питание: разъём, полярность и ток проверяются по конкретному источнику.",
+    "checked": "2026-12-09",
+    "status": "partial",
+    "fieldSources": {
+      "radio": {
+        "url": "https://www.hollyland.com/product/cosmo-c1",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoIn": {
+        "url": "https://www.hollyland.com/product/cosmo-c1",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoOut": {
+        "url": "https://www.hollyland.com/product/cosmo-c1",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoInputCount": {
+        "url": "https://www.hollyland.com/product/cosmo-c1",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoOutputCount": {
+        "url": "https://www.hollyland.com/product/cosmo-c1",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "loop": {
+        "url": "https://www.hollyland.com/product/cosmo-c1",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "dcMinV": {
+        "url": "https://www.hollyland.com/product/cosmo-c1",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "dcMaxV": {
+        "url": "https://www.hollyland.com/product/cosmo-c1",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "wattsMax": {
+        "url": "https://www.hollyland.com/product/cosmo-c1",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "powerRating": {
+        "url": "https://www.hollyland.com/product/cosmo-c1",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "massKg": {
+        "url": "https://www.hollyland.com/product/cosmo-c1",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "latencyMs": {
+        "url": "https://www.hollyland.com/product/cosmo-c1",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "formats": {
+        "url": "https://www.hollyland.com/product/cosmo-c1",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "ports": [
+      {
+        "id": "dc-in",
+        "dir": "in",
+        "domain": "power",
+        "connector": "DC (тип уточнить)",
+        "protocol": "DC",
+        "minV": 6,
+        "maxV": 16,
+        "maxA": null,
+        "source": "https://www.hollyland.com/product/cosmo-c1",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "usb-power",
+        "dir": "in",
+        "domain": "power",
+        "connector": "USB-C",
+        "protocol": "DC",
+        "minV": 5,
+        "maxV": 5,
+        "maxA": 2,
+        "source": "https://www.hollyland.com/product/cosmo-c1",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "hdmi-out",
+        "dir": "out",
+        "domain": "video",
+        "connector": "HDMI A",
+        "protocol": "HDMI",
+        "formats": [
+          "720p50",
+          "720p60",
+          "1080i50",
+          "1080i60",
+          "1080p24",
+          "1080p25",
+          "1080p30",
+          "1080p50",
+          "1080p60"
+        ],
+        "source": "https://www.hollyland.com/product/cosmo-c1",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "sdi-out",
+        "dir": "out",
+        "domain": "video",
+        "connector": "BNC",
+        "protocol": "SDI",
+        "formats": [
+          "720p50",
+          "720p60",
+          "1080i50",
+          "1080i60",
+          "1080p24",
+          "1080p25",
+          "1080p30",
+          "1080p50",
+          "1080p60"
+        ],
+        "source": "https://www.hollyland.com/product/cosmo-c1",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "sdi-out-2",
+        "dir": "out",
+        "domain": "video",
+        "connector": "BNC",
+        "protocol": "SDI",
+        "formats": [
+          "720p50",
+          "720p60",
+          "1080i50",
+          "1080i60",
+          "1080p24",
+          "1080p25",
+          "1080p30",
+          "1080p50",
+          "1080p60"
+        ],
+        "source": "https://www.hollyland.com/product/cosmo-c1",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "rf-in",
+        "dir": "in",
+        "domain": "radio",
+        "connector": "Hollyland cosmo-c1",
+        "protocol": "Hollyland cosmo-c1",
+        "source": "https://www.hollyland.com/product/cosmo-c1",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      }
+    ]
   },
   {
     "id": "hollyland-cosmo-c2-rx",
     "type": "rx",
     "name": "Hollyland Cosmo C2 RX",
-    "source": "https://faq.hollyland.com/firmware-updates/video-solutions/pyro-7-ultra",
-    "spec": {},
-    "notes": "Индекс модели/семейства. Точный вариант, порты, питание и комплектность требуют проверки по паспорту.",
-    "checked": null,
-    "status": "indexed"
+    "source": "https://www.hollyland.com/product/cosmo-c2",
+    "spec": {
+      "radio": "cosmo-c2",
+      "videoIn": [],
+      "videoOut": [
+        "HDMI",
+        "SDI"
+      ],
+      "videoInputCount": 0,
+      "videoOutputCount": 4,
+      "loop": false,
+      "dcMinV": 6,
+      "dcMaxV": 16,
+      "wattsMax": 11,
+      "powerRating": "manufacturer upper estimate",
+      "massKg": 0.44,
+      "latencyMs": 33,
+      "formats": [
+        "720p50",
+        "720p60",
+        "1080i50",
+        "1080i60",
+        "1080p24",
+        "1080p25",
+        "1080p30",
+        "1080p50",
+        "1080p60"
+      ],
+      "battery": "V-mount",
+      "rangeLOSmeters": 1000,
+      "maxTxPerRx": 2
+    },
+    "notes": "Форматы внесены как подтверждённое подмножество; дробные частоты и режимы сверяются отдельно. Питание: разъём, полярность и ток проверяются по конкретному источнику.",
+    "checked": "2026-12-09",
+    "status": "partial",
+    "fieldSources": {
+      "radio": {
+        "url": "https://www.hollyland.com/product/cosmo-c2",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoIn": {
+        "url": "https://www.hollyland.com/product/cosmo-c2",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoOut": {
+        "url": "https://www.hollyland.com/product/cosmo-c2",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoInputCount": {
+        "url": "https://www.hollyland.com/product/cosmo-c2",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoOutputCount": {
+        "url": "https://www.hollyland.com/product/cosmo-c2",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "loop": {
+        "url": "https://www.hollyland.com/product/cosmo-c2",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "dcMinV": {
+        "url": "https://www.hollyland.com/product/cosmo-c2",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "dcMaxV": {
+        "url": "https://www.hollyland.com/product/cosmo-c2",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "wattsMax": {
+        "url": "https://www.hollyland.com/product/cosmo-c2",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "powerRating": {
+        "url": "https://www.hollyland.com/product/cosmo-c2",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "massKg": {
+        "url": "https://www.hollyland.com/product/cosmo-c2",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "latencyMs": {
+        "url": "https://www.hollyland.com/product/cosmo-c2",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "formats": {
+        "url": "https://www.hollyland.com/product/cosmo-c2",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "battery": {
+        "url": "https://www.hollyland.com/product/cosmo-c2",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "rangeLOSmeters": {
+        "url": "https://www.hollyland.com/product/cosmo-c2",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "maxTxPerRx": {
+        "url": "https://www.hollyland.com/product/cosmo-c2",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "ports": [
+      {
+        "id": "dc-in",
+        "dir": "in",
+        "domain": "power",
+        "connector": "DC 2.0mm core",
+        "protocol": "DC",
+        "minV": 6,
+        "maxV": 16,
+        "maxA": null,
+        "source": "https://www.hollyland.com/product/cosmo-c2",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "battery",
+        "dir": "in",
+        "domain": "power",
+        "connector": "V-mount",
+        "protocol": "DC",
+        "minV": 11.8,
+        "maxV": 16.8,
+        "maxA": null,
+        "source": "https://www.hollyland.com/product/cosmo-c2",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "hdmi-out",
+        "dir": "out",
+        "domain": "video",
+        "connector": "HDMI A",
+        "protocol": "HDMI",
+        "formats": [
+          "720p50",
+          "720p60",
+          "1080i50",
+          "1080i60",
+          "1080p24",
+          "1080p25",
+          "1080p30",
+          "1080p50",
+          "1080p60"
+        ],
+        "source": "https://www.hollyland.com/product/cosmo-c2",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "hdmi-out-2",
+        "dir": "out",
+        "domain": "video",
+        "connector": "HDMI A",
+        "protocol": "HDMI",
+        "formats": [
+          "720p50",
+          "720p60",
+          "1080i50",
+          "1080i60",
+          "1080p24",
+          "1080p25",
+          "1080p30",
+          "1080p50",
+          "1080p60"
+        ],
+        "source": "https://www.hollyland.com/product/cosmo-c2",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "sdi-out",
+        "dir": "out",
+        "domain": "video",
+        "connector": "BNC",
+        "protocol": "SDI",
+        "formats": [
+          "720p50",
+          "720p60",
+          "1080i50",
+          "1080i60",
+          "1080p24",
+          "1080p25",
+          "1080p30",
+          "1080p50",
+          "1080p60"
+        ],
+        "source": "https://www.hollyland.com/product/cosmo-c2",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "sdi-out-2",
+        "dir": "out",
+        "domain": "video",
+        "connector": "BNC",
+        "protocol": "SDI",
+        "formats": [
+          "720p50",
+          "720p60",
+          "1080i50",
+          "1080i60",
+          "1080p24",
+          "1080p25",
+          "1080p30",
+          "1080p50",
+          "1080p60"
+        ],
+        "source": "https://www.hollyland.com/product/cosmo-c2",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "rf-in",
+        "dir": "in",
+        "domain": "radio",
+        "connector": "Hollyland cosmo-c2",
+        "protocol": "Hollyland cosmo-c2",
+        "source": "https://www.hollyland.com/product/cosmo-c2",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "rf-in-2",
+        "dir": "in",
+        "domain": "radio",
+        "connector": "Hollyland cosmo-c2",
+        "protocol": "Hollyland cosmo-c2",
+        "source": "https://www.hollyland.com/product/cosmo-c2",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "ethernet",
+        "dir": "out",
+        "domain": "data",
+        "connector": "RJ45",
+        "protocol": "Ethernet",
+        "source": "https://www.hollyland.com/product/cosmo-c2",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      }
+    ]
   },
   {
     "id": "teradek-bolt-6-lt-tx",
@@ -1631,11 +3854,122 @@ const SetBuilderCatalog=(function catalogAPI(models){
     "id": "aputure-storm-80c",
     "type": "lamp",
     "name": "Aputure STORM 80c",
-    "source": "https://aputure.com/en-US/pages/downloads",
-    "spec": {},
-    "notes": "Индекс модели/семейства. Точный вариант, порты, питание и комплектность требуют проверки по паспорту.",
-    "checked": null,
-    "status": "indexed"
+    "source": "https://aputure.com/EN-US/products/storm-80c",
+    "spec": {
+      "lightType": "BLAIR-CG LED",
+      "modifierMount": "Mini ProLock",
+      "cctRangeK": [
+        1800,
+        20000
+      ],
+      "headMassKg": 1.35,
+      "massCondition": "с йоком",
+      "control": [
+        "DMX",
+        "RDM",
+        "CRMX",
+        "Sidus Link"
+      ],
+      "environment": "−20…45 °C",
+      "powerInput": [
+        "19V adapter",
+        "14.4V V-mount via accessory",
+        "USB-C 20V 5A"
+      ]
+    },
+    "notes": "80 W — класс источника, не суммарное потребление; точную нагрузку проверить. Стандартный Bowens требует адаптера.",
+    "checked": "2026-12-09",
+    "status": "partial",
+    "fieldSources": {
+      "lightType": {
+        "url": "https://aputure.com/EN-US/products/storm-80c",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "modifierMount": {
+        "url": "https://aputure.com/EN-US/products/storm-80c",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "cctRangeK": {
+        "url": "https://aputure.com/EN-US/products/storm-80c",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "headMassKg": {
+        "url": "https://aputure.com/EN-US/products/storm-80c",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "massCondition": {
+        "url": "https://aputure.com/EN-US/products/storm-80c",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "control": {
+        "url": "https://aputure.com/EN-US/products/storm-80c",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "environment": {
+        "url": "https://aputure.com/EN-US/products/storm-80c",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "powerInput": {
+        "url": "https://aputure.com/EN-US/products/storm-80c",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "ports": [
+      {
+        "id": "modifier",
+        "dir": "out",
+        "domain": "mechanical",
+        "connector": "Mini ProLock",
+        "protocol": "Mini ProLock",
+        "source": "https://aputure.com/EN-US/products/storm-80c",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "dc-in",
+        "dir": "in",
+        "domain": "power",
+        "connector": "5.5mm DC barrel",
+        "protocol": "DC",
+        "minV": null,
+        "maxV": null,
+        "maxA": null,
+        "source": "https://aputure.com/EN-US/products/storm-80c",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "usb-power",
+        "dir": "in",
+        "domain": "power",
+        "connector": "USB-C",
+        "protocol": "DC",
+        "minV": 20,
+        "maxV": 20,
+        "maxA": 5,
+        "source": "https://aputure.com/EN-US/products/storm-80c",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "dmx",
+        "dir": "in",
+        "domain": "control",
+        "connector": "Locking 3-pin DMX",
+        "protocol": "DMX",
+        "source": "https://aputure.com/EN-US/products/storm-80c",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      }
+    ]
   },
   {
     "id": "aputure-storm-400x",
@@ -1833,11 +4167,40 @@ const SetBuilderCatalog=(function catalogAPI(models){
     "id": "aputure-light-dome-40",
     "type": "modifier",
     "name": "Aputure Light Dome 40",
-    "source": "https://aputure.com/EN-US/product-families/storm",
-    "spec": {},
+    "source": "https://aputure.com/en-US/products/light-dome-40",
+    "spec": {
+      "modifierMount": "Mini ProLock",
+      "compatibleModels": [
+        "aputure-storm-80c"
+      ]
+    },
     "notes": "Индекс модели/семейства. Точный вариант, порты, питание и комплектность требуют проверки по паспорту.",
-    "checked": null,
-    "status": "indexed"
+    "checked": "2026-12-09",
+    "status": "partial",
+    "fieldSources": {
+      "modifierMount": {
+        "url": "https://aputure.com/en-US/products/light-dome-40",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "compatibleModels": {
+        "url": "https://aputure.com/en-US/products/light-dome-40",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "ports": [
+      {
+        "id": "mount",
+        "dir": "in",
+        "domain": "mechanical",
+        "connector": "Mini ProLock",
+        "protocol": "Mini ProLock",
+        "source": "https://aputure.com/en-US/products/light-dome-40",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      }
+    ]
   },
   {
     "id": "aputure-quick-dome-40",
@@ -1873,11 +4236,40 @@ const SetBuilderCatalog=(function catalogAPI(models){
     "id": "aputure-lantern-30",
     "type": "modifier",
     "name": "Aputure Lantern 30",
-    "source": "https://aputure.com/EN-US/product-families/storm",
-    "spec": {},
+    "source": "https://aputure.com/EN-US/products/lantern-30",
+    "spec": {
+      "modifierMount": "Mini ProLock",
+      "compatibleModels": [
+        "aputure-storm-80c"
+      ]
+    },
     "notes": "Индекс модели/семейства. Точный вариант, порты, питание и комплектность требуют проверки по паспорту.",
-    "checked": null,
-    "status": "indexed"
+    "checked": "2026-12-09",
+    "status": "partial",
+    "fieldSources": {
+      "modifierMount": {
+        "url": "https://aputure.com/EN-US/products/lantern-30",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "compatibleModels": {
+        "url": "https://aputure.com/EN-US/products/lantern-30",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "ports": [
+      {
+        "id": "mount",
+        "dir": "in",
+        "domain": "mechanical",
+        "connector": "Mini ProLock",
+        "protocol": "Mini ProLock",
+        "source": "https://aputure.com/EN-US/products/lantern-30",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      }
+    ]
   },
   {
     "id": "aputure-light-dome-150",
@@ -2035,31 +4427,441 @@ const SetBuilderCatalog=(function catalogAPI(models){
     "id": "zoom-h6essential",
     "type": "recorder",
     "name": "Zoom H6essential",
-    "source": "https://zoomcorp.com/en/gb/filmmakers/",
-    "spec": {},
-    "notes": "Индекс модели/семейства. Точный вариант, порты, питание и комплектность требуют проверки по паспорту.",
-    "checked": null,
-    "status": "indexed"
+    "source": "https://zoomcorp.com/manuals/h6essential-en/",
+    "spec": {
+      "audioIn": [
+        "XLR/TRS"
+      ],
+      "audioInputCount": 4,
+      "battery": "AA",
+      "batteryCount": 4,
+      "media": [
+        "microSDHC",
+        "microSDXC"
+      ],
+      "mediaSlots": 1,
+      "recordModes": [
+        "WAV 32-bit float",
+        "44.1/48/96 kHz"
+      ],
+      "recordTracks": 8,
+      "phantomOptions": [
+        48
+      ],
+      "phantomTotalmA": 32
+    },
+    "notes": "USB-C — один физический разъём с несколькими функциями, не два независимых порта. Параметры питания по руководству.",
+    "checked": "2026-12-09",
+    "status": "partial",
+    "fieldSources": {
+      "audioIn": {
+        "url": "https://zoomcorp.com/manuals/h6essential-en/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "audioInputCount": {
+        "url": "https://zoomcorp.com/manuals/h6essential-en/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "battery": {
+        "url": "https://zoomcorp.com/manuals/h6essential-en/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "batteryCount": {
+        "url": "https://zoomcorp.com/manuals/h6essential-en/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "media": {
+        "url": "https://zoomcorp.com/manuals/h6essential-en/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "mediaSlots": {
+        "url": "https://zoomcorp.com/manuals/h6essential-en/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "recordModes": {
+        "url": "https://zoomcorp.com/manuals/h6essential-en/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "recordTracks": {
+        "url": "https://zoomcorp.com/manuals/h6essential-en/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "phantomOptions": {
+        "url": "https://zoomcorp.com/manuals/h6essential-en/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "phantomTotalmA": {
+        "url": "https://zoomcorp.com/manuals/h6essential-en/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "ports": [
+      {
+        "id": "input-1",
+        "dir": "in",
+        "domain": "audio",
+        "connector": "XLR/TRS combo",
+        "protocol": "analog audio",
+        "source": "https://zoomcorp.com/manuals/h6essential-en/",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "input-2",
+        "dir": "in",
+        "domain": "audio",
+        "connector": "XLR/TRS combo",
+        "protocol": "analog audio",
+        "source": "https://zoomcorp.com/manuals/h6essential-en/",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "input-3",
+        "dir": "in",
+        "domain": "audio",
+        "connector": "XLR/TRS combo",
+        "protocol": "analog audio",
+        "source": "https://zoomcorp.com/manuals/h6essential-en/",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "input-4",
+        "dir": "in",
+        "domain": "audio",
+        "connector": "XLR/TRS combo",
+        "protocol": "analog audio",
+        "source": "https://zoomcorp.com/manuals/h6essential-en/",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "headphones",
+        "dir": "out",
+        "domain": "audio",
+        "connector": "3.5 mm TRS",
+        "protocol": "analog audio",
+        "source": "https://zoomcorp.com/manuals/h6essential-en/",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "battery",
+        "dir": "in",
+        "domain": "power",
+        "connector": "AA pack",
+        "protocol": "DC",
+        "minV": null,
+        "maxV": null,
+        "maxA": null,
+        "source": "https://zoomcorp.com/manuals/h6essential-en/",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "usb-power",
+        "dir": "in",
+        "domain": "power",
+        "connector": "USB-C",
+        "protocol": "DC",
+        "minV": 5,
+        "maxV": 5,
+        "maxA": null,
+        "source": "https://zoomcorp.com/manuals/h6essential-en/",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "line-out",
+        "dir": "out",
+        "domain": "audio",
+        "connector": "3.5 mm TRS",
+        "protocol": "analog audio",
+        "source": "https://zoomcorp.com/manuals/h6essential-en/",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      }
+    ]
   },
   {
     "id": "zoom-h4essential",
     "type": "recorder",
     "name": "Zoom H4essential",
-    "source": "https://zoomcorp.com/en/gb/filmmakers/",
-    "spec": {},
-    "notes": "Индекс модели/семейства. Точный вариант, порты, питание и комплектность требуют проверки по паспорту.",
-    "checked": null,
-    "status": "indexed"
+    "source": "https://zoomcorp.com/manuals/h4essential-en/",
+    "spec": {
+      "audioIn": [
+        "XLR/TRS",
+        "3.5mm"
+      ],
+      "audioInputCount": 2,
+      "battery": "AA",
+      "batteryCount": 2,
+      "media": [
+        "microSDHC",
+        "microSDXC"
+      ],
+      "mediaSlots": 1,
+      "recordModes": [
+        "WAV 32-bit float",
+        "44.1/48/96 kHz"
+      ],
+      "recordTracks": 6,
+      "phantomOptions": [
+        48
+      ],
+      "phantomTotalmA": 10
+    },
+    "notes": "USB-C — один физический разъём с несколькими функциями, не два независимых порта. Параметры питания по руководству.",
+    "checked": "2026-12-09",
+    "status": "partial",
+    "fieldSources": {
+      "audioIn": {
+        "url": "https://zoomcorp.com/manuals/h4essential-en/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "audioInputCount": {
+        "url": "https://zoomcorp.com/manuals/h4essential-en/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "battery": {
+        "url": "https://zoomcorp.com/manuals/h4essential-en/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "batteryCount": {
+        "url": "https://zoomcorp.com/manuals/h4essential-en/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "media": {
+        "url": "https://zoomcorp.com/manuals/h4essential-en/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "mediaSlots": {
+        "url": "https://zoomcorp.com/manuals/h4essential-en/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "recordModes": {
+        "url": "https://zoomcorp.com/manuals/h4essential-en/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "recordTracks": {
+        "url": "https://zoomcorp.com/manuals/h4essential-en/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "phantomOptions": {
+        "url": "https://zoomcorp.com/manuals/h4essential-en/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "phantomTotalmA": {
+        "url": "https://zoomcorp.com/manuals/h4essential-en/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "ports": [
+      {
+        "id": "input-1",
+        "dir": "in",
+        "domain": "audio",
+        "connector": "XLR/TRS combo",
+        "protocol": "analog audio",
+        "source": "https://zoomcorp.com/manuals/h4essential-en/",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "input-2",
+        "dir": "in",
+        "domain": "audio",
+        "connector": "XLR/TRS combo",
+        "protocol": "analog audio",
+        "source": "https://zoomcorp.com/manuals/h4essential-en/",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "headphones",
+        "dir": "out",
+        "domain": "audio",
+        "connector": "3.5 mm TRS",
+        "protocol": "analog audio",
+        "source": "https://zoomcorp.com/manuals/h4essential-en/",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "battery",
+        "dir": "in",
+        "domain": "power",
+        "connector": "AA pack",
+        "protocol": "DC",
+        "minV": null,
+        "maxV": null,
+        "maxA": null,
+        "source": "https://zoomcorp.com/manuals/h4essential-en/",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "usb-power",
+        "dir": "in",
+        "domain": "power",
+        "connector": "USB-C",
+        "protocol": "DC",
+        "minV": 5,
+        "maxV": 5,
+        "maxA": null,
+        "source": "https://zoomcorp.com/manuals/h4essential-en/",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "mic-line",
+        "dir": "in",
+        "domain": "audio",
+        "connector": "3.5 mm TRS",
+        "protocol": "analog audio",
+        "source": "https://zoomcorp.com/manuals/h4essential-en/",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      }
+    ]
   },
   {
     "id": "zoom-h2essential",
     "type": "recorder",
     "name": "Zoom H2essential",
-    "source": "https://zoomcorp.com/en/gb/filmmakers/",
-    "spec": {},
-    "notes": "Индекс модели/семейства. Точный вариант, порты, питание и комплектность требуют проверки по паспорту.",
-    "checked": null,
-    "status": "indexed"
+    "source": "https://zoomcorp.com/manuals/h2essential-en/",
+    "spec": {
+      "audioIn": [
+        "3.5mm"
+      ],
+      "audioInputCount": 0,
+      "battery": "AA",
+      "batteryCount": 2,
+      "media": [
+        "microSDHC",
+        "microSDXC"
+      ],
+      "mediaSlots": 1,
+      "recordModes": [
+        "WAV 32-bit float",
+        "44.1/48/96 kHz"
+      ],
+      "plugInPowerV": 3.3
+    },
+    "notes": "USB-C — один физический разъём с несколькими функциями, не два независимых порта. Параметры питания по руководству.",
+    "checked": "2026-12-09",
+    "status": "partial",
+    "fieldSources": {
+      "audioIn": {
+        "url": "https://zoomcorp.com/manuals/h2essential-en/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "audioInputCount": {
+        "url": "https://zoomcorp.com/manuals/h2essential-en/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "battery": {
+        "url": "https://zoomcorp.com/manuals/h2essential-en/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "batteryCount": {
+        "url": "https://zoomcorp.com/manuals/h2essential-en/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "media": {
+        "url": "https://zoomcorp.com/manuals/h2essential-en/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "mediaSlots": {
+        "url": "https://zoomcorp.com/manuals/h2essential-en/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "recordModes": {
+        "url": "https://zoomcorp.com/manuals/h2essential-en/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "plugInPowerV": {
+        "url": "https://zoomcorp.com/manuals/h2essential-en/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "ports": [
+      {
+        "id": "headphones",
+        "dir": "out",
+        "domain": "audio",
+        "connector": "3.5 mm TRS",
+        "protocol": "analog audio",
+        "source": "https://zoomcorp.com/manuals/h2essential-en/",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "battery",
+        "dir": "in",
+        "domain": "power",
+        "connector": "AA pack",
+        "protocol": "DC",
+        "minV": null,
+        "maxV": null,
+        "maxA": null,
+        "source": "https://zoomcorp.com/manuals/h2essential-en/",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "usb-power",
+        "dir": "in",
+        "domain": "power",
+        "connector": "USB-C",
+        "protocol": "DC",
+        "minV": 5,
+        "maxV": 5,
+        "maxA": null,
+        "source": "https://zoomcorp.com/manuals/h2essential-en/",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "mic-line",
+        "dir": "in",
+        "domain": "audio",
+        "connector": "3.5 mm TRS",
+        "protocol": "analog audio",
+        "source": "https://zoomcorp.com/manuals/h2essential-en/",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      }
+    ]
   },
   {
     "id": "zoom-h5studio",
@@ -2498,51 +5300,387 @@ const SetBuilderCatalog=(function catalogAPI(models){
     "id": "sony-fe-pz-16-35mm-f4-g",
     "type": "lens",
     "name": "Sony FE PZ 16-35mm F4 G",
-    "source": "https://www.sony.com/en-lb/electronics/movie-lens",
-    "spec": {},
+    "source": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/selp1635g/specifications",
+    "spec": {
+      "mount": "E",
+      "coverage": "Full Frame",
+      "focalRange": [
+        16,
+        35
+      ],
+      "aperture": "4",
+      "filterDiameter": 72,
+      "massKg": 0.353,
+      "zoomControl": "power",
+      "minFocusM": [
+        0.28,
+        0.24
+      ]
+    },
     "notes": "Индекс модели/семейства. Уточнить точную версию и паспорт.",
-    "checked": null,
-    "status": "indexed"
+    "checked": "2026-12-09",
+    "status": "partial",
+    "fieldSources": {
+      "mount": {
+        "url": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/selp1635g/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "coverage": {
+        "url": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/selp1635g/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "focalRange": {
+        "url": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/selp1635g/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "aperture": {
+        "url": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/selp1635g/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "filterDiameter": {
+        "url": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/selp1635g/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "massKg": {
+        "url": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/selp1635g/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "zoomControl": {
+        "url": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/selp1635g/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "minFocusM": {
+        "url": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/selp1635g/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "ports": [
+      {
+        "id": "mount",
+        "dir": "in",
+        "domain": "mechanical",
+        "connector": "E",
+        "protocol": "E",
+        "source": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/selp1635g/specifications",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      }
+    ]
   },
   {
     "id": "sony-fe-24mm-f2-8-g",
     "type": "lens",
     "name": "Sony FE 24mm F2.8 G",
-    "source": "https://www.sony.com/en-lb/electronics/movie-lens",
-    "spec": {},
+    "source": "https://electronics.sony.com/imaging/lenses/full-frame-e-mount/p/sel24f28g",
+    "spec": {
+      "mount": "E",
+      "coverage": "Full Frame",
+      "focalRange": [
+        24,
+        24
+      ],
+      "aperture": "2.8",
+      "filterDiameter": 49
+    },
     "notes": "Индекс модели/семейства. Уточнить точную версию и паспорт.",
-    "checked": null,
-    "status": "indexed"
+    "checked": "2026-12-09",
+    "status": "partial",
+    "fieldSources": {
+      "mount": {
+        "url": "https://electronics.sony.com/imaging/lenses/full-frame-e-mount/p/sel24f28g",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "coverage": {
+        "url": "https://electronics.sony.com/imaging/lenses/full-frame-e-mount/p/sel24f28g",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "focalRange": {
+        "url": "https://electronics.sony.com/imaging/lenses/full-frame-e-mount/p/sel24f28g",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "aperture": {
+        "url": "https://electronics.sony.com/imaging/lenses/full-frame-e-mount/p/sel24f28g",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "filterDiameter": {
+        "url": "https://electronics.sony.com/imaging/lenses/full-frame-e-mount/p/sel24f28g",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "ports": [
+      {
+        "id": "mount",
+        "dir": "in",
+        "domain": "mechanical",
+        "connector": "E",
+        "protocol": "E",
+        "source": "https://electronics.sony.com/imaging/lenses/full-frame-e-mount/p/sel24f28g",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      }
+    ]
   },
   {
     "id": "sony-fe-35mm-f1-4-gm",
     "type": "lens",
     "name": "Sony FE 35mm F1.4 GM",
-    "source": "https://www.sony.com/en-lb/electronics/movie-lens",
-    "spec": {},
+    "source": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel35f14gm/specifications",
+    "spec": {
+      "mount": "E",
+      "coverage": "Full Frame",
+      "focalRange": [
+        35,
+        35
+      ],
+      "aperture": "1.4",
+      "filterDiameter": 67,
+      "massKg": 0.524,
+      "focusControl": "AF/MF",
+      "minFocusM": [
+        0.27,
+        0.25
+      ]
+    },
     "notes": "Индекс модели/семейства. Уточнить точную версию и паспорт.",
-    "checked": null,
-    "status": "indexed"
+    "checked": "2026-12-09",
+    "status": "partial",
+    "fieldSources": {
+      "mount": {
+        "url": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel35f14gm/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "coverage": {
+        "url": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel35f14gm/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "focalRange": {
+        "url": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel35f14gm/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "aperture": {
+        "url": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel35f14gm/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "filterDiameter": {
+        "url": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel35f14gm/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "massKg": {
+        "url": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel35f14gm/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "focusControl": {
+        "url": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel35f14gm/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "minFocusM": {
+        "url": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel35f14gm/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "ports": [
+      {
+        "id": "mount",
+        "dir": "in",
+        "domain": "mechanical",
+        "connector": "E",
+        "protocol": "E",
+        "source": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel35f14gm/specifications",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      }
+    ]
   },
   {
     "id": "sony-fe-70-200mm-f4-macro-g-oss-ii",
     "type": "lens",
     "name": "Sony FE 70-200mm F4 Macro G OSS II",
-    "source": "https://www.sony.com/en-lb/electronics/movie-lens",
-    "spec": {},
+    "source": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel70200g2/specifications",
+    "spec": {
+      "mount": "E",
+      "coverage": "Full Frame",
+      "focalRange": [
+        70,
+        200
+      ],
+      "aperture": "4",
+      "filterDiameter": 72,
+      "massKg": 0.794,
+      "stabilization": "OSS",
+      "zoomControl": "manual",
+      "minFocusM": [
+        0.26,
+        0.42
+      ]
+    },
     "notes": "Индекс модели/семейства. Уточнить точную версию и паспорт.",
-    "checked": null,
-    "status": "indexed"
+    "checked": "2026-12-09",
+    "status": "partial",
+    "fieldSources": {
+      "mount": {
+        "url": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel70200g2/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "coverage": {
+        "url": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel70200g2/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "focalRange": {
+        "url": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel70200g2/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "aperture": {
+        "url": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel70200g2/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "filterDiameter": {
+        "url": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel70200g2/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "massKg": {
+        "url": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel70200g2/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "stabilization": {
+        "url": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel70200g2/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "zoomControl": {
+        "url": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel70200g2/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "minFocusM": {
+        "url": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel70200g2/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "ports": [
+      {
+        "id": "mount",
+        "dir": "in",
+        "domain": "mechanical",
+        "connector": "E",
+        "protocol": "E",
+        "source": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel70200g2/specifications",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      }
+    ]
   },
   {
     "id": "sony-e-70-350mm-f4-5-6-3-g-oss",
     "type": "lens",
     "name": "Sony E 70-350mm F4.5-6.3 G OSS",
-    "source": "https://www.sony.com/en-lb/electronics/movie-lens",
-    "spec": {},
+    "source": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel70350g/specifications",
+    "spec": {
+      "mount": "E",
+      "coverage": "APS-C",
+      "focalRange": [
+        70,
+        350
+      ],
+      "aperture": "4.5–6.3",
+      "filterDiameter": 67,
+      "massKg": 0.625,
+      "stabilization": "OSS",
+      "zoomControl": "manual",
+      "minFocusM": [
+        1.1,
+        1.5
+      ]
+    },
     "notes": "Индекс модели/семейства. Уточнить точную версию и паспорт.",
-    "checked": null,
-    "status": "indexed"
+    "checked": "2026-12-09",
+    "status": "partial",
+    "fieldSources": {
+      "mount": {
+        "url": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel70350g/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "coverage": {
+        "url": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel70350g/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "focalRange": {
+        "url": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel70350g/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "aperture": {
+        "url": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel70350g/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "filterDiameter": {
+        "url": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel70350g/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "massKg": {
+        "url": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel70350g/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "stabilization": {
+        "url": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel70350g/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "zoomControl": {
+        "url": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel70350g/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "minFocusM": {
+        "url": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel70350g/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "ports": [
+      {
+        "id": "mount",
+        "dir": "in",
+        "domain": "mechanical",
+        "connector": "E",
+        "protocol": "E",
+        "source": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel70350g/specifications",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      }
+    ]
   },
   {
     "id": "sony-e-pz-16-50mm-f3-5-5-6-oss-ii",
@@ -2558,41 +5696,290 @@ const SetBuilderCatalog=(function catalogAPI(models){
     "id": "sony-fe-24-70mm-f2-8-gm",
     "type": "lens",
     "name": "Sony FE 24-70mm F2.8 GM",
-    "source": "https://electronics.sony.com/g-master-lenses",
-    "spec": {},
+    "source": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel2470gm/specifications",
+    "spec": {
+      "mount": "E",
+      "coverage": "Full Frame",
+      "focalRange": [
+        24,
+        70
+      ],
+      "aperture": "2.8",
+      "filterDiameter": 82,
+      "massKg": 0.886
+    },
     "notes": "Индекс модели/семейства. Уточнить точную версию и паспорт.",
-    "checked": null,
-    "status": "indexed"
+    "checked": "2026-12-09",
+    "status": "partial",
+    "fieldSources": {
+      "mount": {
+        "url": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel2470gm/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "coverage": {
+        "url": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel2470gm/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "focalRange": {
+        "url": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel2470gm/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "aperture": {
+        "url": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel2470gm/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "filterDiameter": {
+        "url": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel2470gm/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "massKg": {
+        "url": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel2470gm/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "ports": [
+      {
+        "id": "mount",
+        "dir": "in",
+        "domain": "mechanical",
+        "connector": "E",
+        "protocol": "E",
+        "source": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel2470gm/specifications",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      }
+    ]
   },
   {
     "id": "sony-fe-16-35mm-f2-8-gm-ii",
     "type": "lens",
     "name": "Sony FE 16-35mm F2.8 GM II",
-    "source": "https://electronics.sony.com/g-master-lenses",
-    "spec": {},
+    "source": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel1635gm2/specifications",
+    "spec": {
+      "mount": "E",
+      "coverage": "Full Frame",
+      "focalRange": [
+        16,
+        35
+      ],
+      "aperture": "2.8",
+      "filterDiameter": 82,
+      "massKg": 0.547,
+      "zoomControl": "manual",
+      "minFocusM": 0.22
+    },
     "notes": "Индекс модели/семейства. Уточнить точную версию и паспорт.",
-    "checked": null,
-    "status": "indexed"
+    "checked": "2026-12-09",
+    "status": "partial",
+    "fieldSources": {
+      "mount": {
+        "url": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel1635gm2/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "coverage": {
+        "url": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel1635gm2/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "focalRange": {
+        "url": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel1635gm2/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "aperture": {
+        "url": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel1635gm2/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "filterDiameter": {
+        "url": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel1635gm2/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "massKg": {
+        "url": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel1635gm2/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "zoomControl": {
+        "url": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel1635gm2/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "minFocusM": {
+        "url": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel1635gm2/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "ports": [
+      {
+        "id": "mount",
+        "dir": "in",
+        "domain": "mechanical",
+        "connector": "E",
+        "protocol": "E",
+        "source": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel1635gm2/specifications",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      }
+    ]
   },
   {
     "id": "sony-fe-70-200mm-f2-8-gm-oss-ii",
     "type": "lens",
     "name": "Sony FE 70-200mm F2.8 GM OSS II",
-    "source": "https://electronics.sony.com/g-master-lenses",
-    "spec": {},
+    "source": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel70200gm2/specifications",
+    "spec": {
+      "mount": "E",
+      "coverage": "Full Frame",
+      "focalRange": [
+        70,
+        200
+      ],
+      "aperture": "2.8",
+      "filterDiameter": 77,
+      "massKg": 1.045,
+      "stabilization": "OSS",
+      "zoomControl": "manual",
+      "minFocusM": [
+        0.4,
+        0.82
+      ],
+      "massCondition": "без штативной лапы"
+    },
     "notes": "Индекс модели/семейства. Уточнить точную версию и паспорт.",
-    "checked": null,
-    "status": "indexed"
+    "checked": "2026-12-09",
+    "status": "partial",
+    "fieldSources": {
+      "mount": {
+        "url": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel70200gm2/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "coverage": {
+        "url": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel70200gm2/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "focalRange": {
+        "url": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel70200gm2/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "aperture": {
+        "url": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel70200gm2/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "filterDiameter": {
+        "url": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel70200gm2/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "massKg": {
+        "url": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel70200gm2/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "stabilization": {
+        "url": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel70200gm2/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "zoomControl": {
+        "url": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel70200gm2/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "minFocusM": {
+        "url": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel70200gm2/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "massCondition": {
+        "url": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel70200gm2/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "ports": [
+      {
+        "id": "mount",
+        "dir": "in",
+        "domain": "mechanical",
+        "connector": "E",
+        "protocol": "E",
+        "source": "https://www.sony.com/electronics/support/lenses-e-mount-lenses/sel70200gm2/specifications",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      }
+    ]
   },
   {
     "id": "sony-fe-12-24mm-f2-8-gm",
     "type": "lens",
     "name": "Sony FE 12-24mm F2.8 GM",
-    "source": "https://electronics.sony.com/g-master-lenses",
-    "spec": {},
+    "source": "https://electronics.sony.com/imaging/lenses/all-e-mount/p/sel1224gm",
+    "spec": {
+      "mount": "E",
+      "coverage": "Full Frame",
+      "focalRange": [
+        12,
+        24
+      ],
+      "aperture": "2.8",
+      "filterType": "rear sheet holder"
+    },
     "notes": "Индекс модели/семейства. Уточнить точную версию и паспорт.",
-    "checked": null,
-    "status": "indexed"
+    "checked": "2026-12-09",
+    "status": "partial",
+    "fieldSources": {
+      "mount": {
+        "url": "https://electronics.sony.com/imaging/lenses/all-e-mount/p/sel1224gm",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "coverage": {
+        "url": "https://electronics.sony.com/imaging/lenses/all-e-mount/p/sel1224gm",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "focalRange": {
+        "url": "https://electronics.sony.com/imaging/lenses/all-e-mount/p/sel1224gm",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "aperture": {
+        "url": "https://electronics.sony.com/imaging/lenses/all-e-mount/p/sel1224gm",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "filterType": {
+        "url": "https://electronics.sony.com/imaging/lenses/all-e-mount/p/sel1224gm",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "ports": [
+      {
+        "id": "mount",
+        "dir": "in",
+        "domain": "mechanical",
+        "connector": "E",
+        "protocol": "E",
+        "source": "https://electronics.sony.com/imaging/lenses/all-e-mount/p/sel1224gm",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      }
+    ]
   },
   {
     "id": "sony-fe-24-70mm-f2-8-gm-ii",
@@ -2611,10 +5998,149 @@ const SetBuilderCatalog=(function catalogAPI(models){
     "type": "extBattery",
     "name": "SmallRig VB50 (3579)",
     "source": "https://www.smallrig.com/blog/Choosing-the-Right-Camera-V-Mount-Battery-A-Comprehensive-Guide.html",
-    "spec": {},
-    "notes": "Индекс модели/семейства. Уточнить точную версию и паспорт.",
-    "checked": null,
-    "status": "indexed"
+    "spec": {
+      "capacityWh": 50,
+      "nominalV": 14.8,
+      "mount": "V-mount",
+      "massKg": 0.33,
+      "dimensionsMm": [
+        107,
+        73,
+        34
+      ],
+      "powerOutputs": [
+        "USB-A",
+        "USB-C",
+        "D-Tap",
+        "DC 8V",
+        "DC 12V",
+        "V-mount"
+      ],
+      "chargers": [
+        "16.8V D-Tap",
+        "USB-C PD"
+      ]
+    },
+    "notes": "Артикулы исходного поколения из таблицы производителя. Номинальная ёмкость, не переносить лимиты ревизий B/Pro/SE.",
+    "checked": "2026-12-09",
+    "status": "partial",
+    "fieldSources": {
+      "capacityWh": {
+        "url": "https://www.smallrig.com/blog/Choosing-the-Right-Camera-V-Mount-Battery-A-Comprehensive-Guide.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "nominalV": {
+        "url": "https://www.smallrig.com/blog/Choosing-the-Right-Camera-V-Mount-Battery-A-Comprehensive-Guide.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "mount": {
+        "url": "https://www.smallrig.com/blog/Choosing-the-Right-Camera-V-Mount-Battery-A-Comprehensive-Guide.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "massKg": {
+        "url": "https://www.smallrig.com/blog/Choosing-the-Right-Camera-V-Mount-Battery-A-Comprehensive-Guide.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "dimensionsMm": {
+        "url": "https://www.smallrig.com/blog/Choosing-the-Right-Camera-V-Mount-Battery-A-Comprehensive-Guide.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "powerOutputs": {
+        "url": "https://www.smallrig.com/blog/Choosing-the-Right-Camera-V-Mount-Battery-A-Comprehensive-Guide.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "chargers": {
+        "url": "https://www.smallrig.com/blog/Choosing-the-Right-Camera-V-Mount-Battery-A-Comprehensive-Guide.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "ports": [
+      {
+        "id": "usb-a",
+        "dir": "out",
+        "domain": "power",
+        "connector": "USB-A",
+        "protocol": "DC",
+        "minV": null,
+        "maxV": null,
+        "maxA": null,
+        "source": "https://www.smallrig.com/blog/Choosing-the-Right-Camera-V-Mount-Battery-A-Comprehensive-Guide.html",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "usb-c",
+        "dir": "out",
+        "domain": "power",
+        "connector": "USB-C",
+        "protocol": "DC",
+        "minV": null,
+        "maxV": null,
+        "maxA": null,
+        "source": "https://www.smallrig.com/blog/Choosing-the-Right-Camera-V-Mount-Battery-A-Comprehensive-Guide.html",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "d-tap",
+        "dir": "out",
+        "domain": "power",
+        "connector": "D-Tap",
+        "protocol": "DC",
+        "minV": null,
+        "maxV": null,
+        "maxA": null,
+        "source": "https://www.smallrig.com/blog/Choosing-the-Right-Camera-V-Mount-Battery-A-Comprehensive-Guide.html",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "dc-8v",
+        "dir": "out",
+        "domain": "power",
+        "connector": "DC 8V",
+        "protocol": "DC",
+        "minV": null,
+        "maxV": null,
+        "maxA": null,
+        "source": "https://www.smallrig.com/blog/Choosing-the-Right-Camera-V-Mount-Battery-A-Comprehensive-Guide.html",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "dc-12v",
+        "dir": "out",
+        "domain": "power",
+        "connector": "DC 12V",
+        "protocol": "DC",
+        "minV": null,
+        "maxV": null,
+        "maxA": null,
+        "source": "https://www.smallrig.com/blog/Choosing-the-Right-Camera-V-Mount-Battery-A-Comprehensive-Guide.html",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "bp",
+        "dir": "out",
+        "domain": "power",
+        "connector": "BP",
+        "protocol": "DC",
+        "minV": null,
+        "maxV": null,
+        "maxA": null,
+        "source": "https://www.smallrig.com/blog/Choosing-the-Right-Camera-V-Mount-Battery-A-Comprehensive-Guide.html",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      }
+    ]
   },
   {
     "id": "smallrig-vb99-3580",
@@ -2622,21 +6148,297 @@ const SetBuilderCatalog=(function catalogAPI(models){
     "name": "SmallRig VB99 (3580)",
     "source": "https://www.smallrig.com/blog/Choosing-the-Right-Camera-V-Mount-Battery-A-Comprehensive-Guide.html",
     "spec": {
-      "capacityWh": 99
+      "capacityWh": 99,
+      "nominalV": 14.8,
+      "mount": "V-mount",
+      "massKg": 0.55,
+      "dimensionsMm": [
+        107,
+        73,
+        53
+      ],
+      "powerOutputs": [
+        "USB-A",
+        "USB-C",
+        "D-Tap",
+        "DC 8V",
+        "DC 12V",
+        "V-mount"
+      ],
+      "chargers": [
+        "16.8V D-Tap",
+        "USB-C PD"
+      ]
     },
-    "notes": "Частичный паспорт. Проверить остальные параметры и точную ревизию по документации.",
-    "checked": "2026-12-08",
-    "status": "partial"
+    "notes": "Артикулы исходного поколения из таблицы производителя. Номинальная ёмкость, не переносить лимиты ревизий B/Pro/SE.",
+    "checked": "2026-12-09",
+    "status": "partial",
+    "fieldSources": {
+      "capacityWh": {
+        "url": "https://www.smallrig.com/blog/Choosing-the-Right-Camera-V-Mount-Battery-A-Comprehensive-Guide.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "nominalV": {
+        "url": "https://www.smallrig.com/blog/Choosing-the-Right-Camera-V-Mount-Battery-A-Comprehensive-Guide.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "mount": {
+        "url": "https://www.smallrig.com/blog/Choosing-the-Right-Camera-V-Mount-Battery-A-Comprehensive-Guide.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "massKg": {
+        "url": "https://www.smallrig.com/blog/Choosing-the-Right-Camera-V-Mount-Battery-A-Comprehensive-Guide.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "dimensionsMm": {
+        "url": "https://www.smallrig.com/blog/Choosing-the-Right-Camera-V-Mount-Battery-A-Comprehensive-Guide.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "powerOutputs": {
+        "url": "https://www.smallrig.com/blog/Choosing-the-Right-Camera-V-Mount-Battery-A-Comprehensive-Guide.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "chargers": {
+        "url": "https://www.smallrig.com/blog/Choosing-the-Right-Camera-V-Mount-Battery-A-Comprehensive-Guide.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "ports": [
+      {
+        "id": "usb-a",
+        "dir": "out",
+        "domain": "power",
+        "connector": "USB-A",
+        "protocol": "DC",
+        "minV": null,
+        "maxV": null,
+        "maxA": null,
+        "source": "https://www.smallrig.com/blog/Choosing-the-Right-Camera-V-Mount-Battery-A-Comprehensive-Guide.html",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "usb-c",
+        "dir": "out",
+        "domain": "power",
+        "connector": "USB-C",
+        "protocol": "DC",
+        "minV": null,
+        "maxV": null,
+        "maxA": null,
+        "source": "https://www.smallrig.com/blog/Choosing-the-Right-Camera-V-Mount-Battery-A-Comprehensive-Guide.html",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "d-tap",
+        "dir": "out",
+        "domain": "power",
+        "connector": "D-Tap",
+        "protocol": "DC",
+        "minV": null,
+        "maxV": null,
+        "maxA": null,
+        "source": "https://www.smallrig.com/blog/Choosing-the-Right-Camera-V-Mount-Battery-A-Comprehensive-Guide.html",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "dc-8v",
+        "dir": "out",
+        "domain": "power",
+        "connector": "DC 8V",
+        "protocol": "DC",
+        "minV": null,
+        "maxV": null,
+        "maxA": null,
+        "source": "https://www.smallrig.com/blog/Choosing-the-Right-Camera-V-Mount-Battery-A-Comprehensive-Guide.html",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "dc-12v",
+        "dir": "out",
+        "domain": "power",
+        "connector": "DC 12V",
+        "protocol": "DC",
+        "minV": null,
+        "maxV": null,
+        "maxA": null,
+        "source": "https://www.smallrig.com/blog/Choosing-the-Right-Camera-V-Mount-Battery-A-Comprehensive-Guide.html",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "bp",
+        "dir": "out",
+        "domain": "power",
+        "connector": "BP",
+        "protocol": "DC",
+        "minV": null,
+        "maxV": null,
+        "maxA": null,
+        "source": "https://www.smallrig.com/blog/Choosing-the-Right-Camera-V-Mount-Battery-A-Comprehensive-Guide.html",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      }
+    ]
   },
   {
     "id": "smallrig-vb155-3581",
     "type": "extBattery",
     "name": "SmallRig VB155 (3581)",
     "source": "https://www.smallrig.com/blog/Choosing-the-Right-Camera-V-Mount-Battery-A-Comprehensive-Guide.html",
-    "spec": {},
-    "notes": "Индекс модели/семейства. Уточнить точную версию и паспорт.",
-    "checked": null,
-    "status": "indexed"
+    "spec": {
+      "capacityWh": 155,
+      "nominalV": 14.8,
+      "mount": "V-mount",
+      "massKg": 0.77,
+      "dimensionsMm": [
+        107,
+        73,
+        71
+      ],
+      "powerOutputs": [
+        "USB-A",
+        "USB-C",
+        "D-Tap",
+        "DC 8V",
+        "DC 12V",
+        "V-mount"
+      ],
+      "chargers": [
+        "16.8V D-Tap",
+        "USB-C PD"
+      ]
+    },
+    "notes": "Артикулы исходного поколения из таблицы производителя. Номинальная ёмкость, не переносить лимиты ревизий B/Pro/SE.",
+    "checked": "2026-12-09",
+    "status": "partial",
+    "fieldSources": {
+      "capacityWh": {
+        "url": "https://www.smallrig.com/blog/Choosing-the-Right-Camera-V-Mount-Battery-A-Comprehensive-Guide.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "nominalV": {
+        "url": "https://www.smallrig.com/blog/Choosing-the-Right-Camera-V-Mount-Battery-A-Comprehensive-Guide.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "mount": {
+        "url": "https://www.smallrig.com/blog/Choosing-the-Right-Camera-V-Mount-Battery-A-Comprehensive-Guide.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "massKg": {
+        "url": "https://www.smallrig.com/blog/Choosing-the-Right-Camera-V-Mount-Battery-A-Comprehensive-Guide.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "dimensionsMm": {
+        "url": "https://www.smallrig.com/blog/Choosing-the-Right-Camera-V-Mount-Battery-A-Comprehensive-Guide.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "powerOutputs": {
+        "url": "https://www.smallrig.com/blog/Choosing-the-Right-Camera-V-Mount-Battery-A-Comprehensive-Guide.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "chargers": {
+        "url": "https://www.smallrig.com/blog/Choosing-the-Right-Camera-V-Mount-Battery-A-Comprehensive-Guide.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "ports": [
+      {
+        "id": "usb-a",
+        "dir": "out",
+        "domain": "power",
+        "connector": "USB-A",
+        "protocol": "DC",
+        "minV": null,
+        "maxV": null,
+        "maxA": null,
+        "source": "https://www.smallrig.com/blog/Choosing-the-Right-Camera-V-Mount-Battery-A-Comprehensive-Guide.html",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "usb-c",
+        "dir": "out",
+        "domain": "power",
+        "connector": "USB-C",
+        "protocol": "DC",
+        "minV": null,
+        "maxV": null,
+        "maxA": null,
+        "source": "https://www.smallrig.com/blog/Choosing-the-Right-Camera-V-Mount-Battery-A-Comprehensive-Guide.html",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "d-tap",
+        "dir": "out",
+        "domain": "power",
+        "connector": "D-Tap",
+        "protocol": "DC",
+        "minV": null,
+        "maxV": null,
+        "maxA": null,
+        "source": "https://www.smallrig.com/blog/Choosing-the-Right-Camera-V-Mount-Battery-A-Comprehensive-Guide.html",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "dc-8v",
+        "dir": "out",
+        "domain": "power",
+        "connector": "DC 8V",
+        "protocol": "DC",
+        "minV": null,
+        "maxV": null,
+        "maxA": null,
+        "source": "https://www.smallrig.com/blog/Choosing-the-Right-Camera-V-Mount-Battery-A-Comprehensive-Guide.html",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "dc-12v",
+        "dir": "out",
+        "domain": "power",
+        "connector": "DC 12V",
+        "protocol": "DC",
+        "minV": null,
+        "maxV": null,
+        "maxA": null,
+        "source": "https://www.smallrig.com/blog/Choosing-the-Right-Camera-V-Mount-Battery-A-Comprehensive-Guide.html",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "bp",
+        "dir": "out",
+        "domain": "power",
+        "connector": "BP",
+        "protocol": "DC",
+        "minV": null,
+        "maxV": null,
+        "maxA": null,
+        "source": "https://www.smallrig.com/blog/Choosing-the-Right-Camera-V-Mount-Battery-A-Comprehensive-Guide.html",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      }
+    ]
   },
   {
     "id": "manfrotto-504x-fluid-video-head",
@@ -2845,6 +6647,160 @@ const SetBuilderCatalog=(function catalogAPI(models){
     "notes": "Сверить VPG и поддерживаемый режим записи.",
     "status": "partial",
     "checked": "2026-12-09"
+  },
+  {
+    "id": "sony-a6300",
+    "type": "camera",
+    "name": "Sony α6300",
+    "source": "https://www.bhphotovideo.com/c/product/1399788-REG/sony_ilce_6300m_s_alpha_a6300_mirrorless_digital.html",
+    "spec": {
+      "mount": "E",
+      "coverage": "APS-C",
+      "battery": "NP-FW50",
+      "videoOut": [
+        "HDMI"
+      ],
+      "videoConnector": "HDMI Type D",
+      "videoOutputCount": 1,
+      "media": [
+        "SD UHS-I",
+        "Memory Stick Duo"
+      ],
+      "mediaSlots": 1
+    },
+    "notes": "Сверены типы носителя, байонет, штатная батарея и Micro HDMI. Режимы записи и остальные порты уточняются.",
+    "status": "partial",
+    "checked": "2026-12-09",
+    "fieldSources": {
+      "mount": {
+        "url": "https://www.sony.com/electronics/support/e-mount-body-ilce-6000-series/ilce-6300/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "coverage": {
+        "url": "https://www.sony.com/electronics/support/e-mount-body-ilce-6000-series/ilce-6300/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "battery": {
+        "url": "https://www.sony.com/electronics/support/e-mount-body-ilce-6000-series/ilce-6300/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoOut": {
+        "url": "https://www.sony.com/electronics/support/e-mount-body-ilce-6000-series/ilce-6300/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoConnector": {
+        "url": "https://www.sony.com/electronics/support/e-mount-body-ilce-6000-series/ilce-6300/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoOutputCount": {
+        "url": "https://www.sony.com/electronics/support/e-mount-body-ilce-6000-series/ilce-6300/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "media": {
+        "url": "https://www.bhphotovideo.com/c/product/1399788-REG/sony_ilce_6300m_s_alpha_a6300_mirrorless_digital.html",
+        "kind": "retailer",
+        "date": "2026-12-09"
+      },
+      "mediaSlots": {
+        "url": "https://www.bhphotovideo.com/c/product/1399788-REG/sony_ilce_6300m_s_alpha_a6300_mirrorless_digital.html",
+        "kind": "retailer",
+        "date": "2026-12-09"
+      }
+    },
+    "ports": [
+      {
+        "id": "hdmi-out",
+        "dir": "out",
+        "domain": "video",
+        "connector": "HDMI D",
+        "protocol": "HDMI",
+        "formats": [],
+        "source": "https://www.sony.com/electronics/support/e-mount-body-ilce-6000-series/ilce-6300/specifications",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "battery",
+        "dir": "in",
+        "domain": "power",
+        "connector": "NP-FW50",
+        "protocol": "DC",
+        "minV": null,
+        "maxV": null,
+        "maxA": null,
+        "source": "https://www.sony.com/electronics/support/e-mount-body-ilce-6000-series/ilce-6300/specifications",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "lens",
+        "dir": "out",
+        "domain": "mechanical",
+        "connector": "E",
+        "protocol": "E",
+        "source": "https://www.sony.com/electronics/support/e-mount-body-ilce-6000-series/ilce-6300/specifications",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      }
+    ]
+  },
+  {
+    "id": "sony-npfw50",
+    "type": "battery",
+    "name": "Sony NP-FW50",
+    "source": "https://electronics.sony.com/imaging/imaging-accessories/imaging-compact-camera-accessories/p/npfw50?sku=npfw50",
+    "spec": {
+      "battery": "NP-FW50",
+      "nominalV": 7.2,
+      "capacityWh": 7.3,
+      "capacityCondition": "minimum"
+    },
+    "notes": "",
+    "status": "partial",
+    "checked": "2026-12-09",
+    "fieldSources": {
+      "battery": {
+        "url": "https://electronics.sony.com/imaging/imaging-accessories/imaging-compact-camera-accessories/p/npfw50?sku=npfw50",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "nominalV": {
+        "url": "https://electronics.sony.com/imaging/imaging-accessories/imaging-compact-camera-accessories/p/npfw50?sku=npfw50",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "capacityWh": {
+        "url": "https://electronics.sony.com/imaging/imaging-accessories/imaging-compact-camera-accessories/p/npfw50?sku=npfw50",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "capacityCondition": {
+        "url": "https://electronics.sony.com/imaging/imaging-accessories/imaging-compact-camera-accessories/p/npfw50?sku=npfw50",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "ports": [
+      {
+        "id": "battery-out",
+        "dir": "out",
+        "domain": "power",
+        "connector": "NP-FW50",
+        "protocol": "DC",
+        "minV": null,
+        "maxV": null,
+        "maxA": null,
+        "source": "https://electronics.sony.com/imaging/imaging-accessories/imaging-compact-camera-accessories/p/npfw50?sku=npfw50",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      }
+    ]
   }
 ]);
 if(typeof module!=="undefined")module.exports=SetBuilderCatalog;
