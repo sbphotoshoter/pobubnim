@@ -27,6 +27,24 @@ const SetBuilderWorkbench=(function createWorkbench(C,R){
  "zoom-f8n-pro":{source:"https://zoomcorp.com/manuals/f8n_pro-en/",ports:[...Array.from({length:8},(_,i)=>other("input-"+(i+1),"in","XLR/TRS combo","analog audio","audio")),power("ext-dc","in","EXT DC (тип уточнить)",9,18)]}
  };
  Object.assign(known,extra);
+ const matrix=[
+ ["blackmagic-atem-mini-pro-iso",4,1,"HDMI A","https://www.blackmagicdesign.com/products/atemmini/techspecs"],
+ ["blackmagic-atem-mini-extreme",8,2,"HDMI A","https://www.blackmagicdesign.com/products/atemmini/techspecs"],
+ ["blackmagic-atem-mini-extreme-iso",8,2,"HDMI A","https://www.blackmagicdesign.com/products/atemmini/techspecs"],
+ ["blackmagic-atem-mini-extreme-iso-g2",8,3,"HDMI A","https://www.blackmagicdesign.com/products/atemmini/techspecs"],
+ ["blackmagic-atem-sdi",4,2,"BNC","https://www.blackmagicdesign.com/uk/products/atemsdi/techspecs"],
+ ["blackmagic-atem-sdi-pro-iso",4,2,"BNC","https://www.blackmagicdesign.com/uk/products/atemsdi/techspecs"],
+ ["blackmagic-atem-sdi-extreme-iso",8,4,"BNC","https://www.blackmagicdesign.com/uk/products/atemsdi/techspecs"],
+ ...[10,20,40,80].map(n=>["blackmagic-videohub-"+n+"x"+n+"-12g",n,n,"BNC","https://www.blackmagicdesign.com/uk/products/blackmagicvideohub/techspecs"])
+ ];
+ for(const [id,ni,no,c,source] of matrix)known[id]={source,ports:[...Array.from({length:ni},(_,i)=>video("video-in-"+(i+1),"in",c)),...Array.from({length:no},(_,i)=>video("video-out-"+(i+1),"out",c))]};
+ for(const speed of ["3g","12g"]){
+  const source="https://www.blackmagicdesign.com/uk/products/microconverters/techspecs";
+  for(const [type,ports] of [["sdi-to-hdmi",[video("sdi-in","in","BNC"),video("hdmi-out","out")]],["hdmi-to-sdi",[video("hdmi-in","in"),video("sdi-out-1","out","BNC"),video("sdi-out-2","out","BNC")]],["bidirectional-sdi-hdmi",[video("sdi-in","in","BNC"),video("sdi-out","out","BNC"),video("hdmi-in","in"),video("hdmi-out","out")]]])known["blackmagic-micro-converter-"+type+"-"+speed]={source,ports};
+ }
+ known["nikon-z8"]={source:"https://www.nikonusa.com/p/z-8/1695/overview",ports:[video("hdmi-out","out"),power("battery","in","EN-EL15c"),other("lens","out","Z","Z","mechanical")]};
+ known["nikon-z9"]={source:"https://www.nikonusa.com/p/z-9/1669/overview",ports:[video("hdmi-out","out"),power("battery","in","EN-EL18d"),other("lens","out","Z","Z","mechanical")]};
+
  // Extend the earlier verified subset without inventing current limits or pinout.
  const supplemental={
  "bmpcc6k-original":[power("dc-in","in","2-pin locking DC",10.8,20),power("battery","in","LP-E6"),other("usb-c","out","USB-C","USB","data"),other("lens","out","EF","EF","mechanical"),other("mini-xlr","in","Mini XLR","analog audio","audio"),other("mic-in","in","3.5 mm TRS","analog audio","audio"),other("headphones","out","3.5 mm TRS","analog audio","audio")],
@@ -51,7 +69,7 @@ const SetBuilderWorkbench=(function createWorkbench(C,R){
  function fromCatalog(model,id){
   const m=C.get(model);if(!m)throw Error("Модель отсутствует");
   const r=R.ports[model],k=known[model];
-  const base=r?r.ports.map(p=>({...p,domain:p.connector==="Mars II RF"?"radio":"video",protocol:p.connector==="Mars II RF"?"Mars II RF":p.connector.includes("HDMI")?"HDMI":"SDI"})):k?.ports||[];
+  const base=r?r.ports.map(p=>({...p,connector:p.connector==="BNC SDI"?"BNC":p.connector,domain:p.connector==="Mars II RF"?"radio":"video",protocol:p.connector==="Mars II RF"?"Mars II RF":p.connector.includes("HDMI")?"HDMI":"SDI"})):k?.ports||[];
   const ports=[...base,...(supplemental[model]||[])].map(p=>({minV:null,maxV:null,maxA:null,polarity:"",...p,formats:p.formats||[],source:r?.source||k?.source||m.source,evidence:"partial"}));
   return {id,model,name:m.name,category:m.type,ports,watts:r?.watts??k?.watts??null,capacity:m.spec.capacityWh??null,maxWatts:null,notes:"",source:r?.source||k?.source||m.source,group:"1"};
  }
@@ -60,7 +78,7 @@ const SetBuilderWorkbench=(function createWorkbench(C,R){
   if(!g||g.version!==1||!Array.isArray(g.devices)||g.devices.length>300||!Array.isArray(g.links)||g.links.length>600||![g.hours,g.usable,g.reserve].every(x=>typeof x==="number"&&Number.isFinite(x)&&x>=0)||g.usable<=0||g.usable>100||g.reserve>1000)throw Error("Неверная схема");
   const ds=new Map();
   for(const d of g.devices){
-   if(!d||!validId(d.id)||ds.has(d.id)||!str(d.name)||!d.name.trim()||!str(d.model,100)||!str(d.category,100)||!str(d.notes,4000)||!str(d.source,1500)||!str(d.group,100)||![d.watts,d.capacity,d.maxWatts].every(num)||!Array.isArray(d.ports)||d.ports.length>100)throw Error("Некорректный прибор");
+   if(!d||!validId(d.id)||ds.has(d.id)||!str(d.name)||!d.name.trim()||!str(d.model,100)||!str(d.category,100)||!str(d.notes,4000)||!str(d.source,1500)||!str(d.group,100)||![d.watts,d.capacity,d.maxWatts].every(num)||!Array.isArray(d.ports)||d.ports.length>200)throw Error("Некорректный прибор");
    const ps=new Set();
    for(const p of d.ports){if(!p||!validId(p.id)||ps.has(p.id)||!domains.includes(p.domain)||!["in","out"].includes(p.dir)||!str(p.connector,100)||!str(p.protocol,100)||!str(p.source,1500)||!["partial","user"].includes(p.evidence)||!str(p.polarity,100)||![p.minV,p.maxV,p.maxA].every(num)||p.minV!==null&&p.maxV!==null&&p.minV>p.maxV||!Array.isArray(p.formats)||p.formats.length>50||p.formats.some(x=>!str(x,100)))throw Error("Некорректный порт");ps.add(p.id)}
    ds.set(d.id,d)
