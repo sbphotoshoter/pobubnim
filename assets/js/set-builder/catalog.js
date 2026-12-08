@@ -256,9 +256,11 @@ const SetBuilderCatalog=(function catalogAPI(models){
     "name": "Sony NP-FZ100",
     "source": "https://electronics.sony.com/imaging/imaging-accessories/interchangeable-lens-camera-accessories/p/npfz100",
     "spec": {
-      "battery": "NP-FZ100"
+      "battery": "NP-FZ100",
+      "capacityWh": 16.4,
+      "nominalV": 7.2
     },
-    "notes": "Семейство аккумулятора, не универсальное внешнее питание.",
+    "notes": "Номинал не равен полному диапазону напряжения и тока.",
     "checked": "2026-12-08",
     "status": "partial"
   },
@@ -600,70 +602,133 @@ const SetBuilderCatalog=(function catalogAPI(models){
     "type": "switcher",
     "name": "Blackmagic ATEM Mini Pro ISO",
     "source": "https://www.blackmagicdesign.com/products/atemmini/techspecs",
-    "spec": {},
-    "notes": "Индекс модели/семейства. Точный вариант, порты, питание и комплектность требуют проверки по паспорту.",
-    "checked": null,
-    "status": "indexed"
+    "spec": {
+      "videoIn": [
+        "HDMI"
+      ],
+      "videoOut": [
+        "HDMI"
+      ],
+      "videoInputCount": 4,
+      "videoOutputCount": 1
+    },
+    "notes": "Учтены основные проводные видеопорты, не все интерфейсы. Форматы и питание уточнить.",
+    "checked": "2026-12-08",
+    "status": "partial"
   },
   {
     "id": "blackmagic-atem-mini-extreme",
     "type": "switcher",
     "name": "Blackmagic ATEM Mini Extreme",
     "source": "https://www.blackmagicdesign.com/products/atemmini/techspecs",
-    "spec": {},
-    "notes": "Индекс модели/семейства. Точный вариант, порты, питание и комплектность требуют проверки по паспорту.",
-    "checked": null,
-    "status": "indexed"
+    "spec": {
+      "videoIn": [
+        "HDMI"
+      ],
+      "videoOut": [
+        "HDMI"
+      ],
+      "videoInputCount": 8,
+      "videoOutputCount": 2
+    },
+    "notes": "Учтены основные проводные видеопорты, не все интерфейсы. Форматы и питание уточнить.",
+    "checked": "2026-12-08",
+    "status": "partial"
   },
   {
     "id": "blackmagic-atem-mini-extreme-iso",
     "type": "switcher",
     "name": "Blackmagic ATEM Mini Extreme ISO",
     "source": "https://www.blackmagicdesign.com/products/atemmini/techspecs",
-    "spec": {},
-    "notes": "Индекс модели/семейства. Точный вариант, порты, питание и комплектность требуют проверки по паспорту.",
-    "checked": null,
-    "status": "indexed"
+    "spec": {
+      "videoIn": [
+        "HDMI"
+      ],
+      "videoOut": [
+        "HDMI"
+      ],
+      "videoInputCount": 8,
+      "videoOutputCount": 2
+    },
+    "notes": "Учтены основные проводные видеопорты, не все интерфейсы. Форматы и питание уточнить.",
+    "checked": "2026-12-08",
+    "status": "partial"
   },
   {
     "id": "blackmagic-atem-mini-extreme-iso-g2",
     "type": "switcher",
     "name": "Blackmagic ATEM Mini Extreme ISO G2",
     "source": "https://www.blackmagicdesign.com/products/atemmini/techspecs",
-    "spec": {},
-    "notes": "Индекс модели/семейства. Точный вариант, порты, питание и комплектность требуют проверки по паспорту.",
-    "checked": null,
-    "status": "indexed"
+    "spec": {
+      "videoIn": [
+        "HDMI"
+      ],
+      "videoOut": [
+        "HDMI"
+      ],
+      "videoInputCount": 8,
+      "videoOutputCount": 3
+    },
+    "notes": "Учтены основные проводные видеопорты, не все интерфейсы. Форматы и питание уточнить.",
+    "checked": "2026-12-08",
+    "status": "partial"
   },
   {
     "id": "blackmagic-atem-sdi",
     "type": "switcher",
     "name": "Blackmagic ATEM SDI",
-    "source": "https://www.blackmagicdesign.com/products/atemmini/techspecs",
-    "spec": {},
-    "notes": "Индекс модели/семейства. Точный вариант, порты, питание и комплектность требуют проверки по паспорту.",
-    "checked": null,
-    "status": "indexed"
+    "source": "https://www.blackmagicdesign.com/uk/products/atemsdi/techspecs",
+    "spec": {
+      "videoIn": [
+        "SDI"
+      ],
+      "videoOut": [
+        "SDI"
+      ],
+      "videoInputCount": 4,
+      "videoOutputCount": 2
+    },
+    "notes": "Учтены основные проводные видеопорты, не все интерфейсы. Форматы и питание уточнить.",
+    "checked": "2026-12-08",
+    "status": "partial"
   },
   {
     "id": "blackmagic-atem-sdi-pro-iso",
     "type": "switcher",
     "name": "Blackmagic ATEM SDI Pro ISO",
-    "source": "https://www.blackmagicdesign.com/products/atemmini/techspecs",
-    "spec": {},
-    "notes": "Индекс модели/семейства. Точный вариант, порты, питание и комплектность требуют проверки по паспорту.",
-    "checked": null,
-    "status": "indexed"
+    "source": "https://www.blackmagicdesign.com/uk/products/atemsdi/techspecs",
+    "spec": {
+      "videoIn": [
+        "SDI"
+      ],
+      "videoOut": [
+        "SDI"
+      ],
+      "videoInputCount": 4,
+      "videoOutputCount": 2
+    },
+    "notes": "Учтены основные проводные видеопорты, не все интерфейсы. Форматы и питание уточнить.",
+    "checked": "2026-12-08",
+    "status": "partial"
   },
   {
     "id": "blackmagic-atem-sdi-extreme-iso",
     "type": "switcher",
     "name": "Blackmagic ATEM SDI Extreme ISO",
-    "source": "https://www.blackmagicdesign.com/products/atemmini/techspecs",
-    "spec": {},
-    "notes": "Индекс модели/семейства. Точный вариант, порты, питание и комплектность требуют проверки по паспорту.",
-    "checked": null,
-    "status": "indexed"
+    "source": "https://www.blackmagicdesign.com/uk/products/atemsdi/techspecs",
+    "spec": {
+      "videoIn": [
+        "SDI"
+      ],
+      "videoOut": [
+        "SDI"
+      ],
+      "videoInputCount": 8,
+      "videoOutputCount": 4
+    },
+    "notes": "Учтены основные проводные видеопорты, не все интерфейсы. Форматы и питание уточнить.",
+    "checked": "2026-12-08",
+    "status": "partial"
   },
   {
     "id": "blackmagic-atem-1-m-e-constellation-hd",
@@ -769,101 +834,183 @@ const SetBuilderCatalog=(function catalogAPI(models){
     "id": "blackmagic-videohub-10x10-12g",
     "type": "router",
     "name": "Blackmagic Videohub 10x10 12G",
-    "source": "https://www.blackmagicdesign.com/uk/products",
-    "spec": {},
-    "notes": "Индекс модели/семейства. Точный вариант, порты, питание и комплектность требуют проверки по паспорту.",
-    "checked": null,
-    "status": "indexed"
+    "source": "https://www.blackmagicdesign.com/uk/products/blackmagicvideohub/techspecs",
+    "spec": {
+      "videoIn": [
+        "SDI"
+      ],
+      "videoOut": [
+        "SDI"
+      ],
+      "videoInputCount": 10,
+      "videoOutputCount": 10
+    },
+    "notes": "Физические BNC 12G-SDI. Не моделирует матрицу коммутации и резервное питание полностью.",
+    "checked": "2026-12-08",
+    "status": "partial"
   },
   {
     "id": "blackmagic-videohub-20x20-12g",
     "type": "router",
     "name": "Blackmagic Videohub 20x20 12G",
-    "source": "https://www.blackmagicdesign.com/uk/products",
-    "spec": {},
-    "notes": "Индекс модели/семейства. Точный вариант, порты, питание и комплектность требуют проверки по паспорту.",
-    "checked": null,
-    "status": "indexed"
+    "source": "https://www.blackmagicdesign.com/uk/products/blackmagicvideohub/techspecs",
+    "spec": {
+      "videoIn": [
+        "SDI"
+      ],
+      "videoOut": [
+        "SDI"
+      ],
+      "videoInputCount": 20,
+      "videoOutputCount": 20
+    },
+    "notes": "Физические BNC 12G-SDI. Не моделирует матрицу коммутации и резервное питание полностью.",
+    "checked": "2026-12-08",
+    "status": "partial"
   },
   {
     "id": "blackmagic-videohub-40x40-12g",
     "type": "router",
     "name": "Blackmagic Videohub 40x40 12G",
-    "source": "https://www.blackmagicdesign.com/uk/products",
-    "spec": {},
-    "notes": "Индекс модели/семейства. Точный вариант, порты, питание и комплектность требуют проверки по паспорту.",
-    "checked": null,
-    "status": "indexed"
+    "source": "https://www.blackmagicdesign.com/uk/products/blackmagicvideohub/techspecs",
+    "spec": {
+      "videoIn": [
+        "SDI"
+      ],
+      "videoOut": [
+        "SDI"
+      ],
+      "videoInputCount": 40,
+      "videoOutputCount": 40
+    },
+    "notes": "Физические BNC 12G-SDI. Не моделирует матрицу коммутации и резервное питание полностью.",
+    "checked": "2026-12-08",
+    "status": "partial"
   },
   {
     "id": "blackmagic-videohub-80x80-12g",
     "type": "router",
     "name": "Blackmagic Videohub 80x80 12G",
-    "source": "https://www.blackmagicdesign.com/uk/products",
-    "spec": {},
-    "notes": "Индекс модели/семейства. Точный вариант, порты, питание и комплектность требуют проверки по паспорту.",
-    "checked": null,
-    "status": "indexed"
+    "source": "https://www.blackmagicdesign.com/uk/products/blackmagicvideohub/techspecs",
+    "spec": {
+      "videoIn": [
+        "SDI"
+      ],
+      "videoOut": [
+        "SDI"
+      ],
+      "videoInputCount": 80,
+      "videoOutputCount": 80
+    },
+    "notes": "Физические BNC 12G-SDI. Не моделирует матрицу коммутации и резервное питание полностью.",
+    "checked": "2026-12-08",
+    "status": "partial"
   },
   {
     "id": "blackmagic-micro-converter-sdi-to-hdmi-3g",
     "type": "converter",
     "name": "Blackmagic Micro Converter SDI to HDMI 3G",
-    "source": "https://www.blackmagicdesign.com/uk/products",
-    "spec": {},
-    "notes": "Индекс модели/семейства. Точный вариант, порты, питание и комплектность требуют проверки по паспорту.",
-    "checked": null,
-    "status": "indexed"
+    "source": "https://www.blackmagicdesign.com/uk/products/microconverters/techspecs",
+    "spec": {
+      "videoIn": [
+        "SDI"
+      ],
+      "videoOut": [
+        "HDMI"
+      ]
+    },
+    "notes": "Основные порты конверсии; дополнительные проходные выходы и питание уточнить.",
+    "checked": "2026-12-08",
+    "status": "partial"
   },
   {
     "id": "blackmagic-micro-converter-hdmi-to-sdi-3g",
     "type": "converter",
     "name": "Blackmagic Micro Converter HDMI to SDI 3G",
-    "source": "https://www.blackmagicdesign.com/uk/products",
-    "spec": {},
-    "notes": "Индекс модели/семейства. Точный вариант, порты, питание и комплектность требуют проверки по паспорту.",
-    "checked": null,
-    "status": "indexed"
+    "source": "https://www.blackmagicdesign.com/uk/products/microconverters/techspecs",
+    "spec": {
+      "videoIn": [
+        "HDMI"
+      ],
+      "videoOut": [
+        "SDI"
+      ]
+    },
+    "notes": "Основные порты конверсии; дополнительные проходные выходы и питание уточнить.",
+    "checked": "2026-12-08",
+    "status": "partial"
   },
   {
     "id": "blackmagic-micro-converter-bidirectional-sdi-hdmi-3g",
     "type": "converter",
     "name": "Blackmagic Micro Converter BiDirectional SDI/HDMI 3G",
-    "source": "https://www.blackmagicdesign.com/uk/products",
-    "spec": {},
-    "notes": "Индекс модели/семейства. Точный вариант, порты, питание и комплектность требуют проверки по паспорту.",
-    "checked": null,
-    "status": "indexed"
+    "source": "https://www.blackmagicdesign.com/uk/products/microconverters/techspecs",
+    "spec": {
+      "videoIn": [
+        "SDI",
+        "HDMI"
+      ],
+      "videoOut": [
+        "SDI",
+        "HDMI"
+      ]
+    },
+    "notes": "Основные порты конверсии; дополнительные проходные выходы и питание уточнить.",
+    "checked": "2026-12-08",
+    "status": "partial"
   },
   {
     "id": "blackmagic-micro-converter-sdi-to-hdmi-12g",
     "type": "converter",
     "name": "Blackmagic Micro Converter SDI to HDMI 12G",
-    "source": "https://www.blackmagicdesign.com/uk/products",
-    "spec": {},
-    "notes": "Индекс модели/семейства. Точный вариант, порты, питание и комплектность требуют проверки по паспорту.",
-    "checked": null,
-    "status": "indexed"
+    "source": "https://www.blackmagicdesign.com/uk/products/microconverters/techspecs",
+    "spec": {
+      "videoIn": [
+        "SDI"
+      ],
+      "videoOut": [
+        "HDMI"
+      ]
+    },
+    "notes": "Основные порты конверсии; дополнительные проходные выходы и питание уточнить.",
+    "checked": "2026-12-08",
+    "status": "partial"
   },
   {
     "id": "blackmagic-micro-converter-hdmi-to-sdi-12g",
     "type": "converter",
     "name": "Blackmagic Micro Converter HDMI to SDI 12G",
-    "source": "https://www.blackmagicdesign.com/uk/products",
-    "spec": {},
-    "notes": "Индекс модели/семейства. Точный вариант, порты, питание и комплектность требуют проверки по паспорту.",
-    "checked": null,
-    "status": "indexed"
+    "source": "https://www.blackmagicdesign.com/uk/products/microconverters/techspecs",
+    "spec": {
+      "videoIn": [
+        "HDMI"
+      ],
+      "videoOut": [
+        "SDI"
+      ]
+    },
+    "notes": "Основные порты конверсии; дополнительные проходные выходы и питание уточнить.",
+    "checked": "2026-12-08",
+    "status": "partial"
   },
   {
     "id": "blackmagic-micro-converter-bidirectional-sdi-hdmi-12g",
     "type": "converter",
     "name": "Blackmagic Micro Converter BiDirectional SDI/HDMI 12G",
-    "source": "https://www.blackmagicdesign.com/uk/products",
-    "spec": {},
-    "notes": "Индекс модели/семейства. Точный вариант, порты, питание и комплектность требуют проверки по паспорту.",
-    "checked": null,
-    "status": "indexed"
+    "source": "https://www.blackmagicdesign.com/uk/products/microconverters/techspecs",
+    "spec": {
+      "videoIn": [
+        "SDI",
+        "HDMI"
+      ],
+      "videoOut": [
+        "SDI",
+        "HDMI"
+      ]
+    },
+    "notes": "Основные порты конверсии; дополнительные проходные выходы и питание уточнить.",
+    "checked": "2026-12-08",
+    "status": "partial"
   },
   {
     "id": "blackmagic-teranex-av",
@@ -2154,21 +2301,44 @@ const SetBuilderCatalog=(function catalogAPI(models){
     "id": "nikon-z9",
     "type": "camera",
     "name": "Nikon Z9",
-    "source": "https://www.nikonusa.com/content/webcam-utility",
-    "spec": {},
-    "notes": "Индекс модели/семейства. Уточнить точную версию и паспорт.",
-    "checked": null,
-    "status": "indexed"
+    "source": "https://www.nikonusa.com/p/z-9/1669/overview",
+    "spec": {
+      "mount": "Z",
+      "battery": "EN-EL18d",
+      "videoOut": [
+        "HDMI"
+      ],
+      "media": [
+        "CFexpress Type B",
+        "XQD"
+      ],
+      "mediaSlots": 2
+    },
+    "notes": "Другие EN-EL18 требуют проверки. Формат HDMI зависит от режима.",
+    "checked": "2026-12-08",
+    "status": "partial"
   },
   {
     "id": "nikon-z8",
     "type": "camera",
     "name": "Nikon Z8",
-    "source": "https://www.nikonusa.com/content/webcam-utility",
-    "spec": {},
-    "notes": "Индекс модели/семейства. Уточнить точную версию и паспорт.",
-    "checked": null,
-    "status": "indexed"
+    "source": "https://www.nikonusa.com/p/z-8/1695/overview",
+    "spec": {
+      "mount": "Z",
+      "battery": "EN-EL15c",
+      "videoOut": [
+        "HDMI"
+      ],
+      "media": [
+        "CFexpress Type B",
+        "XQD",
+        "SD UHS-II"
+      ],
+      "mediaSlots": 2
+    },
+    "notes": "Класс носителя и формат HDMI зависят от режима.",
+    "checked": "2026-12-08",
+    "status": "partial"
   },
   {
     "id": "nikon-z7-ii",
@@ -2533,6 +2703,57 @@ const SetBuilderCatalog=(function catalogAPI(models){
     "notes": "Индекс модели/семейства. Уточнить точную версию и паспорт.",
     "checked": null,
     "status": "indexed"
+  },
+  {
+    "id": "nikon-en-el15c",
+    "type": "battery",
+    "name": "Nikon EN-EL15c",
+    "source": "https://www.nikonusa.com/p/en-el15c-rechargeable-li-ion-battery/27213/overview",
+    "spec": {
+      "battery": "EN-EL15c"
+    },
+    "notes": "Частичный паспорт. Проверить совместимость точной ревизии и режима записи/питания.",
+    "checked": "2026-12-08",
+    "status": "partial"
+  },
+  {
+    "id": "sony-npf570",
+    "type": "battery",
+    "name": "Sony NP-F570",
+    "source": "https://www.sony.com/electronics/support/product/np-f570/manuals",
+    "spec": {
+      "battery": "NP-F570"
+    },
+    "notes": "Частичный паспорт. Проверить совместимость точной ревизии и режима записи/питания.",
+    "checked": "2026-12-08",
+    "status": "partial"
+  },
+  {
+    "id": "angelbird-av-pro-sd-v90-256",
+    "type": "media",
+    "name": "Angelbird AV PRO SD V90 256 GB",
+    "source": "https://www.angelbird.com/prod/av-pro-sd-v90-mk2-2400/?preselect=AVP256SDMK2V90",
+    "spec": {
+      "mediaType": "SD UHS-II",
+      "capacityGB": 256,
+      "speedClass": "V90"
+    },
+    "notes": "Частичный паспорт. Проверить совместимость точной ревизии и режима записи/питания.",
+    "checked": "2026-12-08",
+    "status": "partial"
+  },
+  {
+    "id": "angelbird-av-pro-cfast-1tb",
+    "type": "media",
+    "name": "Angelbird AV PRO CF CFast 2.0 1 TB",
+    "source": "https://www.angelbird.com/downloads/av-pro-cf-1350/",
+    "spec": {
+      "mediaType": "CFast 2.0",
+      "capacityGB": 1000
+    },
+    "notes": "Частичный паспорт. Проверить совместимость точной ревизии и режима записи/питания.",
+    "checked": "2026-12-08",
+    "status": "partial"
   }
 ]);
 if(typeof module!=="undefined")module.exports=SetBuilderCatalog;
