@@ -104,11 +104,12 @@ const SetBuilderWorkbench=(function createWorkbench(C,R){
    if(used.get(key(l.from,l.out))>1||used.get(key(l.to,l.in))>1)conflicts.push("Физический порт занят несколько раз");
    if(a.dir!=="out"||b.dir!=="in"||a.domain!==b.domain)conflicts.push("Направление или домен несовместимы");
    if(!a.protocol||!b.protocol)unknown.push("Не указан протокол");
-   else if(a.protocol!==b.protocol)conflicts.push("Разные протоколы: нужен активный преобразователь");
+   else if(!C.standards.protocolSame(a.protocol,b.protocol,a.domain))conflicts.push("Разные протоколы: нужен активный преобразователь");
+   else if(a.domain!=="mechanical"&&C.standards.equal("protocol",a.protocol,b.protocol)===false)unknown.push("Общее семейство протокола, но разные версии; сверить режим и полосу");
    if(!a.connector||!b.connector)unknown.push("Не указаны разъёмы");
    if(!["radio","mechanical"].includes(a.domain)){
     if(!l.cable||!l.endA||!l.endB||!l.cableProtocol)unknown.push("Не подтверждены кабель, оба конца и протокол");
-    else {if(l.endA!==a.connector||l.endB!==b.connector)conflicts.push("Концы кабеля не совпадают с разъёмами");if(l.cableProtocol!==a.protocol||l.cableProtocol!==b.protocol)conflicts.push("Протокол кабеля не совпадает")}
+    else {if(!C.standards.same("connector",l.endA,a.connector)||!C.standards.same("connector",l.endB,b.connector))conflicts.push("Концы кабеля не совпадают с разъёмами");if(!C.standards.protocolSame(l.cableProtocol,a.protocol,a.domain)||!C.standards.protocolSame(l.cableProtocol,b.protocol,b.domain))conflicts.push("Протокол кабеля не совпадает")}
    }
    if(l.cableModel){const m=C.get(l.cableModel);if(!m||!C.cablesFor(a,b).some(x=>x.id===m.id)||l.cable!==m.name)unknown.push("Выбранный кабель не совпадает с текущей записью каталога; перепроверить модель");}
    if(a.domain==="video"){
@@ -120,7 +121,15 @@ const SetBuilderWorkbench=(function createWorkbench(C,R){
     else {if(a.minV<b.minV||a.maxV>b.maxV)conflicts.push("Диапазон выхода выходит за допустимый вход");if(a.maxA<b.maxA||l.cableA<b.maxA)conflicts.push("Недостаточный допустимый ток");if(a.polarity!==b.polarity)conflicts.push("Полярность не совпадает")}
     unknown.push("Проверить распиновку, пусковые токи и разрешённые производителем кабели");
    }
-   if(a.domain==="mechanical")unknown.push("Нагрузку, устойчивость и крепёж должен проверить специалист");
+   if(a.domain==="mechanical"){
+    if(a.connector&&b.connector&&!C.standards.portSame(a,b))conflicts.push("Группы физических креплений не совпадают");
+    const from=ds.get(l.from),to=ds.get(l.to);
+    const cm=C.get(from.model),lm=C.get(to.model);
+    let cam=cm?.type==="camera"?cm:null,lens=lm?.type==="lens"?lm:null;
+    if(!cam&&cm?.type==="lensAdapter"&&lens){const inLink=g.links.find(x=>x.to===from.id&&x.in==="camera-side");const parent=inLink&&ds.get(inLink.from);const m=parent&&C.get(parent.model);if(m?.type==="camera")cam=m}
+    if(cam&&lens){const cov=C.standards.coverage(cam,lens);if(cov.status==="conflict")conflicts.push(cov.text);else if(cov.status==="unknown")unknown.push(cov.text);else notes.push(cov.text);}
+    unknown.push("Нагрузку, устойчивость, глубину заднего элемента и крепёж должен проверить специалист");
+   }
    if(a.domain==="audio")unknown.push("Проверить уровень, балансировку и фантомное питание");
    if(a.evidence==="user"||b.evidence==="user")notes.push("Пользовательские данные, не проверены производителем");
    const status=conflicts.length?"conflict":unknown.length?"unknown":"partial";
@@ -149,7 +158,7 @@ const SetBuilderWorkbench=(function createWorkbench(C,R){
  function suggest(g,from,to){
   const a=g.devices.find(d=>d.id===from),b=g.devices.find(d=>d.id===to);if(!a||!b||from===to)return [];
   const busy=new Set(g.links.flatMap(l=>[l.from+":"+l.out,l.to+":"+l.in]));
-  return a.ports.filter(p=>p.dir==="out"&&!busy.has(from+":"+p.id)).flatMap(p=>b.ports.filter(q=>q.dir==="in"&&q.domain===p.domain&&p.protocol&&p.protocol===q.protocol&&!busy.has(to+":"+q.id)).map(q=>({out:p.id,in:q.id,domain:p.domain,connectorA:p.connector,connectorB:q.connector,protocol:p.protocol,formats:p.formats.filter(f=>q.formats.includes(f))})));
+  return a.ports.filter(p=>p.dir==="out"&&!busy.has(from+":"+p.id)).flatMap(p=>b.ports.filter(q=>q.dir==="in"&&q.domain===p.domain&&p.protocol&&C.standards.protocolSame(p.protocol,q.protocol,p.domain)&&(p.domain!=="mechanical"||C.standards.portSame(p,q))&&!busy.has(to+":"+q.id)).map(q=>({out:p.id,in:q.id,domain:p.domain,connectorA:p.connector,connectorB:q.connector,protocol:p.protocol,formats:p.formats.filter(f=>q.formats.includes(f))})));
  }
  return {blank,validate,fromCatalog,custom,port,link,removeDevice,removePort,check,suggest,domains};
 })(typeof SetBuilderCatalog!=="undefined"?SetBuilderCatalog:require('./catalog.js'),typeof SetBuilderRouting!=="undefined"?SetBuilderRouting:require('./routing.js'));

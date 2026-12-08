@@ -1,7 +1,7 @@
 /* Department scopes, assembly instances and passport requirements. */
 const SetBuilderAssemblies=(function assemblyAPI(){
  const classes={
- camera:{name:"Камерный цех",types:["camera","lens","monitor","tx","rx","director","playback","focus","hand","mattebox","filter","gimbal","tripod","timecode"],tasks:["Камера и объектив","Запись","Накамерный монитор","Радиовидеоконтроль","Управление фокусом"]},
+ camera:{name:"Камерный цех",types:["camera","lens","lensAdapter","monitor","tx","rx","director","playback","focus","hand","mattebox","filter","gimbal","tripod","timecode"],tasks:["Камера и объектив","Запись","Накамерный монитор","Радиовидеоконтроль","Управление фокусом"]},
  light:{name:"Световой цех",types:["lamp","modifier","stand","adapter","sandbag","control"],tasks:["Прибор","Модификатор","Опора","Питание","Управление"]},
  audio:{name:"Звуковой цех",types:["mic","recorder","headphones","micMount","wind","timecode"],tasks:["Источник звука","Запись","Мониторинг","Синхронизация"]},
  broadcast:{name:"Аппаратная / трансляция",types:["switcher","router","converter","capture","encoder","control","camera","monitor","director","playback","tx","rx","network","intercom","timecode"],tasks:["Источники видео","Микшер","Программа","Запись / стрим"]},
@@ -24,7 +24,7 @@ const SetBuilderAssemblies=(function assemblyAPI(){
   const links=g.links.filter(l=>ids.has(l.from)&&ids.has(l.to)&&(active!=="interfaces"||crossing.includes(l))&&(layer==="all"||g.devices.find(d=>d.id===l.from)?.ports.find(p=>p.id===l.out)?.domain===layer));
   return {devices:ds,links,crossing:crossing.filter(l=>active==="interfaces"||ids.has(l.from)||ids.has(l.to))};
  }
- const passport={
+ const passport={lensAdapter:["Направление адаптации","Физические байонеты","Совместимые камеры и объективы","Управление","Опора / задний элемент"],
  camera:["Байонет","Сенсор / покрытие","Видеовыходы","Аудиовходы","Управление / TC","Аккумулятор","DC / USB питание","Носители и слоты","Режимы / битрейт","Масса / крепления"],
  lens:["Байонет","Покрытие","Фокусное / диафрагма","Фильтры","Управление фокусом","Масса"],
  lamp:["Тип источника","Потребление","AC / DC / батареи","Контроллер / кабель головы","Крепление модификатора","DMX / CRMX","Опора / масса","Ограничения среды"],
@@ -67,15 +67,15 @@ const SetBuilderAssemblies=(function assemblyAPI(){
   if(!d)return [];const m=C.get(d.model),s=m?.spec||{},group=groupFor(g,d),peers=g.devices.filter(x=>x.id!==d.id&&groupFor(g,x).id===group.id),types=new Set(peers.map(x=>x.category)),rows=[];
   const add=(label,type,field,value,check,detail)=>{const models=C.models.filter(x=>x.type===type&&x.status==="partial"&&check(x.spec)).slice(0,5);rows.push({label,type,field,value,detail,models,existing:types.has(type)})};
   if(d.category==="camera"){
-   add("Объектив","lens","mount",s.mount||"неизвестен",x=>!!s.mount&&x.mount===s.mount,"Байонет — первичная проверка; покрытие сенсора и управление проверяются отдельно.");
+   add("Объектив","lens","mount",s.mount||"неизвестен",x=>C.standards.same("mount",s.mount,x.mount)&&C.standards.coverage(m,{spec:x}).status!=="conflict","Группа байонета совпадает; покрытие, задний элемент и управление проверяются отдельно.");
    add("Штатная батарея","battery","battery",s.battery||"неизвестна",x=>!!s.battery&&(x.battery===s.battery||x.family===s.battery),"Проверить точную модель, зарядку и автономность; внешнее питание — альтернатива.");
    const media=s.media||[];
-   add("Носитель записи","media","media",media.join(", ")||"неизвестен",x=>!!x.mediaType&&media.some(t=>t===x.mediaType||t==="SD"&&x.mediaType.startsWith("SD")||t==="CFast"&&x.mediaType==="CFast 2.0"),"Тип носителя совпадает; режим записи, скорость, объём и одобрение производителем ещё проверить.");
-   add("Накамерный монитор (опционально)","monitor","video",s.videoOut?.join(", ")||"неизвестен",x=>(s.videoOut||[]).some(t=>(x.videoIn||[]).includes(t)),"Проверьте свободный порт, сигнал и кабель.");
+   add("Носитель записи","media","media",media.join(", ")||"неизвестен",x=>!!x.mediaType&&media.some(t=>C.standards.mediaMatch(t,x.mediaType)!==false&&C.standards.mediaMatch(t,x.mediaType)!==null),"Тип носителя совпадает; режим записи, скорость, объём и одобрение производителем ещё проверить.");
+   add("Накамерный монитор (опционально)","monitor","video",s.videoOut?.join(", ")||"неизвестен",x=>(s.videoOut||[]).some(t=>(x.videoIn||[]).some(q=>C.standards.protocolSame(t,q,"video"))),"Проверьте свободный порт, сигнал и кабель.");
    add("Передатчик (опционально)","tx","video",s.videoOut?.join(", ")||"неизвестен",x=>(s.videoOut||[]).some(t=>(x.videoIn||[]).includes(t)),"Если выход уже занят, нужен проходной тракт или активное распределение.");
   }
   if(d.category==="lamp"){
-   add("Модификатор","modifier","modifierMount",s.modifierMount||"неизвестно",x=>!!s.modifierMount&&x.modifierMount===s.modifierMount,"Совпадение байонета не подтверждает допустимую массу или парусность.");
+   add("Модификатор","modifier","modifierMount",s.modifierMount||"неизвестно",x=>C.standards.same("modifier",s.modifierMount,x.modifierMount),"Совпадение байонета не подтверждает допустимую массу или парусность.");
    add("Опора и стабилизация","stand","stand","требуется проверка",()=>false,"Выберите опору по массе, высоте, центру тяжести и условиям; не по одному разъёму.");
    add("Питание / контроллер","extBattery","power",s.acRange||"уточнить",()=>false,"Проверить паспорт прибора, число батарей, контроллер, кабель головы и пределы нагрузки.");
   }

@@ -1,8 +1,13 @@
 /* Manufacturer-backed seed catalogue. Partial fields only; no certification. */
 const SetBuilderCatalog=(function catalogAPI(models){
+ const S=typeof SetBuilderStandards!=="undefined"?SetBuilderStandards:require('./standards.js');
+ const designs=[{"id":"sigma-cine-18-35-t2","source":"https://www.sigma-global.com/en/cine-lenses/high-speed-zoom/18_35_2/","spec":{"coverage":"Super 35","imageCircleMm":28.4,"focalRange":[18,35],"aperture":"T2","opticType":["zoom","spherical"]}},{"id":"sigma-cine-35-t15","source":"https://www.sigma-global.com/en/cine-lenses/ff-high-speed-prime/35_15/","spec":{"coverage":"Full Frame","imageCircleMm":43.3,"focalRange":[35,35],"aperture":"T1.5","opticType":["prime","spherical"]}},{"id":"arri-signature-prime-47","source":"https://www.arri.com/en/cine-lenses/signature-lenses/signature-primes-zooms/signature-primes/technical-data-signature-prime","spec":{"coverage":"Large Format","focalRange":[47,47],"aperture":"T1.8","opticType":["prime","spherical"]}},{"id":"arri-alexa-35-body","source":"https://www.arri.com/en/camera-systems/cameras/alexa-35","spec":{"coverage":"Super 35","activeAreaMm":[28,19.2],"coverageMode":"4.6K 3:2 Open Gate","sensorModes":[{"id":"open-gate","label":"4.6K 3:2 Open Gate","activeAreaMm":[28,19.2]}]}},{"id":"arri-alexa-mini-lf-body","source":"https://www.arri.com/en/camera-systems/cameras/alexa-mini-lf","spec":{"coverage":"Large Format","activeAreaMm":[36.7,25.54],"coverageMode":"LF Open Gate","sensorModes":[{"id":"open-gate","label":"LF Open Gate","activeAreaMm":[36.7,25.54]}]}}];
+ const designMap=new Map(designs.map(d=>[d.id,d]));
+ // Inherited optical/body data is stored once; actual mount configuration remains a separate instance/SKU.
+ for(const m of models){if(m.designRef){const d=designMap.get(m.designRef);if(!d)throw Error("Unknown design");m.spec={...d.spec,...m.spec};m.fieldSources={...Object.fromEntries(Object.keys(d.spec).map(k=>[k,{url:d.source,kind:"manufacturer",date:"2026-12-09"}])),...m.fieldSources}}}
  const T=(function taxonomyAPI(){
  const groups={
- camera:["Камера","camera,lens,filter,mattebox,focus,hand,monitor,tx,rx,director,playback,monitorMount,txMount,receiverMount,directorStand,gearRing,rods,plate,tripod,gimbal".split(",")],
+ camera:["Камера","camera,lens,lensAdapter,filter,mattebox,focus,hand,monitor,tx,rx,director,playback,monitorMount,txMount,receiverMount,directorStand,gearRing,rods,plate,tripod,gimbal".split(",")],
  lighting:["Свет","lamp,modifier,stand,adapter,sandbag".split(",")],
  audio:["Звук","mic,recorder,headphones,audioCable,audioPower,audioMedia,micMount,wind".split(",")],
  broadcast:["Трансляция","switcher,router,converter,capture,encoder,control,network".split(",")],
@@ -37,6 +42,7 @@ const SetBuilderCatalog=(function catalogAPI(models){
  }
  const req={
  camera:["mount","coverage","videoOut","audioIn","control","battery","dcMinV","dcMaxV","media","mediaSlots","recordModes","massKg","mountPoints"],
+ lensAdapter:["lensMount","cameraMount","adapterKind","compatibleModels","massKg"],
  lens:["mount","coverage","focalRange","aperture","filterDiameter|filterType","focusControl","massKg"],
  monitor:["videoIn","videoOut","formats","battery","dcMinV","dcMaxV","wattsMax","mountPoints","loop"],
  tx:["videoIn","videoOut","radio","formats","battery","dcMinV","dcMaxV","wattsMax|wattsTypicalUpper","massKg","loop","mountPoints"],
@@ -80,24 +86,28 @@ const SetBuilderCatalog=(function catalogAPI(models){
 })();
  const byId=new Map(models.map(x=>[x.id,x]));
  const get=id=>byId.get(id);
+ function adaptersFor(camera,lens){if(!camera||!lens||camera.type!=="camera"||lens.type!=="lens"||!S.resolve("mount",camera.spec.mount)||!S.resolve("mount",lens.spec.mount))return [];return models.filter(m=>m.type==="lensAdapter"&&S.equal("mount",m.spec.cameraMount,camera.spec.mount)===true&&S.equal("mount",m.spec.lensMount,lens.spec.mount)===true);}
+ function opticsFor(camera){if(!camera||camera.type!=="camera")return [];return models.filter(m=>m.type==="lens"&&S.resolve("mount",m.spec.mount)).map(lens=>({lens,direct:S.equal("mount",camera.spec.mount,lens.spec.mount)===true,adapters:adaptersFor(camera,lens),coverage:S.coverage(camera,lens)})).filter(x=>x.direct||x.adapters.length);}
+ function standardRefs(m,ports){return S.refs(m,ports);}
+ function matchingStandard(key){return models.filter(m=>standardRefs(m).refs.includes(key));}
  const find=(q="",type="")=>models.filter(x=>(!type||type===x.type)&&`${x.name} ${x.notes}`.toLowerCase().includes(q.toLowerCase()));
- function cablesFor(a,b){if(!a||!b||a.dir!=="out"||b.dir!=="in"||a.domain!==b.domain||!a.protocol||a.protocol!==b.protocol||!["video","audio","data","control"].includes(a.domain))return [];
- return models.filter(m=>m.type==="cable"&&m.spec.protocol===a.protocol&&((m.spec.endA===a.connector&&m.spec.endB===b.connector)||(m.spec.endB===a.connector&&m.spec.endA===b.connector))&&["endA","endB","protocol"].every(k=>m.fieldSources?.[k])).sort((x,y)=>(x.spec.lengthM??Infinity)-(y.spec.lengthM??Infinity));
+ function cablesFor(a,b){if(!a||!b||a.dir!=="out"||b.dir!=="in"||a.domain!==b.domain||!a.protocol||!S.protocolSame(a.protocol,b.protocol,a.domain)||!["video","audio","data","control"].includes(a.domain))return [];
+ return models.filter(m=>m.type==="cable"&&S.protocolSame(m.spec.protocol,a.protocol,a.domain)&&((S.same("connector",m.spec.endA,a.connector)&&S.same("connector",m.spec.endB,b.connector))||(S.same("connector",m.spec.endB,a.connector)&&S.same("connector",m.spec.endA,b.connector)))&&["endA","endB","protocol"].every(k=>m.fieldSources?.[k])).sort((x,y)=>(x.spec.lengthM??Infinity)-(y.spec.lengthM??Infinity));
  }
  function check(a,b,domain){
   if(!a||!b)return {status:"unknown",text:"Нужны точные модели обоих устройств"};
   const x=a.spec,y=b.spec;
   function match(k,v,label){return !k||!v?{status:"unknown",text:label+": нет данных"}:k===v?{status:"partial",text:label+": совпадает; остальные ограничения проверить"}:{status:"conflict",text:label+": "+k+" ≠ "+v+"; нужен проверенный переходник или замена"}}
-  if(domain==="mechanical"){if([a.type,b.type].includes("lens")&&[a.type,b.type].includes("camera"))return match(x.mount,y.mount,"Байонет");if([a.type,b.type].includes("modifier")&&[a.type,b.type].includes("lamp"))return match(x.modifierMount,y.modifierMount,"Крепление модификатора");}
+  if(domain==="mechanical"){if([a.type,b.type].includes("lens")&&[a.type,b.type].includes("camera")){const cam=a.type==="camera"?a:b,lens=a.type==="lens"?a:b;if(!cam.spec.mount||!lens.spec.mount)return {status:"unknown",text:"Байонет не указан"};if(!S.same("mount",cam.spec.mount,lens.spec.mount)){const options=adaptersFor(cam,lens);return {status:"conflict",text:"Прямой байонет не совпадает. "+(options.length?"Кандидаты адаптеров: "+options.map(m=>m.name).join("; ")+".":"Подтверждённый кандидат адаптера не найден.")}}const cov=S.coverage(cam,lens);return {status:cov.status==="conflict"?"conflict":"partial",text:"Байонет совпадает; "+cov.text}}if([a.type,b.type].includes("modifier")&&[a.type,b.type].includes("lamp"))return S.same("modifier",x.modifierMount,y.modifierMount)?{status:"partial",text:"Группа крепления совпадает; проверить конкретный модификатор и нагрузку"}:match(x.modifierMount,y.modifierMount,"Крепление модификатора");}
   if(domain==="power"&&[a.type,b.type].includes("battery")&&[a.type,b.type].includes("camera"))return match(x.battery,y.battery,"Тип штатного аккумулятора");
   if(domain==="signal"){
    if(a.type==="tx"&&b.type==="rx")return match(x.radio,y.radio,"Семейство радиосистемы");
    const out=x.videoOut||x.audioOut,inp=y.videoIn||y.audioIn;
-   if(out&&inp){const common=out.filter(i=>inp.includes(i));return common.length?{status:"partial",text:"Общий интерфейс: "+common.join(", ")+"; кабель, формат и настройки проверить"}:{status:"conflict",text:"Нет общего интерфейса; требуется проверенный преобразователь"}}
+   if(out&&inp){const common=out.filter(i=>inp.some(j=>S.protocolSame(i,j,"video")));return common.length?{status:"partial",text:"Общий интерфейс: "+common.join(", ")+"; кабель, формат и настройки проверить"}:{status:"conflict",text:"Нет общего интерфейса; требуется проверенный преобразователь"}}
   }
   return {status:"unknown",text:"Недостаточно данных для этой связи"};
  }
- return {models,get,find,check,cablesFor,groups:T.groups,classify:T.classify,audit:T.audit,requirements:T.requirements};
+ return {models,get,find,check,cablesFor,standards:S,standardRefs,matchingStandard,adaptersFor,opticsFor,designs,groups:T.groups,classify:T.classify,audit:T.audit,requirements:T.requirements};
 })([
   {
     "id": "bmpcc6kg2",
@@ -8257,6 +8267,803 @@ const SetBuilderCatalog=(function catalogAPI(models){
     "status": "partial",
     "checked": "2026-12-09",
     "notes": "Совпадение концов и протокола не гарантирует полосу, направление, длину трассы, полярность и безопасность. Коаксиальный материал без разъёмов не предлагается как готовый кабель."
+  },
+  {
+    "id": "sigma-cine-18-35-t2-pl",
+    "type": "lens",
+    "name": "Sigma Cine 18–35 T2 (PL)",
+    "source": "https://www.sigma-global.com/en/cine-lenses/high-speed-zoom/18_35_2/",
+    "spec": {
+      "mount": "PL"
+    },
+    "ports": [
+      {
+        "id": "mount",
+        "dir": "in",
+        "domain": "mechanical",
+        "connector": "PL",
+        "protocol": "PL",
+        "source": "https://www.sigma-global.com/en/cine-lenses/high-speed-zoom/18_35_2/",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      }
+    ],
+    "fieldSources": {
+      "mount": {
+        "url": "https://www.sigma-global.com/en/cine-lenses/high-speed-zoom/18_35_2/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "status": "partial",
+    "checked": "2026-12-09",
+    "notes": "Совместимость по стандарту предварительная; сверить точную ревизию, режим и ограничения производителя.",
+    "designRef": "sigma-cine-18-35-t2"
+  },
+  {
+    "id": "sigma-cine-18-35-t2-ef",
+    "type": "lens",
+    "name": "Sigma Cine 18–35 T2 (EF)",
+    "source": "https://www.sigma-global.com/en/cine-lenses/high-speed-zoom/18_35_2/",
+    "spec": {
+      "mount": "EF"
+    },
+    "ports": [
+      {
+        "id": "mount",
+        "dir": "in",
+        "domain": "mechanical",
+        "connector": "EF",
+        "protocol": "EF",
+        "source": "https://www.sigma-global.com/en/cine-lenses/high-speed-zoom/18_35_2/",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      }
+    ],
+    "fieldSources": {
+      "mount": {
+        "url": "https://www.sigma-global.com/en/cine-lenses/high-speed-zoom/18_35_2/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "status": "partial",
+    "checked": "2026-12-09",
+    "notes": "Совместимость по стандарту предварительная; сверить точную ревизию, режим и ограничения производителя.",
+    "designRef": "sigma-cine-18-35-t2"
+  },
+  {
+    "id": "sigma-cine-18-35-t2-e",
+    "type": "lens",
+    "name": "Sigma Cine 18–35 T2 (E)",
+    "source": "https://www.sigma-global.com/en/cine-lenses/high-speed-zoom/18_35_2/",
+    "spec": {
+      "mount": "E"
+    },
+    "ports": [
+      {
+        "id": "mount",
+        "dir": "in",
+        "domain": "mechanical",
+        "connector": "E",
+        "protocol": "E",
+        "source": "https://www.sigma-global.com/en/cine-lenses/high-speed-zoom/18_35_2/",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      }
+    ],
+    "fieldSources": {
+      "mount": {
+        "url": "https://www.sigma-global.com/en/cine-lenses/high-speed-zoom/18_35_2/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "status": "partial",
+    "checked": "2026-12-09",
+    "notes": "Совместимость по стандарту предварительная; сверить точную ревизию, режим и ограничения производителя.",
+    "designRef": "sigma-cine-18-35-t2"
+  },
+  {
+    "id": "sigma-cine-35-t15-pl",
+    "type": "lens",
+    "name": "Sigma Cine 35 T1.5 FF (PL)",
+    "source": "https://www.sigma-global.com/en/cine-lenses/ff-high-speed-prime/35_15/",
+    "spec": {
+      "mount": "PL"
+    },
+    "ports": [
+      {
+        "id": "mount",
+        "dir": "in",
+        "domain": "mechanical",
+        "connector": "PL",
+        "protocol": "PL",
+        "source": "https://www.sigma-global.com/en/cine-lenses/ff-high-speed-prime/35_15/",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      }
+    ],
+    "fieldSources": {
+      "mount": {
+        "url": "https://www.sigma-global.com/en/cine-lenses/ff-high-speed-prime/35_15/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "status": "partial",
+    "checked": "2026-12-09",
+    "notes": "Совместимость по стандарту предварительная; сверить точную ревизию, режим и ограничения производителя.",
+    "designRef": "sigma-cine-35-t15"
+  },
+  {
+    "id": "sigma-cine-35-t15-ef",
+    "type": "lens",
+    "name": "Sigma Cine 35 T1.5 FF (EF)",
+    "source": "https://www.sigma-global.com/en/cine-lenses/ff-high-speed-prime/35_15/",
+    "spec": {
+      "mount": "EF"
+    },
+    "ports": [
+      {
+        "id": "mount",
+        "dir": "in",
+        "domain": "mechanical",
+        "connector": "EF",
+        "protocol": "EF",
+        "source": "https://www.sigma-global.com/en/cine-lenses/ff-high-speed-prime/35_15/",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      }
+    ],
+    "fieldSources": {
+      "mount": {
+        "url": "https://www.sigma-global.com/en/cine-lenses/ff-high-speed-prime/35_15/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "status": "partial",
+    "checked": "2026-12-09",
+    "notes": "Совместимость по стандарту предварительная; сверить точную ревизию, режим и ограничения производителя.",
+    "designRef": "sigma-cine-35-t15"
+  },
+  {
+    "id": "sigma-cine-35-t15-e",
+    "type": "lens",
+    "name": "Sigma Cine 35 T1.5 FF (E)",
+    "source": "https://www.sigma-global.com/en/cine-lenses/ff-high-speed-prime/35_15/",
+    "spec": {
+      "mount": "E"
+    },
+    "ports": [
+      {
+        "id": "mount",
+        "dir": "in",
+        "domain": "mechanical",
+        "connector": "E",
+        "protocol": "E",
+        "source": "https://www.sigma-global.com/en/cine-lenses/ff-high-speed-prime/35_15/",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      }
+    ],
+    "fieldSources": {
+      "mount": {
+        "url": "https://www.sigma-global.com/en/cine-lenses/ff-high-speed-prime/35_15/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "status": "partial",
+    "checked": "2026-12-09",
+    "notes": "Совместимость по стандарту предварительная; сверить точную ревизию, режим и ограничения производителя.",
+    "designRef": "sigma-cine-35-t15"
+  },
+  {
+    "id": "arri-signature-prime-47-lpl",
+    "type": "lens",
+    "name": "ARRI Signature Prime 47 T1.8 (LPL)",
+    "source": "https://www.arri.com/en/cine-lenses/signature-lenses/signature-primes-zooms/signature-primes/technical-data-signature-prime",
+    "spec": {
+      "mount": "LPL"
+    },
+    "ports": [
+      {
+        "id": "mount",
+        "dir": "in",
+        "domain": "mechanical",
+        "connector": "LPL",
+        "protocol": "LPL",
+        "source": "https://www.arri.com/en/cine-lenses/signature-lenses/signature-primes-zooms/signature-primes/technical-data-signature-prime",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      }
+    ],
+    "fieldSources": {
+      "mount": {
+        "url": "https://www.arri.com/en/cine-lenses/signature-lenses/signature-primes-zooms/signature-primes/technical-data-signature-prime",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "status": "partial",
+    "checked": "2026-12-09",
+    "notes": "Совместимость по стандарту предварительная; сверить точную ревизию, режим и ограничения производителя.",
+    "designRef": "arri-signature-prime-47"
+  },
+  {
+    "id": "arri-alexa-35-pl",
+    "type": "camera",
+    "name": "ARRI ALEXA 35 (PL установлен)",
+    "source": "https://www.arri.com/en/camera-systems/cameras/alexa-35",
+    "spec": {
+      "mount": "PL"
+    },
+    "ports": [
+      {
+        "id": "lens",
+        "dir": "out",
+        "domain": "mechanical",
+        "connector": "PL",
+        "protocol": "PL",
+        "source": "https://www.arri.com/en/camera-systems/cameras/alexa-35",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      }
+    ],
+    "fieldSources": {
+      "mount": {
+        "url": "https://www.arri.com/en/camera-systems/cameras/alexa-35",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "status": "partial",
+    "checked": "2026-12-09",
+    "notes": "Конфигурация с установленным указанным байонетом. Другие байонеты и режимы не подразумеваются; требуется проверка полной комплектации.",
+    "designRef": "arri-alexa-35-body"
+  },
+  {
+    "id": "arri-alexa-35-lpl",
+    "type": "camera",
+    "name": "ARRI ALEXA 35 (LPL установлен)",
+    "source": "https://www.arri.com/en/camera-systems/cameras/alexa-35",
+    "spec": {
+      "mount": "LPL"
+    },
+    "ports": [
+      {
+        "id": "lens",
+        "dir": "out",
+        "domain": "mechanical",
+        "connector": "LPL",
+        "protocol": "LPL",
+        "source": "https://www.arri.com/en/camera-systems/cameras/alexa-35",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      }
+    ],
+    "fieldSources": {
+      "mount": {
+        "url": "https://www.arri.com/en/camera-systems/cameras/alexa-35",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "status": "partial",
+    "checked": "2026-12-09",
+    "notes": "Конфигурация с установленным указанным байонетом. Другие байонеты и режимы не подразумеваются; требуется проверка полной комплектации.",
+    "designRef": "arri-alexa-35-body"
+  },
+  {
+    "id": "arri-alexa-mini-lf-lpl",
+    "type": "camera",
+    "name": "ARRI ALEXA Mini LF (LPL установлен)",
+    "source": "https://www.arri.com/en/camera-systems/cameras/alexa-mini-lf",
+    "spec": {
+      "mount": "LPL"
+    },
+    "ports": [
+      {
+        "id": "lens",
+        "dir": "out",
+        "domain": "mechanical",
+        "connector": "LPL",
+        "protocol": "LPL",
+        "source": "https://www.arri.com/en/camera-systems/cameras/alexa-mini-lf",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      }
+    ],
+    "fieldSources": {
+      "mount": {
+        "url": "https://www.arri.com/en/camera-systems/cameras/alexa-mini-lf",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "status": "partial",
+    "checked": "2026-12-09",
+    "notes": "Конфигурация с установленным указанным байонетом. Другие байонеты и режимы не подразумеваются; требуется проверка полной комплектации.",
+    "designRef": "arri-alexa-mini-lf-body"
+  },
+  {
+    "id": "arri-pl-lpl-k20016936",
+    "type": "lensAdapter",
+    "name": "ARRI PL-to-LPL Adapter K2.0016936",
+    "source": "https://www.arri.com/en/cine-systems/cine-camera-components/lens-mounts-and-adapters/list-of-lens-mounts-adapters",
+    "spec": {
+      "lensMount": "PL",
+      "cameraMount": "LPL",
+      "adapterKind": "passive"
+    },
+    "ports": [
+      {
+        "id": "camera-side",
+        "dir": "in",
+        "domain": "mechanical",
+        "connector": "LPL",
+        "protocol": "LPL",
+        "source": "https://www.arri.com/en/cine-systems/cine-camera-components/lens-mounts-and-adapters/list-of-lens-mounts-adapters",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "lens-side",
+        "dir": "out",
+        "domain": "mechanical",
+        "connector": "PL",
+        "protocol": "PL",
+        "source": "https://www.arri.com/en/cine-systems/cine-camera-components/lens-mounts-and-adapters/list-of-lens-mounts-adapters",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      }
+    ],
+    "fieldSources": {
+      "lensMount": {
+        "url": "https://www.arri.com/en/cine-systems/cine-camera-components/lens-mounts-and-adapters/list-of-lens-mounts-adapters",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "cameraMount": {
+        "url": "https://www.arri.com/en/cine-systems/cine-camera-components/lens-mounts-and-adapters/list-of-lens-mounts-adapters",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "adapterKind": {
+        "url": "https://www.arri.com/en/cine-systems/cine-camera-components/lens-mounts-and-adapters/list-of-lens-mounts-adapters",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "status": "partial",
+    "checked": "2026-12-09",
+    "notes": "Проверить выступ заднего элемента и покрытие сенсора."
+  },
+  {
+    "id": "sigma-mc31-pl-l",
+    "type": "lensAdapter",
+    "name": "Sigma MC-31 PL–L",
+    "source": "https://www.sigma-global.com/en/accessories/mc-31/",
+    "spec": {
+      "lensMount": "PL",
+      "cameraMount": "L",
+      "adapterKind": "passive"
+    },
+    "ports": [
+      {
+        "id": "camera-side",
+        "dir": "in",
+        "domain": "mechanical",
+        "connector": "L",
+        "protocol": "L",
+        "source": "https://www.sigma-global.com/en/accessories/mc-31/",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "lens-side",
+        "dir": "out",
+        "domain": "mechanical",
+        "connector": "PL",
+        "protocol": "PL",
+        "source": "https://www.sigma-global.com/en/accessories/mc-31/",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      }
+    ],
+    "fieldSources": {
+      "lensMount": {
+        "url": "https://www.sigma-global.com/en/accessories/mc-31/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "cameraMount": {
+        "url": "https://www.sigma-global.com/en/accessories/mc-31/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "adapterKind": {
+        "url": "https://www.sigma-global.com/en/accessories/mc-31/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "status": "partial",
+    "checked": "2026-12-09",
+    "notes": "Проверить совместимость конкретной оптики и корпуса."
+  },
+  {
+    "id": "sigma-mc21-ef-l",
+    "type": "lensAdapter",
+    "name": "Sigma MC-21 EF–L",
+    "source": "https://www.sigma-global.com/en/accessories/mc-21/",
+    "spec": {
+      "lensMount": "EF",
+      "cameraMount": "L",
+      "adapterKind": "electronic"
+    },
+    "ports": [
+      {
+        "id": "camera-side",
+        "dir": "in",
+        "domain": "mechanical",
+        "connector": "L",
+        "protocol": "L",
+        "source": "https://www.sigma-global.com/en/accessories/mc-21/",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "lens-side",
+        "dir": "out",
+        "domain": "mechanical",
+        "connector": "EF",
+        "protocol": "EF",
+        "source": "https://www.sigma-global.com/en/accessories/mc-21/",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      }
+    ],
+    "fieldSources": {
+      "lensMount": {
+        "url": "https://www.sigma-global.com/en/accessories/mc-21/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "cameraMount": {
+        "url": "https://www.sigma-global.com/en/accessories/mc-21/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "adapterKind": {
+        "url": "https://www.sigma-global.com/en/accessories/mc-21/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "status": "partial",
+    "checked": "2026-12-09",
+    "notes": "Ограниченный перечень Sigma EF, функции и прошивки по таблице совместимости."
+  },
+  {
+    "id": "sigma-mc21-sa-l",
+    "type": "lensAdapter",
+    "name": "Sigma MC-21 SA–L",
+    "source": "https://www.sigma-global.com/en/accessories/mc-21/",
+    "spec": {
+      "lensMount": "SA",
+      "cameraMount": "L",
+      "adapterKind": "electronic"
+    },
+    "ports": [
+      {
+        "id": "camera-side",
+        "dir": "in",
+        "domain": "mechanical",
+        "connector": "L",
+        "protocol": "L",
+        "source": "https://www.sigma-global.com/en/accessories/mc-21/",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "lens-side",
+        "dir": "out",
+        "domain": "mechanical",
+        "connector": "SA",
+        "protocol": "SA",
+        "source": "https://www.sigma-global.com/en/accessories/mc-21/",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      }
+    ],
+    "fieldSources": {
+      "lensMount": {
+        "url": "https://www.sigma-global.com/en/accessories/mc-21/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "cameraMount": {
+        "url": "https://www.sigma-global.com/en/accessories/mc-21/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "adapterKind": {
+        "url": "https://www.sigma-global.com/en/accessories/mc-21/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "status": "partial",
+    "checked": "2026-12-09",
+    "notes": "Ограниченный перечень Sigma SA; проверить камеру."
+  },
+  {
+    "id": "nikon-ftz-ii",
+    "type": "lensAdapter",
+    "name": "Nikon FTZ II",
+    "source": "https://www.nikonusa.com/p/ftz-ii-mount-adapter/4306/overview",
+    "spec": {
+      "lensMount": "F",
+      "cameraMount": "Z",
+      "adapterKind": "electronic"
+    },
+    "ports": [
+      {
+        "id": "camera-side",
+        "dir": "in",
+        "domain": "mechanical",
+        "connector": "Z",
+        "protocol": "Z",
+        "source": "https://www.nikonusa.com/p/ftz-ii-mount-adapter/4306/overview",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "lens-side",
+        "dir": "out",
+        "domain": "mechanical",
+        "connector": "F",
+        "protocol": "F",
+        "source": "https://www.nikonusa.com/p/ftz-ii-mount-adapter/4306/overview",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      }
+    ],
+    "fieldSources": {
+      "lensMount": {
+        "url": "https://www.nikonusa.com/p/ftz-ii-mount-adapter/4306/overview",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "cameraMount": {
+        "url": "https://www.nikonusa.com/p/ftz-ii-mount-adapter/4306/overview",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "adapterKind": {
+        "url": "https://www.nikonusa.com/p/ftz-ii-mount-adapter/4306/overview",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "status": "partial",
+    "checked": "2026-12-09",
+    "notes": "Автофокус и управление зависят от поколения объектива."
+  },
+  {
+    "id": "canon-ef-eos-r",
+    "type": "lensAdapter",
+    "name": "Canon Mount Adapter EF–EOS R",
+    "source": "https://www.usa.canon.com/shop/lenses/lens-accessories/p/mount-adapter-ef-eos-r",
+    "spec": {
+      "lensMount": "EF",
+      "cameraMount": "RF",
+      "adapterKind": "electronic"
+    },
+    "ports": [
+      {
+        "id": "camera-side",
+        "dir": "in",
+        "domain": "mechanical",
+        "connector": "RF",
+        "protocol": "RF",
+        "source": "https://www.usa.canon.com/shop/lenses/lens-accessories/p/mount-adapter-ef-eos-r",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "lens-side",
+        "dir": "out",
+        "domain": "mechanical",
+        "connector": "EF",
+        "protocol": "EF",
+        "source": "https://www.usa.canon.com/shop/lenses/lens-accessories/p/mount-adapter-ef-eos-r",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      }
+    ],
+    "fieldSources": {
+      "lensMount": {
+        "url": "https://www.usa.canon.com/shop/lenses/lens-accessories/p/mount-adapter-ef-eos-r",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "cameraMount": {
+        "url": "https://www.usa.canon.com/shop/lenses/lens-accessories/p/mount-adapter-ef-eos-r",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "adapterKind": {
+        "url": "https://www.usa.canon.com/shop/lenses/lens-accessories/p/mount-adapter-ef-eos-r",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "status": "partial",
+    "checked": "2026-12-09",
+    "notes": "Не все EF cinema объективы поддерживаются, сверить список."
+  },
+  {
+    "id": "canon-control-ring-ef-r",
+    "type": "lensAdapter",
+    "name": "Canon Control Ring Mount Adapter EF–EOS R",
+    "source": "https://www.usa.canon.com/shop/cameras/camera-accessories/adapters-cables/p/control-ring-mount-adapter-ef-eos-r",
+    "spec": {
+      "lensMount": "EF",
+      "cameraMount": "RF",
+      "adapterKind": "electronic"
+    },
+    "ports": [
+      {
+        "id": "camera-side",
+        "dir": "in",
+        "domain": "mechanical",
+        "connector": "RF",
+        "protocol": "RF",
+        "source": "https://www.usa.canon.com/shop/cameras/camera-accessories/adapters-cables/p/control-ring-mount-adapter-ef-eos-r",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "lens-side",
+        "dir": "out",
+        "domain": "mechanical",
+        "connector": "EF",
+        "protocol": "EF",
+        "source": "https://www.usa.canon.com/shop/cameras/camera-accessories/adapters-cables/p/control-ring-mount-adapter-ef-eos-r",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      }
+    ],
+    "fieldSources": {
+      "lensMount": {
+        "url": "https://www.usa.canon.com/shop/cameras/camera-accessories/adapters-cables/p/control-ring-mount-adapter-ef-eos-r",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "cameraMount": {
+        "url": "https://www.usa.canon.com/shop/cameras/camera-accessories/adapters-cables/p/control-ring-mount-adapter-ef-eos-r",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "adapterKind": {
+        "url": "https://www.usa.canon.com/shop/cameras/camera-accessories/adapters-cables/p/control-ring-mount-adapter-ef-eos-r",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "status": "partial",
+    "checked": "2026-12-09",
+    "notes": "Проверить список EF / EF-S; режим APS-C отдельно."
+  },
+  {
+    "id": "metabones-pl-e-bt1",
+    "type": "lensAdapter",
+    "name": "Metabones ARRI PL Lens to Sony E T CINE Adapter MB_PL-E-BT1",
+    "source": "https://www.metabones.com/products/details/MB_PL-E-BT1",
+    "spec": {
+      "lensMount": "PL",
+      "cameraMount": "E",
+      "adapterKind": "passive"
+    },
+    "ports": [
+      {
+        "id": "camera-side",
+        "dir": "in",
+        "domain": "mechanical",
+        "connector": "E",
+        "protocol": "E",
+        "source": "https://www.metabones.com/products/details/MB_PL-E-BT1",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "lens-side",
+        "dir": "out",
+        "domain": "mechanical",
+        "connector": "PL",
+        "protocol": "PL",
+        "source": "https://www.metabones.com/products/details/MB_PL-E-BT1",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      }
+    ],
+    "fieldSources": {
+      "lensMount": {
+        "url": "https://www.metabones.com/products/details/MB_PL-E-BT1",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "cameraMount": {
+        "url": "https://www.metabones.com/products/details/MB_PL-E-BT1",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "adapterKind": {
+        "url": "https://www.metabones.com/products/details/MB_PL-E-BT1",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "status": "partial",
+    "checked": "2026-12-09",
+    "notes": "Сверить глубину заднего элемента и допустимый список оптики."
+  },
+  {
+    "id": "metabones-pl-e-bt2",
+    "type": "lensAdapter",
+    "name": "Metabones ARRI PL Lens to Sony E T CINE Adapter S MB_PL-E-BT2",
+    "source": "https://www.metabones.com/products/details/MB_PL-E-BT2",
+    "spec": {
+      "lensMount": "PL",
+      "cameraMount": "E",
+      "adapterKind": "passive"
+    },
+    "ports": [
+      {
+        "id": "camera-side",
+        "dir": "in",
+        "domain": "mechanical",
+        "connector": "E",
+        "protocol": "E",
+        "source": "https://www.metabones.com/products/details/MB_PL-E-BT2",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "lens-side",
+        "dir": "out",
+        "domain": "mechanical",
+        "connector": "PL",
+        "protocol": "PL",
+        "source": "https://www.metabones.com/products/details/MB_PL-E-BT2",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      }
+    ],
+    "fieldSources": {
+      "lensMount": {
+        "url": "https://www.metabones.com/products/details/MB_PL-E-BT2",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "cameraMount": {
+        "url": "https://www.metabones.com/products/details/MB_PL-E-BT2",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "adapterKind": {
+        "url": "https://www.metabones.com/products/details/MB_PL-E-BT2",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "status": "partial",
+    "checked": "2026-12-09",
+    "notes": "Сверить совместимость и опору."
   }
 ]);
 if(typeof module!=="undefined")module.exports=SetBuilderCatalog;
