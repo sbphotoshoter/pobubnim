@@ -322,21 +322,49 @@ const SetBuilderCatalog=(function catalogAPI(models){
     "id": "sony-fx3",
     "type": "camera",
     "name": "Sony FX3",
-    "source": "https://electronics.sony.com/cinema-line/",
-    "spec": {},
-    "notes": "Индекс модели/семейства. Точный вариант, порты, питание и комплектность требуют проверки по паспорту.",
-    "checked": null,
-    "status": "indexed"
+    "source": "https://www.sony.com/electronics/support/camcorders-and-video-cameras-interchangeable-lens-camcorders/ilme-fx3/specifications",
+    "spec": {
+      "mount": "E",
+      "coverage": "Full Frame",
+      "videoOut": [
+        "HDMI"
+      ],
+      "videoConnector": "HDMI Type A",
+      "videoOutputCount": 1,
+      "battery": "NP-FZ100",
+      "media": [
+        "CFexpress Type A",
+        "SD"
+      ],
+      "mediaSlots": 2
+    },
+    "notes": "XLR-рукоятка отдельная часть комплектации; режим записи определяет класс носителя.",
+    "checked": "2026-12-08",
+    "status": "partial"
   },
   {
     "id": "sony-fx30",
     "type": "camera",
     "name": "Sony FX30",
-    "source": "https://electronics.sony.com/cinema-line/",
-    "spec": {},
-    "notes": "Индекс модели/семейства. Точный вариант, порты, питание и комплектность требуют проверки по паспорту.",
-    "checked": null,
-    "status": "indexed"
+    "source": "https://www.sony.com/electronics/support/camcorders-and-video-cameras-interchangeable-lens-camcorders/ilme-fx30/specifications",
+    "spec": {
+      "mount": "E",
+      "coverage": "Super 35 / APS-C",
+      "videoOut": [
+        "HDMI"
+      ],
+      "videoConnector": "HDMI Type A",
+      "videoOutputCount": 1,
+      "battery": "NP-FZ100",
+      "media": [
+        "CFexpress Type A",
+        "SD"
+      ],
+      "mediaSlots": 2
+    },
+    "notes": "Проверить наличие XLR-рукоятки и класс носителя по режиму записи.",
+    "checked": "2026-12-08",
+    "status": "partial"
   },
   {
     "id": "sony-fx6",
@@ -1150,11 +1178,24 @@ const SetBuilderCatalog=(function catalogAPI(models){
     "id": "hollyland-pyro-h-tx",
     "type": "tx",
     "name": "Hollyland Pyro H TX",
-    "source": "https://faq.hollyland.com/firmware-updates/video-solutions/pyro-7-ultra",
-    "spec": {},
-    "notes": "Индекс модели/семейства. Точный вариант, порты, питание и комплектность требуют проверки по паспорту.",
-    "checked": null,
-    "status": "indexed"
+    "source": "https://www.hollyland.com/product/pyro-h",
+    "spec": {
+      "videoIn": [
+        "HDMI"
+      ],
+      "videoOut": [
+        "HDMI"
+      ],
+      "radio": "pyro-h",
+      "battery": "NP-F",
+      "wattsMax": 7,
+      "dcMinV": 6,
+      "dcMaxV": 16,
+      "loop": true
+    },
+    "notes": "USB-C 5 В/2 А по таблице спецификаций; в Broadcast mode не поддерживается. Распиновку и допустимый ток DC проверить.",
+    "checked": "2026-12-08",
+    "status": "partial"
   },
   {
     "id": "hollyland-pyro-s-tx",
@@ -1200,11 +1241,20 @@ const SetBuilderCatalog=(function catalogAPI(models){
     "id": "hollyland-pyro-h-rx",
     "type": "rx",
     "name": "Hollyland Pyro H RX",
-    "source": "https://faq.hollyland.com/firmware-updates/video-solutions/pyro-7-ultra",
-    "spec": {},
-    "notes": "Индекс модели/семейства. Точный вариант, порты, питание и комплектность требуют проверки по паспорту.",
-    "checked": null,
-    "status": "indexed"
+    "source": "https://www.hollyland.com/product/pyro-h",
+    "spec": {
+      "videoOut": [
+        "HDMI"
+      ],
+      "radio": "pyro-h",
+      "battery": "NP-F",
+      "wattsMax": 4,
+      "dcMinV": 6,
+      "dcMaxV": 16
+    },
+    "notes": "USB-C 5 В/2 А по таблице; не в Broadcast mode. Многоприёмниковый режим требует отдельной проверки.",
+    "checked": "2026-12-08",
+    "status": "partial"
   },
   {
     "id": "hollyland-pyro-s-rx",
@@ -1420,11 +1470,21 @@ const SetBuilderCatalog=(function catalogAPI(models){
     "id": "aputure-storm-400x",
     "type": "lamp",
     "name": "Aputure STORM 400x",
-    "source": "https://help.aputure.com/en/storm-400x/product-overview",
+    "source": "https://help.aputure.com/en/storm-400x/technical-specifications-and-photometrics",
     "spec": {
-      "modifierMount": "Bowens"
+      "modifierMount": "Bowens",
+      "wattsMax": 500,
+      "acRange": "100–240 VAC",
+      "control": [
+        "DMX/RDM",
+        "CRMX",
+        "Sidus Link"
+      ],
+      "headMassKg": 3.95,
+      "controllerMassKg": 3,
+      "dcBatteryCount": 2
     },
-    "notes": "Частичный паспорт. Проверить остальные параметры и точную ревизию по документации.",
+    "notes": "Голова и контроллер раздельны; для DC два аккумулятора одновременно по руководству Getting Started. Ограничения батарей/нагрузки не проверены.",
     "checked": "2026-12-08",
     "status": "partial"
   },
@@ -1781,11 +1841,24 @@ const SetBuilderCatalog=(function catalogAPI(models){
     "id": "zoom-f8n-pro",
     "type": "recorder",
     "name": "Zoom F8n Pro",
-    "source": "https://zoomcorp.com/en/gb/filmmakers/",
-    "spec": {},
-    "notes": "Индекс модели/семейства. Точный вариант, порты, питание и комплектность требуют проверки по паспорту.",
-    "checked": null,
-    "status": "indexed"
+    "source": "https://zoomcorp.com/manuals/f8n_pro-en/",
+    "spec": {
+      "audioIn": [
+        "XLR/TRS"
+      ],
+      "audioInputCount": 8,
+      "media": [
+        "SDHC",
+        "SDXC"
+      ],
+      "mediaSlots": 2,
+      "dcMinV": 9,
+      "dcMaxV": 18,
+      "battery": "AA"
+    },
+    "notes": "Штатный адаптер / EXT DC / AA; USB bus power не поддерживается. Уточнить фантомное питание и разъёмы.",
+    "checked": "2026-12-08",
+    "status": "partial"
   },
   {
     "id": "zoom-h6essential",
