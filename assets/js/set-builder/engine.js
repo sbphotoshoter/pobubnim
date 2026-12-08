@@ -21,7 +21,7 @@ const SetBuilder = (function createEngine(){
     recorder:[null,["audioPower","headphones","audioMedia"]]
   };
   function blank(){return {version:1,title:"Новый проект",idea:"",problem:"",solution:"",setups:[],crew:[],scenes:[],rates:{},stock:{}}}
-  function setup(kind="camera",id="s1"){return {id,kind,title:kind==="camera"?"Камера":kind==="light"?"Свет":"Звук",shift:"1",hours:4,features:[],notes:"",assignments:{}}}
+  function setup(kind="camera",id="s1"){return {id,kind,title:kind==="camera"?"Камера":kind==="light"?"Свет":"Звук",shift:"1",hours:4,features:[],notes:"",assignments:{},models:{}}}
   function expand(s){
     if(!["camera","light","audio"].includes(s.kind))throw Error("unknown setup");
     const f=new Set(s.features), nodes=[],edges=[],seen=new Set();
@@ -33,7 +33,7 @@ const SetBuilder = (function createEngine(){
       if(seen.has(unique))return unique;seen.add(unique);
       nodes.push({id:unique,type:id,label:catalog[id][0],category:catalog[id][1],reason,conditional:["gearRing","adapter","wind","sandbag"].includes(id),status:"unknown"});
       const rule=rules[id];if(rule){const [edge,deps]=rule;
-        if(edge){add(edge[0],"Опорное устройство для "+catalog[id][0],id);link(edge[0],unique,edge[1],edge[2]);}
+        if(edge){add(edge[0],"Опорное устройство для "+catalog[id][0],id);if(id==="mic")link(unique,edge[0],edge[1],edge[2]);else link(edge[0],unique,edge[1],edge[2]);}
         for(const dep of deps){const d=add(dep,"Необходим для "+catalog[id][0],id);if(/Power$/.test(dep)||dep==="lightPower"||dep==="dcCable")link(d,unique,"power","Питание: уточнить");}
       }
       return unique;
@@ -81,6 +81,7 @@ const SetBuilder = (function createEngine(){
     if(!p||p.version!==1||!Array.isArray(p.setups)||p.setups.length>100||!Array.isArray(p.crew)||p.crew.length>200||!Array.isArray(p.scenes)||p.scenes.length>200||!p.rates||!p.stock)throw Error("Неверный формат проекта");
     for(const k of ["title","idea","problem","solution"])if(typeof p[k]!=="string"||p[k].length>20000)throw Error("Некорректное поле "+k);
     const ids=new Set();for(const s of p.setups){if(!s||typeof s.id!=="string"||ids.has(s.id)||!["camera","light","audio"].includes(s.kind)||typeof s.title!=="string"||typeof s.shift!=="string"||!Array.isArray(s.features)||s.features.some(f=>!Object.hasOwn(features,f))||!Number.isFinite(s.hours)||s.hours<0||typeof s.notes!=="string")throw Error("Некорректный комплект");ids.add(s.id);
+      if(s.models!==undefined){if(!s.models||typeof s.models!=="object"||Array.isArray(s.models)||Object.keys(s.models).length>100||Object.entries(s.models).some(([k,v])=>!/^[A-Za-z][A-Za-z0-9-]{0,100}$/.test(k)||["constructor","prototype","__proto__"].includes(k)||typeof v!=="string"||!/^[a-z0-9-]{1,100}$/.test(v)))throw Error("Некорректный выбор каталога");}
       if(s.assignments!==undefined){
         if(!s.assignments||typeof s.assignments!=="object"||Array.isArray(s.assignments)||Object.keys(s.assignments).length>100)throw Error("Некорректные назначения техники");
         for(const [key,a] of Object.entries(s.assignments)){
