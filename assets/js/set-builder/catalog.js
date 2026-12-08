@@ -553,10 +553,19 @@ const SetBuilderCatalog=(function catalogAPI(models){
     "type": "switcher",
     "name": "Blackmagic ATEM Mini Pro",
     "source": "https://www.blackmagicdesign.com/products/atemmini/techspecs",
-    "spec": {},
-    "notes": "Индекс модели/семейства. Точный вариант, порты, питание и комплектность требуют проверки по паспорту.",
-    "checked": null,
-    "status": "indexed"
+    "spec": {
+      "videoIn": [
+        "HDMI"
+      ],
+      "videoOut": [
+        "HDMI"
+      ],
+      "videoInputCount": 4,
+      "videoOutputCount": 1
+    },
+    "notes": "Частичный паспорт. Проверить остальные параметры и точную ревизию по документации.",
+    "checked": "2026-12-08",
+    "status": "partial"
   },
   {
     "id": "blackmagic-atem-mini-pro-iso",
@@ -1002,11 +1011,20 @@ const SetBuilderCatalog=(function catalogAPI(models){
     "id": "smallhd-ultra-5",
     "type": "monitor",
     "name": "SmallHD Ultra 5",
-    "source": "https://smallhd.com/collections/on-camera-monitors",
-    "spec": {},
-    "notes": "Индекс модели/семейства. Точный вариант, порты, питание и комплектность требуют проверки по паспорту.",
-    "checked": null,
-    "status": "indexed"
+    "source": "https://smallhd.com/products/ultra-5",
+    "spec": {
+      "videoIn": [
+        "HDMI",
+        "SDI"
+      ],
+      "videoOut": [
+        "HDMI",
+        "SDI"
+      ]
+    },
+    "notes": "Частичный паспорт. Проверить остальные параметры и точную ревизию по документации.",
+    "checked": "2026-12-08",
+    "status": "partial"
   },
   {
     "id": "smallhd-cine-5",
@@ -1402,11 +1420,13 @@ const SetBuilderCatalog=(function catalogAPI(models){
     "id": "aputure-storm-400x",
     "type": "lamp",
     "name": "Aputure STORM 400x",
-    "source": "https://aputure.com/en-US/pages/downloads",
-    "spec": {},
-    "notes": "Индекс модели/семейства. Точный вариант, порты, питание и комплектность требуют проверки по паспорту.",
-    "checked": null,
-    "status": "indexed"
+    "source": "https://help.aputure.com/en/storm-400x/product-overview",
+    "spec": {
+      "modifierMount": "Bowens"
+    },
+    "notes": "Частичный паспорт. Проверить остальные параметры и точную ревизию по документации.",
+    "checked": "2026-12-08",
+    "status": "partial"
   },
   {
     "id": "aputure-storm-700x",
@@ -1742,11 +1762,20 @@ const SetBuilderCatalog=(function catalogAPI(models){
     "id": "zoom-f3",
     "type": "recorder",
     "name": "Zoom F3",
-    "source": "https://zoomcorp.com/en/gb/filmmakers/",
-    "spec": {},
-    "notes": "Индекс модели/семейства. Точный вариант, порты, питание и комплектность требуют проверки по паспорту.",
-    "checked": null,
-    "status": "indexed"
+    "source": "https://zoomcorp.com/manuals/f3-en/",
+    "spec": {
+      "audioIn": [
+        "XLR"
+      ],
+      "audioInputCount": 2,
+      "phantomOptions": [
+        24,
+        48
+      ]
+    },
+    "notes": "Частичный паспорт. Проверить остальные параметры и точную ревизию по документации.",
+    "checked": "2026-12-08",
+    "status": "partial"
   },
   {
     "id": "zoom-f8n-pro",
@@ -2045,6 +2074,390 @@ const SetBuilderCatalog=(function catalogAPI(models){
     "source": "https://www.manfrotto.com/global-uk/lighting/stands-arms-clamps/",
     "spec": {},
     "notes": "Индекс модели/семейства. Точный вариант, порты, питание и комплектность требуют проверки по паспорту.",
+    "checked": null,
+    "status": "indexed"
+  },
+  {
+    "id": "nikon-z9",
+    "type": "camera",
+    "name": "Nikon Z9",
+    "source": "https://www.nikonusa.com/content/webcam-utility",
+    "spec": {},
+    "notes": "Индекс модели/семейства. Уточнить точную версию и паспорт.",
+    "checked": null,
+    "status": "indexed"
+  },
+  {
+    "id": "nikon-z8",
+    "type": "camera",
+    "name": "Nikon Z8",
+    "source": "https://www.nikonusa.com/content/webcam-utility",
+    "spec": {},
+    "notes": "Индекс модели/семейства. Уточнить точную версию и паспорт.",
+    "checked": null,
+    "status": "indexed"
+  },
+  {
+    "id": "nikon-z7-ii",
+    "type": "camera",
+    "name": "Nikon Z7 II",
+    "source": "https://www.nikonusa.com/content/webcam-utility",
+    "spec": {},
+    "notes": "Индекс модели/семейства. Уточнить точную версию и паспорт.",
+    "checked": null,
+    "status": "indexed"
+  },
+  {
+    "id": "nikon-z7",
+    "type": "camera",
+    "name": "Nikon Z7",
+    "source": "https://www.nikonusa.com/content/webcam-utility",
+    "spec": {},
+    "notes": "Индекс модели/семейства. Уточнить точную версию и паспорт.",
+    "checked": null,
+    "status": "indexed"
+  },
+  {
+    "id": "nikon-z6-ii",
+    "type": "camera",
+    "name": "Nikon Z6 II",
+    "source": "https://www.nikonusa.com/content/webcam-utility",
+    "spec": {},
+    "notes": "Индекс модели/семейства. Уточнить точную версию и паспорт.",
+    "checked": null,
+    "status": "indexed"
+  },
+  {
+    "id": "nikon-z6",
+    "type": "camera",
+    "name": "Nikon Z6",
+    "source": "https://www.nikonusa.com/content/webcam-utility",
+    "spec": {},
+    "notes": "Индекс модели/семейства. Уточнить точную версию и паспорт.",
+    "checked": null,
+    "status": "indexed"
+  },
+  {
+    "id": "nikon-zf",
+    "type": "camera",
+    "name": "Nikon Zf",
+    "source": "https://www.nikonusa.com/content/webcam-utility",
+    "spec": {},
+    "notes": "Индекс модели/семейства. Уточнить точную версию и паспорт.",
+    "checked": null,
+    "status": "indexed"
+  },
+  {
+    "id": "nikon-zfc",
+    "type": "camera",
+    "name": "Nikon Zfc",
+    "source": "https://www.nikonusa.com/content/webcam-utility",
+    "spec": {},
+    "notes": "Индекс модели/семейства. Уточнить точную версию и паспорт.",
+    "checked": null,
+    "status": "indexed"
+  },
+  {
+    "id": "nikon-z50-ii",
+    "type": "camera",
+    "name": "Nikon Z50 II",
+    "source": "https://www.nikonusa.com/content/webcam-utility",
+    "spec": {},
+    "notes": "Индекс модели/семейства. Уточнить точную версию и паспорт.",
+    "checked": null,
+    "status": "indexed"
+  },
+  {
+    "id": "nikon-z50",
+    "type": "camera",
+    "name": "Nikon Z50",
+    "source": "https://www.nikonusa.com/content/webcam-utility",
+    "spec": {},
+    "notes": "Индекс модели/семейства. Уточнить точную версию и паспорт.",
+    "checked": null,
+    "status": "indexed"
+  },
+  {
+    "id": "nikon-z30",
+    "type": "camera",
+    "name": "Nikon Z30",
+    "source": "https://www.nikonusa.com/content/webcam-utility",
+    "spec": {},
+    "notes": "Индекс модели/семейства. Уточнить точную версию и паспорт.",
+    "checked": null,
+    "status": "indexed"
+  },
+  {
+    "id": "nikon-z5-ii",
+    "type": "camera",
+    "name": "Nikon Z5 II",
+    "source": "https://www.nikonusa.com/content/webcam-utility",
+    "spec": {},
+    "notes": "Индекс модели/семейства. Уточнить точную версию и паспорт.",
+    "checked": null,
+    "status": "indexed"
+  },
+  {
+    "id": "nikon-z5",
+    "type": "camera",
+    "name": "Nikon Z5",
+    "source": "https://www.nikonusa.com/content/webcam-utility",
+    "spec": {},
+    "notes": "Индекс модели/семейства. Уточнить точную версию и паспорт.",
+    "checked": null,
+    "status": "indexed"
+  },
+  {
+    "id": "nikon-d850",
+    "type": "camera",
+    "name": "Nikon D850",
+    "source": "https://www.nikonusa.com/content/webcam-utility",
+    "spec": {},
+    "notes": "Индекс модели/семейства. Уточнить точную версию и паспорт.",
+    "checked": null,
+    "status": "indexed"
+  },
+  {
+    "id": "nikon-d780",
+    "type": "camera",
+    "name": "Nikon D780",
+    "source": "https://www.nikonusa.com/content/webcam-utility",
+    "spec": {},
+    "notes": "Индекс модели/семейства. Уточнить точную версию и паспорт.",
+    "checked": null,
+    "status": "indexed"
+  },
+  {
+    "id": "sony-fe-pz-16-35mm-f4-g",
+    "type": "lens",
+    "name": "Sony FE PZ 16-35mm F4 G",
+    "source": "https://www.sony.com/en-lb/electronics/movie-lens",
+    "spec": {},
+    "notes": "Индекс модели/семейства. Уточнить точную версию и паспорт.",
+    "checked": null,
+    "status": "indexed"
+  },
+  {
+    "id": "sony-fe-24mm-f2-8-g",
+    "type": "lens",
+    "name": "Sony FE 24mm F2.8 G",
+    "source": "https://www.sony.com/en-lb/electronics/movie-lens",
+    "spec": {},
+    "notes": "Индекс модели/семейства. Уточнить точную версию и паспорт.",
+    "checked": null,
+    "status": "indexed"
+  },
+  {
+    "id": "sony-fe-35mm-f1-4-gm",
+    "type": "lens",
+    "name": "Sony FE 35mm F1.4 GM",
+    "source": "https://www.sony.com/en-lb/electronics/movie-lens",
+    "spec": {},
+    "notes": "Индекс модели/семейства. Уточнить точную версию и паспорт.",
+    "checked": null,
+    "status": "indexed"
+  },
+  {
+    "id": "sony-fe-70-200mm-f4-macro-g-oss-ii",
+    "type": "lens",
+    "name": "Sony FE 70-200mm F4 Macro G OSS II",
+    "source": "https://www.sony.com/en-lb/electronics/movie-lens",
+    "spec": {},
+    "notes": "Индекс модели/семейства. Уточнить точную версию и паспорт.",
+    "checked": null,
+    "status": "indexed"
+  },
+  {
+    "id": "sony-e-70-350mm-f4-5-6-3-g-oss",
+    "type": "lens",
+    "name": "Sony E 70-350mm F4.5-6.3 G OSS",
+    "source": "https://www.sony.com/en-lb/electronics/movie-lens",
+    "spec": {},
+    "notes": "Индекс модели/семейства. Уточнить точную версию и паспорт.",
+    "checked": null,
+    "status": "indexed"
+  },
+  {
+    "id": "sony-e-pz-16-50mm-f3-5-5-6-oss-ii",
+    "type": "lens",
+    "name": "Sony E PZ 16-50mm F3.5-5.6 OSS II",
+    "source": "https://www.sony.com/en-lb/electronics/movie-lens",
+    "spec": {},
+    "notes": "Индекс модели/семейства. Уточнить точную версию и паспорт.",
+    "checked": null,
+    "status": "indexed"
+  },
+  {
+    "id": "sony-fe-24-70mm-f2-8-gm",
+    "type": "lens",
+    "name": "Sony FE 24-70mm F2.8 GM",
+    "source": "https://electronics.sony.com/g-master-lenses",
+    "spec": {},
+    "notes": "Индекс модели/семейства. Уточнить точную версию и паспорт.",
+    "checked": null,
+    "status": "indexed"
+  },
+  {
+    "id": "sony-fe-16-35mm-f2-8-gm-ii",
+    "type": "lens",
+    "name": "Sony FE 16-35mm F2.8 GM II",
+    "source": "https://electronics.sony.com/g-master-lenses",
+    "spec": {},
+    "notes": "Индекс модели/семейства. Уточнить точную версию и паспорт.",
+    "checked": null,
+    "status": "indexed"
+  },
+  {
+    "id": "sony-fe-70-200mm-f2-8-gm-oss-ii",
+    "type": "lens",
+    "name": "Sony FE 70-200mm F2.8 GM OSS II",
+    "source": "https://electronics.sony.com/g-master-lenses",
+    "spec": {},
+    "notes": "Индекс модели/семейства. Уточнить точную версию и паспорт.",
+    "checked": null,
+    "status": "indexed"
+  },
+  {
+    "id": "sony-fe-12-24mm-f2-8-gm",
+    "type": "lens",
+    "name": "Sony FE 12-24mm F2.8 GM",
+    "source": "https://electronics.sony.com/g-master-lenses",
+    "spec": {},
+    "notes": "Индекс модели/семейства. Уточнить точную версию и паспорт.",
+    "checked": null,
+    "status": "indexed"
+  },
+  {
+    "id": "sony-fe-24-70mm-f2-8-gm-ii",
+    "type": "lens",
+    "name": "Sony FE 24-70mm F2.8 GM II",
+    "source": "https://www.sony.com/electronics/support/articles/DITU26200501",
+    "spec": {
+      "mount": "E"
+    },
+    "notes": "Частичный паспорт. Проверить остальные параметры и точную ревизию по документации.",
+    "checked": "2026-12-08",
+    "status": "partial"
+  },
+  {
+    "id": "smallrig-vb50-3579",
+    "type": "extBattery",
+    "name": "SmallRig VB50 (3579)",
+    "source": "https://www.smallrig.com/blog/Choosing-the-Right-Camera-V-Mount-Battery-A-Comprehensive-Guide.html",
+    "spec": {},
+    "notes": "Индекс модели/семейства. Уточнить точную версию и паспорт.",
+    "checked": null,
+    "status": "indexed"
+  },
+  {
+    "id": "smallrig-vb99-3580",
+    "type": "extBattery",
+    "name": "SmallRig VB99 (3580)",
+    "source": "https://www.smallrig.com/blog/Choosing-the-Right-Camera-V-Mount-Battery-A-Comprehensive-Guide.html",
+    "spec": {
+      "capacityWh": 99
+    },
+    "notes": "Частичный паспорт. Проверить остальные параметры и точную ревизию по документации.",
+    "checked": "2026-12-08",
+    "status": "partial"
+  },
+  {
+    "id": "smallrig-vb155-3581",
+    "type": "extBattery",
+    "name": "SmallRig VB155 (3581)",
+    "source": "https://www.smallrig.com/blog/Choosing-the-Right-Camera-V-Mount-Battery-A-Comprehensive-Guide.html",
+    "spec": {},
+    "notes": "Индекс модели/семейства. Уточнить точную версию и паспорт.",
+    "checked": null,
+    "status": "indexed"
+  },
+  {
+    "id": "manfrotto-504x-fluid-video-head",
+    "type": "tripod",
+    "name": "Manfrotto 504X Fluid Video Head",
+    "source": "https://www.manfrotto.com/global-en/camera-video-supports/tripod-heads/",
+    "spec": {},
+    "notes": "Индекс модели/семейства. Уточнить точную версию и паспорт.",
+    "checked": null,
+    "status": "indexed"
+  },
+  {
+    "id": "manfrotto-nitrotech-608-fluid-video-head",
+    "type": "tripod",
+    "name": "Manfrotto Nitrotech 608 Fluid Video Head",
+    "source": "https://www.manfrotto.com/global-en/camera-video-supports/tripod-heads/",
+    "spec": {},
+    "notes": "Индекс модели/семейства. Уточнить точную версию и паспорт.",
+    "checked": null,
+    "status": "indexed"
+  },
+  {
+    "id": "manfrotto-nitrotech-612-fluid-video-head",
+    "type": "tripod",
+    "name": "Manfrotto Nitrotech 612 Fluid Video Head",
+    "source": "https://www.manfrotto.com/global-en/camera-video-supports/tripod-heads/",
+    "spec": {},
+    "notes": "Индекс модели/семейства. Уточнить точную версию и паспорт.",
+    "checked": null,
+    "status": "indexed"
+  },
+  {
+    "id": "sennheiser-mkh-416",
+    "type": "mic",
+    "name": "Sennheiser MKH 416",
+    "source": "https://docs.cloud.sennheiser.com/en-us/portal/index.html",
+    "spec": {},
+    "notes": "Индекс модели/семейства. Уточнить точную версию и паспорт.",
+    "checked": null,
+    "status": "indexed"
+  },
+  {
+    "id": "sennheiser-mkh-418-s",
+    "type": "mic",
+    "name": "Sennheiser MKH 418-S",
+    "source": "https://docs.cloud.sennheiser.com/en-us/portal/index.html",
+    "spec": {},
+    "notes": "Индекс модели/семейства. Уточнить точную версию и паспорт.",
+    "checked": null,
+    "status": "indexed"
+  },
+  {
+    "id": "sennheiser-mke-600",
+    "type": "mic",
+    "name": "Sennheiser MKE 600",
+    "source": "https://docs.cloud.sennheiser.com/en-us/portal/index.html",
+    "spec": {},
+    "notes": "Индекс модели/семейства. Уточнить точную версию и паспорт.",
+    "checked": null,
+    "status": "indexed"
+  },
+  {
+    "id": "sennheiser-ew-d",
+    "type": "mic",
+    "name": "Sennheiser EW-D",
+    "source": "https://docs.cloud.sennheiser.com/en-us/portal/index.html",
+    "spec": {},
+    "notes": "Индекс модели/семейства. Уточнить точную версию и паспорт.",
+    "checked": null,
+    "status": "indexed"
+  },
+  {
+    "id": "sennheiser-ew-dx",
+    "type": "mic",
+    "name": "Sennheiser EW-DX",
+    "source": "https://docs.cloud.sennheiser.com/en-us/portal/index.html",
+    "spec": {},
+    "notes": "Индекс модели/семейства. Уточнить точную версию и паспорт.",
+    "checked": null,
+    "status": "indexed"
+  },
+  {
+    "id": "sennheiser-ew-dp",
+    "type": "mic",
+    "name": "Sennheiser EW-DP",
+    "source": "https://docs.cloud.sennheiser.com/en-us/portal/index.html",
+    "spec": {},
+    "notes": "Индекс модели/семейства. Уточнить точную версию и паспорт.",
     "checked": null,
     "status": "indexed"
   }
