@@ -38,4 +38,16 @@ const reverse=J.compareShifts(q,q2,"shift-1");assert.equal(reverse.items.find(x=
 J.removeShift(q,q2);assert.equal(J.active(q).id,"shift-1");assert.equal(q.engineering.devices.length,1);assert.equal(J.shifts(q).length,1);J.validateProject(q);
 assert.throws(()=>J.removeShift(q,"shift-1"));assert.throws(()=>J.removeShift(q,"missing"));
 J.newShift(q,"Новая",id);const keep=J.active(q).id;J.removeShift(q,"shift-1");assert.equal(J.active(q).id,keep);J.validateProject(q);
+// Shift review partitions internal and cross-assembly links without double counting.
+const reviewGraph=W.blank();A.migrate(reviewGraph);
+const c1=W.fromCatalog("bmpcc6k-original","cam-a"),m1=W.fromCatalog("atomos-ninja","mon-a"),m2=W.fromCatalog("atomos-ninja","mon-b");
+c1.assembly="camera-1";m1.assembly="camera-1";m2.assembly="broadcast-1";reviewGraph.devices=[c1,m1,m2];
+reviewGraph.links=[W.link("internal","cam-a","hdmi-out","mon-a","hdmi-in"),W.link("cross","mon-a","hdmi-out","mon-b","hdmi-in")];J.reconcile(reviewGraph,id);
+const snapshot=JSON.stringify(reviewGraph),review=J.review(reviewGraph);
+assert.equal(review.total.links,2);assert.equal(review.interfaces.links,1);assert.equal(review.total.unknown,2);
+assert.equal(review.setups.find(s=>s.id==="camera-1").links,1);
+assert.equal(review.setups.find(s=>s.id==="broadcast-1").crossing,1);
+assert.equal(review.setups.reduce((n,s)=>n+s.links,0)+review.interfaces.links,review.total.links);
+assert.equal(JSON.stringify(reviewGraph),snapshot);
+assert.equal(J.review(W.blank()).total.devices,0);
 console.log("Rental shift, cart allocation, cable substitution, procurement split and passport regressions passed");

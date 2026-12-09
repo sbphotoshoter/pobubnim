@@ -28,6 +28,11 @@ await evalJS("(()=>{const x=document.querySelector('[data-scope=catalog][data-ke
 await click('[data-action="catalog-add-assembly"][data-value="amaran-200x-s"]');
 assert(await evalJS("JSON.parse(localStorage.getItem('pobubnim-set-builder-v1')).engineering.devices.some(x=>x.model==='amaran-200x-s')"));
 await click('[data-action="wb-starter"][data-value="camera-wireless"]');
+const nodeSelector=".engineering-canvas .wb-node[data-action=wb-select]";
+assert(await evalJS("document.querySelectorAll("+JSON.stringify(nodeSelector)+").length>0"));
+await evalJS("(()=>{const n=document.querySelectorAll('.engineering-canvas .wb-node')[1];n.focus();n.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));return true})()");
+assert(await evalJS("document.querySelector('.simple-inspector')?.open===true"));
+assert(await evalJS("document.querySelectorAll('.engineering-canvas .wb-node[aria-pressed=true]').length===1"));
 assert(await evalJS("document.querySelectorAll(\'.engineering-canvas .wb-node\').length >= 4"));assert(await evalJS("document.querySelectorAll(\'.engineering-canvas .wb-edge\').length >= 2"));assert(await evalJS("document.querySelector(\'.wb-legend\').innerText.includes(\'Питание\')"));
 assert(await evalJS("JSON.parse(localStorage.getItem('pobubnim-set-builder-v1')).engineering.links.length===4"));
 await evalJS("(()=>{const x=document.querySelector('[data-action=wb-cable-model]');if(!x)return false;x.click();return true})()");
@@ -41,6 +46,7 @@ assert(await evalJS("JSON.parse(localStorage.getItem('pobubnim-set-builder-v1'))
 assert(await evalJS("document.body.innerText.includes('Круг изображения 43.3')"));
 await click('[data-tab="rental"]');
 assert(await evalJS("document.body.innerText.includes('Комплектация смены')"));
+assert(await evalJS("document.body.innerText.includes('Обзор готовности смены')"));
 await click('[data-action="workspace-mode"][data-value="pro"]');assert.equal(await evalJS("localStorage.getItem('pobubnim-set-builder-mode')"),"pro");await click('[data-action="workspace-mode"][data-value="simple"]');assert.equal(await evalJS("localStorage.getItem('pobubnim-set-builder-mode')"),"simple");
 await click('[data-action="rent-new-shift"]');assert(await evalJS("document.body.innerText.includes('Сравнить смены')"));await click('[data-action="compare-toggle"]');
 assert.equal(await evalJS("JSON.parse(localStorage.getItem('pobubnim-set-builder-v1')).engineering.devices.length"),0);

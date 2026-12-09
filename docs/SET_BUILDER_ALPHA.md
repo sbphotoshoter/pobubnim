@@ -54,3 +54,6 @@ Direction-specific complete HDMI video tables for ATEM Mini Pro and Pro ISO (Bla
 
 ## Alpha 0.14 candidate — shift comparison and progressive disclosure
 Adds a non-mutating shift comparison keyed by department, exact model/custom type-name and procurement source. Quantity, allocated quantity, known cost and units without rates are independently visible; no date overlap assumption. Simple/pro preference stored separately from project; same engineering model and validation. Rental progress, standard filter disclosure and collapsible inspector. Regression tests cover comparison and preference. No complete project wizard or verified physical fit yet. CI pending.
+
+## Alpha 0.15 candidate — active shift review and accessible schematic selection
+Read-only shift-wide review groups device remarks, internal links and unique cross-assembly links; avoids false readiness and does not treat spares as missing. Fixes cross-assembly readiness counts under domain filters. SVG device nodes support click/keyboard selection, open simple inspector and preserve canvas scroll during rerender. Tests cover no mutation, no cross-link double count and keyboard selection. CI pending. No new physical geometry or complete setup wizard.

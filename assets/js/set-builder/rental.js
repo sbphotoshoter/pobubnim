@@ -90,6 +90,17 @@ const SetBuilderRental=(function createRental(C,W,A,L){
   }).sort((a,b)=>a.dept.localeCompare(b.dept)||a.name.localeCompare(b.name,"ru")||sources.indexOf(a.source)-sources.indexOf(b.source));
   return {from:{id:from.id,name:from.name},to:{id:to.id,name:to.name},items,changed:items.filter(x=>x.change!=="same").length};
  }
- return {compareShifts,active,shifts,rows,used,validateCart,validateProject,add,reconcile,allocate,newShift,switchShift,removeShift,summary,sourceSummary,sources,proposals,profileAvailability};
+ // A review is a read-only projection of the active shift, never a hardware approval.
+ function review(g){
+  const v=W.check(g),groups=A.groups(g),deviceGroup=new Map(g.devices.map(d=>[d.id,A.groupFor(g,d).id]));
+  const count=links=>({conflicts:links.filter(l=>l.status==="conflict").length,unknown:links.filter(l=>l.status==="unknown").length,preliminary:links.filter(l=>l.status==="partial").length,links:links.length});
+  const crossing=v.rows.filter(l=>deviceGroup.get(l.from)!==deviceGroup.get(l.to));
+  const setups=groups.map(s=>{
+   const devices=g.devices.filter(d=>deviceGroup.get(d.id)===s.id),links=v.rows.filter(l=>deviceGroup.get(l.from)===s.id&&deviceGroup.get(l.to)===s.id);
+   return {id:s.id,dept:s.cls,name:s.name,devices:devices.length,...count(links),issues:v.issueDetails.filter(x=>deviceGroup.get(x.device)===s.id).length,crossing:crossing.filter(l=>deviceGroup.get(l.from)===s.id||deviceGroup.get(l.to)===s.id).length};
+  });
+  const basket=rows(g);return {setups,interfaces:count(crossing),total:{...count(v.rows),devices:g.devices.length,issues:v.issueDetails.length,unallocated:basket.reduce((n,r)=>n+r.qty-used(g,r.id),0)}};
+ }
+ return {review,compareShifts,active,shifts,rows,used,validateCart,validateProject,add,reconcile,allocate,newShift,switchShift,removeShift,summary,sourceSummary,sources,proposals,profileAvailability};
 })(typeof SetBuilderCatalog!=="undefined"?SetBuilderCatalog:require('./catalog.js'),typeof SetBuilderWorkbench!=="undefined"?SetBuilderWorkbench:require('./workbench.js'),typeof SetBuilderAssemblies!=="undefined"?SetBuilderAssemblies:require('./assemblies.js'),typeof SetBuilderPlanning!=="undefined"?SetBuilderPlanning:require('./planning.js'));
 if(typeof module!=="undefined")module.exports=SetBuilderRental;
