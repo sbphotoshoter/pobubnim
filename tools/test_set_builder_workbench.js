@@ -19,6 +19,17 @@ assert.equal(W.check(g).rows.at(-1).status,"unknown");
 assert(Math.abs(W.check(g).energy[0].runtime-3.168)<1e-8);
 bat.maxWatts=20;assert(W.check(g).energy[0].overload);
 bat.ports[0].maxV=22;assert.equal(W.check(g).rows.at(-1).status,"conflict");
+// Unknown current/polarity must not conceal a known voltage conflict.
+const out=bat.ports[0],inp=g.devices[0].ports.find(p=>p.id==="power"),edge=g.links.at(-1);
+out.maxA=null;out.polarity="";edge.cableA=null;
+assert.equal(W.check(g).rows.at(-1).status,"conflict");
+out.maxV=12;out.maxA=2;inp.maxA=5;inp.requiredA=undefined;
+assert.equal(W.check(g).rows.at(-1).status,"unknown","legacy input maxA is not current demand");
+inp.requiredA=3;assert.equal(W.check(g).rows.at(-1).status,"conflict");
+out.maxA=5;edge.cableA=2;assert.equal(W.check(g).rows.at(-1).status,"conflict");
+edge.cableA=5;out.polarity="positive";inp.polarity="negative";assert.equal(W.check(g).rows.at(-1).status,"conflict");
+inp.polarity="positive";assert.equal(W.check(g).rows.at(-1).status,"unknown","no safety certification");
+inp.requiredA=-1;assert.throws(()=>W.validate(g));inp.requiredA=3;
 W.removeDevice(g,"d0");assert(!g.links.some(x=>x.from==="d0"||x.to==="d0"));
 assert(C.models.filter(x=>x.status==="indexed").every(x=>!Object.keys(x.spec).length));
 assert.equal(W.fromCatalog("blackmagic-atem-mini-pro","test").ports.length,5);
