@@ -4,6 +4,7 @@ const SetBuilderRental=(function createRental(C,W,A,L){
  const active=p=>p.activeShift||{id:"shift-1",name:"Смена 1"};
  const shifts=p=>[{...active(p),graph:p.engineering||W.blank()},...(p.shiftPlans||[])];
  const department=(g,d)=>A.groupFor(g,d).cls;
+ function cableNeed(g,l){const d=g.devices.find(x=>x.id===l.from),port=d?.ports.find(p=>p.id===l.out);if(!port||["mechanical","radio"].includes(port.domain))return null;const m=C.get(l.cableModel);return m?{model:m.id,name:m.name,type:m.type,dept:department(g,d),generic:false}:{model:"",name:(l.cable||"Кабель: "+(port.connector||"разъём уточнить")+" → "+(g.devices.find(x=>x.id===l.to)?.ports.find(p=>p.id===l.in)?.connector||"разъём уточнить")).slice(0,250),type:"cable",dept:department(g,d),generic:true}}
  const rows=g=>g.cart||[];
  function used(g,id){return g.devices.filter(d=>d.cartId===id).length+g.links.filter(l=>l.cartId===id).length}
  function validateCart(g){
@@ -11,23 +12,24 @@ const SetBuilderRental=(function createRental(C,W,A,L){
   const ids=new Set();
   for(const r of g.cart){if(!r||!validId(r.id)||ids.has(r.id)||!Object.hasOwn(A.classes,r.dept)||typeof r.model!=="string"||r.model.length>100||typeof r.name!=="string"||!r.name.trim()||r.name.length>250||typeof r.type!=="string"||r.type.length>100||!sources.includes(r.source)||!Number.isInteger(r.qty)||r.qty<1||r.qty>1000||!(r.rate===null||typeof r.rate==="number"&&Number.isFinite(r.rate)&&r.rate>=0)||used(g,r.id)>r.qty)throw Error("Некорректная позиция корзины");ids.add(r.id)}
   for(const d of g.devices)if(d.cartId!==undefined){const r=g.cart.find(r=>r.id===d.cartId);if(!r||r.model!==d.model||r.dept!==department(g,d))throw Error("Назначение прибора не соответствует корзине")}
-  for(const l of g.links)if(l.cartId!==undefined){const r=g.cart.find(r=>r.id===l.cartId),d=g.devices.find(d=>d.id===l.from);if(!r||!l.cableModel||r.model!==l.cableModel||r.dept!==department(g,d))throw Error("Назначение кабеля не соответствует корзине")}
+  for(const l of g.links)if(l.cartId!==undefined){const r=g.cart.find(r=>r.id===l.cartId),need=cableNeed(g,l);if(!r||!need||r.model!==need.model||r.type!==need.type||r.dept!==need.dept||need.generic&&r.name!==need.name)throw Error("Назначение кабеля не соответствует корзине")}
   return g
  }
  function validateProject(p){if(p.activeShift!==undefined&&(!validId(p.activeShift.id)||typeof p.activeShift.name!=="string"||!p.activeShift.name.trim()||p.activeShift.name.length>120))throw Error("Некорректная смена");if(p.shiftPlans!==undefined&&(!Array.isArray(p.shiftPlans)||p.shiftPlans.length>39))throw Error("Некорректный список смен");const ids=new Set();for(const s of shifts(p)){if(!validId(s.id)||ids.has(s.id)||typeof s.name!=="string"||!s.name.trim()||s.name.length>120)throw Error("Некорректная смена");ids.add(s.id);L.validate(s.graph);validateCart(s.graph)}return p}
  function add(g,model,dept,source,qty,id){const m=C.get(model);if(!m||!Object.hasOwn(A.classes,dept)||!A.allowed(dept,m.type)||!sources.includes(source)||!Number.isInteger(qty)||qty<1||qty>1000)throw Error("Выберите допустимую модель, цех и количество");g.cart??=[];let r=g.cart.find(x=>x.model===m.id&&x.dept===dept&&x.source===source&&x.rate===null);if(r){if(r.qty+qty>1000)throw Error("Слишком большое количество");r.qty+=qty}else{r={id:id(),model:m.id,name:m.name,type:m.type,dept,source,qty,rate:null};g.cart.push(r)}return r}
  function reconcile(g,id){
   A.migrate(g);g.cart??=[];
-  const counts=new Map(),take=(o,model,name,type,dept)=>{let r=g.cart.find(r=>r.id===o.cartId&&r.model===model&&r.dept===dept&&(counts.get(r.id)||0)<r.qty);
-   if(!r)r=g.cart.find(r=>r.model===model&&r.name===name&&r.dept===dept&&(counts.get(r.id)||0)<r.qty);
-   if(!r){r=g.cart.find(r=>r.model===model&&r.name===name&&r.dept===dept&&r.source==="unassigned"&&r.rate===null);if(r)r.qty++;else{r={id:id(),model,name,type,dept,source:"unassigned",qty:1,rate:null};g.cart.push(r)}}
+  const counts=new Map(),take=(o,model,name,type,dept,generic=false)=>{let r=g.cart.find(r=>r.id===o.cartId&&r.model===model&&r.type===type&&r.dept===dept&&(!generic||r.name===name)&&(counts.get(r.id)||0)<r.qty);
+   if(!r)r=g.cart.find(r=>r.model===model&&r.name===name&&r.type===type&&r.dept===dept&&(counts.get(r.id)||0)<r.qty);
+   if(!r){r=g.cart.find(r=>r.model===model&&r.name===name&&r.type===type&&r.dept===dept&&r.source==="unassigned"&&r.rate===null);if(r)r.qty++;else{r={id:id(),model,name,type,dept,source:"unassigned",qty:1,rate:null,...(generic?{generatedCable:true}:{})};g.cart.push(r)}}
    o.cartId=r.id;counts.set(r.id,(counts.get(r.id)||0)+1)
   };
   for(const d of g.devices)take(d,d.model,d.name,d.category,department(g,d));
-  for(const l of g.links){const m=C.get(l.cableModel);if(!m){delete l.cartId;continue}take(l,m.id,m.name,m.type,department(g,g.devices.find(d=>d.id===l.from)))}
+  for(const l of g.links){const need=cableNeed(g,l);if(!need){delete l.cartId;continue}take(l,need.model,need.name,need.type,need.dept,need.generic)}
+  g.cart=g.cart.filter(r=>!r.generatedCable||r.source!=="unassigned"||r.rate!==null||used(g,r.id)>0);
   validateCart(g);return g
  }
- function allocate(g,rowId,assembly,qty,id){const r=rows(g).find(x=>x.id===rowId),a=A.groups(g).find(x=>x.id===assembly);if(!r||!a||a.cls!==r.dept||!Number.isInteger(qty)||qty<1||qty>r.qty-used(g,r.id))throw Error("Недостаточно свободных единиц или выбран другой цех");if(!C.get(r.model))throw Error("Модель отсутствует в каталоге");if(g.devices.length+qty>300)throw Error("Лимит приборов в смене");const result=[];for(let i=0;i<qty;i++){const d=W.fromCatalog(r.model,id());d.assembly=a.id;d.cartId=r.id;g.devices.push(d);result.push(d.id)}return result}
+ function allocate(g,rowId,assembly,qty,id){const r=rows(g).find(x=>x.id===rowId),a=A.groups(g).find(x=>x.id===assembly);if(!r||!a||a.cls!==r.dept||!Number.isInteger(qty)||qty<1||qty>r.qty-used(g,r.id))throw Error("Недостаточно свободных единиц или выбран другой цех");if(!C.get(r.model)||r.type==="cable")throw Error("Выберите кабель на связи или уточните модель");if(g.devices.length+qty>300)throw Error("Лимит приборов в смене");const result=[];for(let i=0;i<qty;i++){const d=W.fromCatalog(r.model,id());d.assembly=a.id;d.cartId=r.id;g.devices.push(d);result.push(d.id)}return result}
  function newShift(p,name,id){if(!name?.trim()||name.trim().length>120||shifts(p).length>=40)throw Error("Некорректное название или лимит смен");const next={id:id(),name:name.trim(),graph:W.blank()};p.shiftPlans??=[];p.shiftPlans.push(next);return switchShift(p,next.id)}
  function switchShift(p,id){if(active(p).id===id)return;const i=(p.shiftPlans||[]).findIndex(x=>x.id===id);if(i<0)throw Error("Смена не найдена");const next=p.shiftPlans[i];p.shiftPlans[i]={...active(p),graph:p.engineering||W.blank()};p.activeShift={id:next.id,name:next.name};p.engineering=next.graph;return p}
  function proposals(g,assembly){
@@ -41,7 +43,7 @@ const SetBuilderRental=(function createRental(C,W,A,L){
  }
  function profileAvailability(p,profile){const result=[];for(const s of shifts(p)){const demand=new Map();for(const r of rows(s.graph).filter(x=>x.source==="own")){const key=r.model||r.name;const q=demand.get(key)||{name:r.name,type:r.type,qty:0};q.qty+=r.qty;demand.set(key,q)}for(const [key,q] of demand){const qty=profile.gear.filter(x=>x.source==="own"&&x.type===q.type&&(x.model===q.name||x.model===key)).reduce((a,x)=>a+x.qty,0);if(q.qty>qty)result.push({shift:s.name,name:q.name,need:q.qty,stock:qty})}}return result}
  function summary(p){const total=new Map(),perShift=[];let knownCost=0,unknownRates=0;
- for(const s of shifts(p)){const local=new Map(),entries=rows(s.graph);let cost=0,missing=0;for(const r of entries){const k=r.model||r.name;const q=local.get(k)||{name:r.name,qty:0};q.qty+=r.qty;local.set(k,q);if(r.rate!==null)cost+=r.rate*r.qty;else if(r.source!=="own")missing++;}for(const [k,q] of local){const prev=total.get(k)||{name:q.name,peak:0,unitShifts:0};prev.peak=Math.max(prev.peak,q.qty);prev.unitShifts+=q.qty;total.set(k,prev)}knownCost+=cost;unknownRates+=missing;perShift.push({id:s.id,name:s.name,qty:entries.reduce((a,r)=>a+r.qty,0),assigned:entries.reduce((a,r)=>a+used(s.graph,r.id),0),cost,missing})}
+ for(const s of shifts(p)){const local=new Map(),entries=rows(s.graph);let cost=0,missing=0;for(const r of entries){const k=r.model||r.type+":"+r.name;const q=local.get(k)||{name:r.name,qty:0};q.qty+=r.qty;local.set(k,q);if(r.rate!==null)cost+=r.rate*r.qty;else if(r.source!=="own")missing++;}for(const [k,q] of local){const prev=total.get(k)||{name:q.name,peak:0,unitShifts:0};prev.peak=Math.max(prev.peak,q.qty);prev.unitShifts+=q.qty;total.set(k,prev)}knownCost+=cost;unknownRates+=missing;perShift.push({id:s.id,name:s.name,qty:entries.reduce((a,r)=>a+r.qty,0),assigned:entries.reduce((a,r)=>a+used(s.graph,r.id),0),cost,missing})}
  return {total:[...total.values()].sort((a,b)=>a.name.localeCompare(b.name)),perShift,knownCost,unknownRates}
  }
  return {active,shifts,rows,used,validateCart,validateProject,add,reconcile,allocate,newShift,switchShift,summary,sources,proposals,profileAvailability};
