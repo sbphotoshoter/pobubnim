@@ -51,3 +51,6 @@ Owner requested the visual language of the promotional carousel. Adds schematic 
 
 ## Alpha 0.13 candidate — port evidence and readiness
 Direction-specific complete HDMI video tables for ATEM Mini Pro and Pro ISO (Blackmagic manufacturer specification), original Pocket Cinema Camera 6K archived manufacturer HDMI table. A missing value in a partial/legacy format list is not proof of incompatibility; an explicit complete endpoint may exclude a format independently. Manual connector/protocol/format edits clear completeness. Setup readiness summary counts conflicts, unresolved and preliminary links independently of layer filters. No physical safety approval, no blanket completeness claim. Existing graph snapshots are not automatically migrated. Tests added; CI pending.
+
+## Alpha 0.14 candidate — shift comparison and progressive disclosure
+Adds a non-mutating shift comparison keyed by department, exact model/custom type-name and procurement source. Quantity, allocated quantity, known cost and units without rates are independently visible; no date overlap assumption. Simple/pro preference stored separately from project; same engineering model and validation. Rental progress, standard filter disclosure and collapsible inspector. Regression tests cover comparison and preference. No complete project wizard or verified physical fit yet. CI pending.
