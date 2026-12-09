@@ -41,7 +41,8 @@ assert(await evalJS("JSON.parse(localStorage.getItem('pobubnim-set-builder-v1'))
 assert(await evalJS("document.body.innerText.includes('Круг изображения 43.3')"));
 await click('[data-tab="rental"]');
 assert(await evalJS("document.body.innerText.includes('Комплектация смены')"));
-await click('[data-action="rent-new-shift"]');
+await click('[data-action="workspace-mode"][data-value="pro"]');assert.equal(await evalJS("localStorage.getItem('pobubnim-set-builder-mode')"),"pro");await click('[data-action="workspace-mode"][data-value="simple"]');assert.equal(await evalJS("localStorage.getItem('pobubnim-set-builder-mode')"),"simple");
+await click('[data-action="rent-new-shift"]');assert(await evalJS("document.body.innerText.includes('Сравнить смены')"));await click('[data-action="compare-toggle"]');
 assert.equal(await evalJS("JSON.parse(localStorage.getItem('pobubnim-set-builder-v1')).engineering.devices.length"),0);
 await evalJS("(()=>{const x=document.querySelector('[data-scope=rental-view][data-key=query]');x.value='Pocket Cinema Camera 6K (2019)';x.dispatchEvent(new Event('change',{bubbles:true}));return true})()");
 await click('[data-action="rent-add"][data-value="bmpcc6k-original"]');

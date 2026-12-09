@@ -73,6 +73,23 @@ const SetBuilderRental=(function createRental(C,W,A,L){
   }
   return [...result.values()].sort((a,b)=>sources.indexOf(a.source)-sources.indexOf(b.source)||a.name.localeCompare(b.name,"ru"));
  }
- return {active,shifts,rows,used,validateCart,validateProject,add,reconcile,allocate,newShift,switchShift,removeShift,summary,sourceSummary,sources,proposals,profileAvailability};
+ // Compare planned quantities, allocation and rates by department, exact model (or custom name), and source.
+ function compareShifts(p,fromId,toId){
+  const all=shifts(p),from=all.find(s=>s.id===fromId),to=all.find(s=>s.id===toId);
+  if(!from||!to||fromId===toId)throw Error("Выберите две разные смены");
+  const collect=s=>{const out=new Map();for(const r of rows(s.graph)){
+   const key=JSON.stringify([r.dept,r.model||r.type+":"+r.name,r.source]);
+   const v=out.get(key)||{dept:r.dept,model:r.model,name:r.name,source:r.source,qty:0,assigned:0,cost:0,missing:0};
+   v.qty+=r.qty;v.assigned+=used(s.graph,r.id);if(r.rate!==null)v.cost+=r.qty*r.rate;else if(r.source!=="own")v.missing+=r.qty;out.set(key,v);
+  }return out};
+  const left=collect(from),right=collect(to),empty={qty:0,assigned:0,cost:0,missing:0};
+  const items=[...new Set([...left.keys(),...right.keys()])].map(key=>{
+   const a=left.get(key)||empty,b=right.get(key)||empty,m=right.get(key)||left.get(key);
+   const change=!a.qty?"added":!b.qty?"removed":a.qty!==b.qty||a.assigned!==b.assigned||a.cost!==b.cost||a.missing!==b.missing?"changed":"same";
+   return {dept:m.dept,model:m.model,name:m.name,source:m.source,before:{qty:a.qty,assigned:a.assigned,cost:a.cost,missing:a.missing},after:{qty:b.qty,assigned:b.assigned,cost:b.cost,missing:b.missing},delta:b.qty-a.qty,change};
+  }).sort((a,b)=>a.dept.localeCompare(b.dept)||a.name.localeCompare(b.name,"ru")||sources.indexOf(a.source)-sources.indexOf(b.source));
+  return {from:{id:from.id,name:from.name},to:{id:to.id,name:to.name},items,changed:items.filter(x=>x.change!=="same").length};
+ }
+ return {compareShifts,active,shifts,rows,used,validateCart,validateProject,add,reconcile,allocate,newShift,switchShift,removeShift,summary,sourceSummary,sources,proposals,profileAvailability};
 })(typeof SetBuilderCatalog!=="undefined"?SetBuilderCatalog:require('./catalog.js'),typeof SetBuilderWorkbench!=="undefined"?SetBuilderWorkbench:require('./workbench.js'),typeof SetBuilderAssemblies!=="undefined"?SetBuilderAssemblies:require('./assemblies.js'),typeof SetBuilderPlanning!=="undefined"?SetBuilderPlanning:require('./planning.js'));
 if(typeof module!=="undefined")module.exports=SetBuilderRental;
