@@ -20,6 +20,16 @@ const SetBuilderCatalog=(function catalogAPI(models){
   m.checked="2026-12-09";
  }
 
+ // Mars 400S Pro II direction-specific published video mode tables; not a conversion matrix.
+ const marsSource="https://www.hollyland.com/product/mars-400s-pro-ii";
+ const marsEvidence={url:marsSource,kind:"manufacturer",date:"2026-12-09"};
+ const marsHDMIIn=["720p50","720p59.94","720p60","1080i50","1080i59.94","1080i60",...hdProgressive];
+ const marsHDMIOut=["720p50","720p60","1080i50","1080i60","1080p24","1080p25","1080p30","1080p50","1080p60"];
+ for(const m of models.filter(x=>["mars400s-ii-tx","mars400s-ii-rx"].includes(x.id))){
+  const tx=m.id.endsWith("-tx"),key=tx?"videoInputFormats":"videoOutputFormats";
+  m.spec={...m.spec,[key]:tx?[...marsHDMIIn]:[...marsHDMIOut],videoFormatScope:tx?"HDMI input only":"HDMI output only"};
+  m.fieldSources={...m.fieldSources,[key]:marsEvidence,videoFormatScope:marsEvidence};m.checked="2026-12-09";
+ }
  // Inherited optical/body data is stored once; actual mount configuration remains a separate instance/SKU.
  for(const m of models){if(m.designRef){const d=designMap.get(m.designRef);if(!d)throw Error("Unknown design");m.spec={...d.spec,...m.spec};m.fieldSources={...Object.fromEntries(Object.keys(d.spec).map(k=>[k,{url:d.source,kind:"manufacturer",date:"2026-12-09"}])),...m.fieldSources}}}
  const T=(function taxonomyAPI(){

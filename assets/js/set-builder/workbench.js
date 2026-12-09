@@ -73,6 +73,11 @@ const SetBuilderWorkbench=(function createWorkbench(C,R){
   const r=R.ports[model],k=known[model];
   const base=r?r.ports.map(p=>({...p,connector:p.connector==="BNC SDI"?"BNC":p.connector,domain:p.connector==="Mars II RF"?"radio":"video",protocol:p.connector==="Mars II RF"?"Mars II RF":p.connector.includes("HDMI")?"HDMI":"SDI"})):k?.ports||[];
   const ports=(m.ports?.length?m.ports:[...base,...(supplemental[model]||[])]).map(p=>({minV:null,maxV:null,maxA:null,polarity:"",...p,formats:p.formats||[],source:p.source||r?.source||k?.source||m.source,evidence:"partial"}));
+  // Exact HDMI tables from the manufacturer; preserve stable port IDs and legacy graph snapshots.
+  if(["mars400s-ii-tx","mars400s-ii-rx"].includes(model)){
+   const tx=model.endsWith("-tx"),p=ports.find(x=>x.id===(tx?"hdmi-in":"hdmi-out"));
+   if(p){p.formats=[...(m.spec[tx?"videoInputFormats":"videoOutputFormats"]||[])];p.formatsComplete=true;p.source=m.source;p.sourceKind="manufacturer";p.checked="2026-12-09";}
+  }
   // Original Pocket 6K manufacturer's archived specifications, not its 6K recording mode.
   if(model==="bmpcc6k-original"){const p=ports.find(x=>x.id==="hdmi-out");if(p){p.formats=["1080p23.98","1080p24","1080p25","1080p29.97","1080p30","1080p50","1080p59.94","1080p60"];p.formatsComplete=true;p.source="https://www.ttimedical.com/wp-content/uploads/2019/11/blackmagic-pocket-cinema-camera-6k-techspecs.pdf";}}
 
@@ -180,6 +185,40 @@ const SetBuilderWorkbench=(function createWorkbench(C,R){
   const busy=new Set(g.links.flatMap(l=>[l.from+":"+l.out,l.to+":"+l.in]));
   return a.ports.filter(p=>p.dir==="out"&&!busy.has(from+":"+p.id)).flatMap(p=>b.ports.filter(q=>q.dir==="in"&&q.domain===p.domain&&p.protocol&&C.standards.protocolSame(p.protocol,q.protocol,p.domain)&&(p.domain!=="mechanical"||C.standards.portSame(p,q))&&!busy.has(to+":"+q.id)).map(q=>({out:p.id,in:q.id,domain:p.domain,connectorA:p.connector,connectorB:q.connector,protocol:p.protocol,formats:p.formats.filter(f=>q.formats.includes(f))})));
  }
- return {blank,validate,fromCatalog,custom,port,link,removeDevice,removePort,check,suggest,domains};
+ // Backward trace of each connected video/RF output through documented, directed internal paths.
+ // Only exact model + unchanged port identity qualify; no routing inferred from common connectors.
+ const transitRules={
+  "atomos-ninja":{source:"https://www.atomos.com/tech-specs/ninja/",out:{"hdmi-out":["hdmi-in"]},note:"Проверить live/standby или playback, UHD→HD downscale и LUT на выходе."},
+  "mars400s-ii-tx":{source:"https://www.hollyland.com/product/mars-400s-pro-ii",out:{"rf-out":["hdmi-in","sdi-in"]},note:"Проверить выбранный вход, режим радиопередачи и сопряжение."},
+  "mars400s-ii-rx":{source:"https://www.hollyland.com/product/mars-400s-pro-ii",out:{"hdmi-out":["rf-in"],"sdi-out":["rf-in"]},note:"Проверить выходной формат, преобразование частоты, сопряжение и радиоканал."}
+ };
+ function signalPaths(g,checked){
+  const v=checked||check(g),ds=new Map(g.devices.map(d=>[d.id,d])),rows=v.rows.filter(l=>["video","radio"].includes(l.domain)),incoming=new Map();
+  for(const l of rows){if(!incoming.has(l.to))incoming.set(l.to,[]);incoming.get(l.to).push(l)}
+  const rank={partial:0,unknown:1,conflict:2},merge=(a,b)=>rank[a]>=rank[b]?a:b;
+  function trace(l,seen){
+   const dev=ds.get(l.from),here={edges:[l.id],devices:[l.from,l.to],status:l.status,reasons:l.status==="partial"?[]:[...l.reasons],sources:[],format:l.domain==="video"?l.format:""};
+   const add=(status,reason)=>{here.status=merge(here.status,status);here.reasons.push(reason)};
+   if(seen.has(l.id)){add("unknown","Обнаружен цикл; источник live-сигнала не установлен");return here}
+   if(dev.category==="camera"&&l.domain==="video"){if(!l.format)add("unknown","Не выбран формат видеовыхода камеры");return here}
+   const rule=transitRules[dev.model],ids=rule?.out[l.out];
+   if(!ids){add("unknown","Внутренний маршрут или самостоятельный источник не подтверждён: "+dev.name);return here}
+   here.sources.push(rule.source);
+   const expected=fromCatalog(dev.model,"reference").ports;
+   const matches=id=>{const x=dev.ports.find(p=>p.id===id),ref=expected.find(p=>p.id===id);return x&&ref&&x.evidence!=="user"&&x.dir===ref.dir&&x.domain===ref.domain&&x.connector===ref.connector&&x.protocol===ref.protocol};
+   if(!matches(l.out)){add("unknown","Выход изменён пользователем; паспорт маршрута не применён");return here}
+   const inputs=(incoming.get(dev.id)||[]).filter(x=>ids.includes(x.in)&&matches(x.in));
+   if(inputs.length!==1){add("unknown",inputs.length?"Несколько возможных входов: выберите фактический источник "+dev.name:"Нет подтверждённого входного сигнала для "+dev.name);return here}
+   const upstream=trace(inputs[0],new Set([...seen,l.id]));
+   here.edges=[...upstream.edges,l.id];here.devices=[...upstream.devices,l.to];here.status=merge(here.status,upstream.status);here.reasons=[...upstream.reasons,...here.reasons];here.sources=[...new Set([...upstream.sources,...here.sources])];
+   if(l.domain==="video"&&upstream.format&&l.format&&upstream.format!==l.format)add("unknown","Формат меняется внутри "+dev.name+": "+upstream.format+" → "+l.format+". Нужен подтверждённый режим преобразования.");
+   if(l.domain==="radio")here.format=upstream.format;
+   add("unknown",rule.note);
+   return here;
+  }
+  // Report per output from transit devices, including disconnected inputs; cap rendered reasons separately.
+  return rows.filter(l=>ds.get(l.from)?.category!=="camera").map(l=>{const q=trace(l,new Set());return {...q,id:l.id,reasons:[...new Set(q.reasons)]}});
+ }
+ return {blank,validate,fromCatalog,custom,port,link,removeDevice,removePort,check,suggest,signalPaths,domains};
 })(typeof SetBuilderCatalog!=="undefined"?SetBuilderCatalog:require('./catalog.js'),typeof SetBuilderRouting!=="undefined"?SetBuilderRouting:require('./routing.js'));
 if(typeof module!=="undefined")module.exports=SetBuilderWorkbench;
