@@ -543,7 +543,7 @@ const SetBuilderCatalog=(function catalogAPI(models){
     "id": "nikon-z6iii",
     "type": "camera",
     "name": "Nikon Z6III",
-    "source": "https://www.nikonusa.com/p/z6iii/1892/overview",
+    "source": "https://onlinemanual.nikonimglib.com/z6III/en/specifications_384.html",
     "spec": {
       "mount": "Z",
       "battery": "EN-EL15c",
@@ -555,11 +555,267 @@ const SetBuilderCatalog=(function catalogAPI(models){
         "CFexpress Type B",
         "XQD",
         "SD UHS-II"
-      ]
+      ],
+      "coverage": "Full Frame",
+      "sensorMm": [
+        35.9,
+        23.9
+      ],
+      "sensorResolution": [
+        6048,
+        4032
+      ],
+      "massKg": 0.67,
+      "massCondition": "body only",
+      "massReadyKg": 0.76,
+      "dimensionsMm": [
+        138.5,
+        101.5,
+        74
+      ],
+      "mountPoints": [
+        "1/4-20"
+      ],
+      "videoOutputCount": 1,
+      "audioIn": [
+        "3.5mm"
+      ],
+      "audioInputCount": 1,
+      "control": [
+        "Wi-Fi",
+        "Bluetooth",
+        "Nikon remote"
+      ],
+      "supportedBatteries": [
+        "EN-EL15c",
+        "EN-EL15b",
+        "EN-EL15a"
+      ],
+      "powerInput": [
+        "EN-EL15c",
+        "EH-8P via UC-E25",
+        "EH-5d/c/b via EP-5B"
+      ],
+      "mediaSlots": 2,
+      "slotLayout": [
+        "CFexpress B / XQD",
+        "SD"
+      ],
+      "recordModes": [
+        "N-RAW 12 bit",
+        "ProRes RAW HQ 12 bit",
+        "ProRes 422 HQ 10 bit",
+        "H.265 8/10 bit",
+        "H.264 8 bit"
+      ],
+      "recordResolutions": [
+        "6048x3402 RAW up to 60p",
+        "3984x2240 RAW up to 120p",
+        "3840x2160 up to 120p"
+      ],
+      "environment": "−10…40 °C; ≤85% RH no condensation"
     },
-    "notes": "Доступность режима записи зависит от носителя.",
-    "checked": "2026-12-08",
-    "status": "partial"
+    "notes": "Разъёмы корпуса и режимы внутренней записи; форматы HDMI и скорости носителей проверяются отдельно. Размер физического сенсора не равен активной области всех режимов.",
+    "checked": "2026-12-09",
+    "status": "partial",
+    "fieldSources": {
+      "mount": {
+        "url": "https://onlinemanual.nikonimglib.com/z6III/en/specifications_384.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "coverage": {
+        "url": "https://onlinemanual.nikonimglib.com/z6III/en/specifications_384.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "sensorMm": {
+        "url": "https://onlinemanual.nikonimglib.com/z6III/en/specifications_384.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "sensorResolution": {
+        "url": "https://onlinemanual.nikonimglib.com/z6III/en/specifications_384.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "massKg": {
+        "url": "https://onlinemanual.nikonimglib.com/z6III/en/specifications_384.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "massCondition": {
+        "url": "https://onlinemanual.nikonimglib.com/z6III/en/specifications_384.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "massReadyKg": {
+        "url": "https://onlinemanual.nikonimglib.com/z6III/en/specifications_384.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "dimensionsMm": {
+        "url": "https://onlinemanual.nikonimglib.com/z6III/en/specifications_384.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "mountPoints": {
+        "url": "https://onlinemanual.nikonimglib.com/z6III/en/specifications_384.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoOut": {
+        "url": "https://onlinemanual.nikonimglib.com/z6III/en/specifications_384.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoConnector": {
+        "url": "https://onlinemanual.nikonimglib.com/z6III/en/specifications_384.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoOutputCount": {
+        "url": "https://onlinemanual.nikonimglib.com/z6III/en/specifications_384.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "audioIn": {
+        "url": "https://onlinemanual.nikonimglib.com/z6III/en/specifications_384.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "audioInputCount": {
+        "url": "https://onlinemanual.nikonimglib.com/z6III/en/specifications_384.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "control": {
+        "url": "https://onlinemanual.nikonimglib.com/z6III/en/specifications_384.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "battery": {
+        "url": "https://onlinemanual.nikonimglib.com/z6III/en/specifications_384.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "supportedBatteries": {
+        "url": "https://onlinemanual.nikonimglib.com/z6III/en/specifications_384.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "powerInput": {
+        "url": "https://onlinemanual.nikonimglib.com/z6III/en/specifications_384.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "media": {
+        "url": "https://onlinemanual.nikonimglib.com/z6III/en/specifications_384.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "mediaSlots": {
+        "url": "https://onlinemanual.nikonimglib.com/z6III/en/specifications_384.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "slotLayout": {
+        "url": "https://onlinemanual.nikonimglib.com/z6III/en/specifications_384.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "recordModes": {
+        "url": "https://onlinemanual.nikonimglib.com/z6III/en/specifications_384.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "recordResolutions": {
+        "url": "https://onlinemanual.nikonimglib.com/z6III/en/specifications_384.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "environment": {
+        "url": "https://onlinemanual.nikonimglib.com/z6III/en/specifications_384.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "ports": [
+      {
+        "id": "hdmi-out",
+        "dir": "out",
+        "domain": "video",
+        "connector": "HDMI A",
+        "protocol": "HDMI",
+        "formats": [],
+        "formatsComplete": false,
+        "source": "https://onlinemanual.nikonimglib.com/z6III/en/specifications_384.html",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "mic-in",
+        "dir": "in",
+        "domain": "audio",
+        "connector": "3.5 mm TRS",
+        "protocol": "analog audio",
+        "source": "https://onlinemanual.nikonimglib.com/z6III/en/specifications_384.html",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "headphones",
+        "dir": "out",
+        "domain": "audio",
+        "connector": "3.5 mm TRS",
+        "protocol": "analog audio",
+        "source": "https://onlinemanual.nikonimglib.com/z6III/en/specifications_384.html",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "usb-c",
+        "dir": "out",
+        "domain": "data",
+        "connector": "USB-C",
+        "protocol": "USB",
+        "source": "https://onlinemanual.nikonimglib.com/z6III/en/specifications_384.html",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "accessory",
+        "dir": "in",
+        "domain": "control",
+        "connector": "Nikon accessory terminal",
+        "protocol": "Nikon remote",
+        "source": "https://onlinemanual.nikonimglib.com/z6III/en/specifications_384.html",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "battery",
+        "dir": "in",
+        "domain": "power",
+        "connector": "EN-EL15c",
+        "protocol": "DC",
+        "minV": null,
+        "maxV": null,
+        "source": "https://onlinemanual.nikonimglib.com/z6III/en/specifications_384.html",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "lens",
+        "dir": "out",
+        "domain": "mechanical",
+        "connector": "Z",
+        "protocol": "Z",
+        "source": "https://onlinemanual.nikonimglib.com/z6III/en/specifications_384.html",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      }
+    ]
   },
   {
     "id": "sony-a6700",
@@ -679,13 +935,130 @@ const SetBuilderCatalog=(function catalogAPI(models){
     "id": "nikon-2470-z",
     "type": "lens",
     "name": "NIKKOR Z 24–70mm f/4 S",
-    "source": "https://www.nikonusa.com/p/nikkor-z-24-70mm-f4-s/20072/overview",
+    "source": "https://imaging.nikon.com/imaging/lineup/lens/z-mount/z_24-70mmf4s/",
     "spec": {
-      "mount": "Z"
+      "mount": "Z",
+      "coverage": "Full Frame",
+      "focalRange": [
+        24,
+        70
+      ],
+      "aperture": "4",
+      "minAperture": 22,
+      "filterDiameter": 72,
+      "filterPitchMm": 0.75,
+      "massKg": 0.5,
+      "focusControl": "AF/MF STM",
+      "minFocusM": 0.3,
+      "dimensionsMm": [
+        77.5,
+        88.5
+      ],
+      "opticType": [
+        "zoom",
+        "spherical"
+      ],
+      "diaphragmBlades": 7,
+      "maxMagnification": 0.3,
+      "includedItems": [
+        "LC-72B",
+        "LF-N1",
+        "HB-85",
+        "CL-C1"
+      ]
     },
-    "notes": "Байонет Z.",
-    "checked": "2026-12-08",
-    "status": "partial"
+    "notes": "Размер от фланца, максимальный диаметр; точный круг изображения производитель здесь не приводит.",
+    "checked": "2026-12-09",
+    "status": "partial",
+    "fieldSources": {
+      "mount": {
+        "url": "https://imaging.nikon.com/imaging/lineup/lens/z-mount/z_24-70mmf4s/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "coverage": {
+        "url": "https://imaging.nikon.com/imaging/lineup/lens/z-mount/z_24-70mmf4s/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "focalRange": {
+        "url": "https://imaging.nikon.com/imaging/lineup/lens/z-mount/z_24-70mmf4s/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "aperture": {
+        "url": "https://imaging.nikon.com/imaging/lineup/lens/z-mount/z_24-70mmf4s/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "minAperture": {
+        "url": "https://imaging.nikon.com/imaging/lineup/lens/z-mount/z_24-70mmf4s/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "filterDiameter": {
+        "url": "https://imaging.nikon.com/imaging/lineup/lens/z-mount/z_24-70mmf4s/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "filterPitchMm": {
+        "url": "https://imaging.nikon.com/imaging/lineup/lens/z-mount/z_24-70mmf4s/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "massKg": {
+        "url": "https://imaging.nikon.com/imaging/lineup/lens/z-mount/z_24-70mmf4s/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "focusControl": {
+        "url": "https://imaging.nikon.com/imaging/lineup/lens/z-mount/z_24-70mmf4s/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "minFocusM": {
+        "url": "https://imaging.nikon.com/imaging/lineup/lens/z-mount/z_24-70mmf4s/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "dimensionsMm": {
+        "url": "https://imaging.nikon.com/imaging/lineup/lens/z-mount/z_24-70mmf4s/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "opticType": {
+        "url": "https://imaging.nikon.com/imaging/lineup/lens/z-mount/z_24-70mmf4s/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "diaphragmBlades": {
+        "url": "https://imaging.nikon.com/imaging/lineup/lens/z-mount/z_24-70mmf4s/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "maxMagnification": {
+        "url": "https://imaging.nikon.com/imaging/lineup/lens/z-mount/z_24-70mmf4s/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "includedItems": {
+        "url": "https://imaging.nikon.com/imaging/lineup/lens/z-mount/z_24-70mmf4s/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "ports": [
+      {
+        "id": "mount",
+        "dir": "in",
+        "domain": "mechanical",
+        "connector": "Z",
+        "protocol": "Z",
+        "source": "https://imaging.nikon.com/imaging/lineup/lens/z-mount/z_24-70mmf4s/",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      }
+    ]
   },
   {
     "id": "atomos-ninja",
@@ -1046,7 +1419,7 @@ const SetBuilderCatalog=(function catalogAPI(models){
     "id": "sony-fx3",
     "type": "camera",
     "name": "Sony FX3",
-    "source": "https://www.sony.com/electronics/support/camcorders-and-video-cameras-interchangeable-lens-camcorders/ilme-fx3/specifications",
+    "source": "https://www.sony.co.uk/electronics/support/camcorders-and-video-cameras-interchangeable-lens-camcorders/ilme-fx3/specifications",
     "spec": {
       "mount": "E",
       "coverage": "Full Frame",
@@ -1060,20 +1433,240 @@ const SetBuilderCatalog=(function catalogAPI(models){
         "CFexpress Type A",
         "SD"
       ],
-      "mediaSlots": 2
+      "mediaSlots": 2,
+      "massKg": 0.63,
+      "massCondition": "body only",
+      "massReadyKg": 0.715,
+      "dimensionsMm": [
+        129.7,
+        77.8,
+        84.5
+      ],
+      "wattsTypical": 7.3,
+      "powerCondition": "Movie, with specified kit lens",
+      "slotLayout": [
+        "CFexpress A / SD",
+        "CFexpress A / SD"
+      ],
+      "audioIn": [
+        "3.5mm"
+      ],
+      "audioInputCount": 1,
+      "optionalAudioHandle": "2 XLR/TRS + 3.5 mm; handle not part of body ports",
+      "phantomOptions": [
+        48
+      ],
+      "control": [
+        "Wi-Fi",
+        "Bluetooth"
+      ],
+      "recordModes": [
+        "XAVC HS",
+        "XAVC S",
+        "XAVC S-I"
+      ],
+      "usbSpeedGbps": 5
     },
-    "notes": "XLR-рукоятка отдельная часть комплектации; режим записи определяет класс носителя.",
-    "checked": "2026-12-08",
-    "status": "partial"
+    "notes": "Разъёмы XLR-рукоятки не считаются портами корпуса; Multi/Micro USB также используется для TC IN через совместимый аксессуар. Типовое потребление не максимальное.",
+    "checked": "2026-12-09",
+    "status": "partial",
+    "fieldSources": {
+      "mount": {
+        "url": "https://www.sony.co.uk/electronics/support/camcorders-and-video-cameras-interchangeable-lens-camcorders/ilme-fx3/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "coverage": {
+        "url": "https://www.sony.co.uk/electronics/support/camcorders-and-video-cameras-interchangeable-lens-camcorders/ilme-fx3/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "massKg": {
+        "url": "https://www.sony.co.uk/electronics/support/camcorders-and-video-cameras-interchangeable-lens-camcorders/ilme-fx3/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "massCondition": {
+        "url": "https://www.sony.co.uk/electronics/support/camcorders-and-video-cameras-interchangeable-lens-camcorders/ilme-fx3/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "massReadyKg": {
+        "url": "https://www.sony.co.uk/electronics/support/camcorders-and-video-cameras-interchangeable-lens-camcorders/ilme-fx3/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "dimensionsMm": {
+        "url": "https://www.sony.co.uk/electronics/support/camcorders-and-video-cameras-interchangeable-lens-camcorders/ilme-fx3/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "wattsTypical": {
+        "url": "https://www.sony.co.uk/electronics/support/camcorders-and-video-cameras-interchangeable-lens-camcorders/ilme-fx3/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "powerCondition": {
+        "url": "https://www.sony.co.uk/electronics/support/camcorders-and-video-cameras-interchangeable-lens-camcorders/ilme-fx3/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "battery": {
+        "url": "https://www.sony.co.uk/electronics/support/camcorders-and-video-cameras-interchangeable-lens-camcorders/ilme-fx3/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "media": {
+        "url": "https://www.sony.co.uk/electronics/support/camcorders-and-video-cameras-interchangeable-lens-camcorders/ilme-fx3/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "mediaSlots": {
+        "url": "https://www.sony.co.uk/electronics/support/camcorders-and-video-cameras-interchangeable-lens-camcorders/ilme-fx3/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "slotLayout": {
+        "url": "https://www.sony.co.uk/electronics/support/camcorders-and-video-cameras-interchangeable-lens-camcorders/ilme-fx3/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "audioIn": {
+        "url": "https://www.sony.co.uk/electronics/support/camcorders-and-video-cameras-interchangeable-lens-camcorders/ilme-fx3/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "audioInputCount": {
+        "url": "https://www.sony.co.uk/electronics/support/camcorders-and-video-cameras-interchangeable-lens-camcorders/ilme-fx3/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "optionalAudioHandle": {
+        "url": "https://www.sony.co.uk/electronics/support/camcorders-and-video-cameras-interchangeable-lens-camcorders/ilme-fx3/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "phantomOptions": {
+        "url": "https://www.sony.co.uk/electronics/support/camcorders-and-video-cameras-interchangeable-lens-camcorders/ilme-fx3/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "control": {
+        "url": "https://www.sony.co.uk/electronics/support/camcorders-and-video-cameras-interchangeable-lens-camcorders/ilme-fx3/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "recordModes": {
+        "url": "https://www.sony.co.uk/electronics/support/camcorders-and-video-cameras-interchangeable-lens-camcorders/ilme-fx3/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "usbSpeedGbps": {
+        "url": "https://www.sony.co.uk/electronics/support/camcorders-and-video-cameras-interchangeable-lens-camcorders/ilme-fx3/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoOut": {
+        "url": "https://www.sony.co.uk/electronics/support/camcorders-and-video-cameras-interchangeable-lens-camcorders/ilme-fx3/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoConnector": {
+        "url": "https://www.sony.co.uk/electronics/support/camcorders-and-video-cameras-interchangeable-lens-camcorders/ilme-fx3/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoOutputCount": {
+        "url": "https://www.sony.co.uk/electronics/support/camcorders-and-video-cameras-interchangeable-lens-camcorders/ilme-fx3/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "ports": [
+      {
+        "id": "hdmi-out",
+        "dir": "out",
+        "domain": "video",
+        "connector": "HDMI A",
+        "protocol": "HDMI",
+        "formats": [],
+        "formatsComplete": false,
+        "source": "https://www.sony.co.uk/electronics/support/camcorders-and-video-cameras-interchangeable-lens-camcorders/ilme-fx3/specifications",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "mic-in",
+        "dir": "in",
+        "domain": "audio",
+        "connector": "3.5 mm TRS",
+        "protocol": "analog audio",
+        "source": "https://www.sony.co.uk/electronics/support/camcorders-and-video-cameras-interchangeable-lens-camcorders/ilme-fx3/specifications",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "headphones",
+        "dir": "out",
+        "domain": "audio",
+        "connector": "3.5 mm TRS",
+        "protocol": "analog audio",
+        "source": "https://www.sony.co.uk/electronics/support/camcorders-and-video-cameras-interchangeable-lens-camcorders/ilme-fx3/specifications",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "usb-c",
+        "dir": "out",
+        "domain": "data",
+        "connector": "USB-C",
+        "protocol": "USB 3.2",
+        "source": "https://www.sony.co.uk/electronics/support/camcorders-and-video-cameras-interchangeable-lens-camcorders/ilme-fx3/specifications",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "multi-usb",
+        "dir": "out",
+        "domain": "data",
+        "connector": "Micro USB",
+        "protocol": "USB",
+        "source": "https://www.sony.co.uk/electronics/support/camcorders-and-video-cameras-interchangeable-lens-camcorders/ilme-fx3/specifications",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "battery",
+        "dir": "in",
+        "domain": "power",
+        "connector": "NP-FZ100",
+        "protocol": "DC",
+        "minV": null,
+        "maxV": null,
+        "source": "https://www.sony.co.uk/electronics/support/camcorders-and-video-cameras-interchangeable-lens-camcorders/ilme-fx3/specifications",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "lens",
+        "dir": "out",
+        "domain": "mechanical",
+        "connector": "E",
+        "protocol": "E",
+        "source": "https://www.sony.co.uk/electronics/support/camcorders-and-video-cameras-interchangeable-lens-camcorders/ilme-fx3/specifications",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      }
+    ]
   },
   {
     "id": "sony-fx30",
     "type": "camera",
     "name": "Sony FX30",
-    "source": "https://www.sony.com/electronics/support/camcorders-and-video-cameras-interchangeable-lens-camcorders/ilme-fx30/specifications",
+    "source": "https://www.sony.co.uk/electronics/support/camcorders-and-video-cameras-interchangeable-lens-camcorders/ilme-fx30/specifications",
     "spec": {
       "mount": "E",
-      "coverage": "Super 35 / APS-C",
+      "coverage": "APS-C",
       "videoOut": [
         "HDMI"
       ],
@@ -1084,21 +1677,550 @@ const SetBuilderCatalog=(function catalogAPI(models){
         "CFexpress Type A",
         "SD"
       ],
-      "mediaSlots": 2
+      "mediaSlots": 2,
+      "massKg": 0.562,
+      "massCondition": "body only",
+      "massReadyKg": 0.646,
+      "dimensionsMm": [
+        129.7,
+        77.8,
+        84.5
+      ],
+      "wattsTypical": 5.6,
+      "powerCondition": "Movie, with specified kit lens",
+      "slotLayout": [
+        "CFexpress A / SD",
+        "CFexpress A / SD"
+      ],
+      "audioIn": [
+        "3.5mm"
+      ],
+      "audioInputCount": 1,
+      "optionalAudioHandle": "2 XLR/TRS + 3.5 mm; handle not part of body ports",
+      "phantomOptions": [
+        48
+      ],
+      "control": [
+        "Wi-Fi",
+        "Bluetooth"
+      ],
+      "recordModes": [
+        "XAVC HS",
+        "XAVC S",
+        "XAVC S-I"
+      ],
+      "usbSpeedGbps": 10
     },
-    "notes": "Проверить наличие XLR-рукоятки и класс носителя по режиму записи.",
-    "checked": "2026-12-08",
-    "status": "partial"
+    "notes": "Разъёмы XLR-рукоятки не считаются портами корпуса; Multi/Micro USB также используется для TC IN через совместимый аксессуар. Типовое потребление не максимальное.",
+    "checked": "2026-12-09",
+    "status": "partial",
+    "fieldSources": {
+      "mount": {
+        "url": "https://www.sony.co.uk/electronics/support/camcorders-and-video-cameras-interchangeable-lens-camcorders/ilme-fx30/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "coverage": {
+        "url": "https://www.sony.co.uk/electronics/support/camcorders-and-video-cameras-interchangeable-lens-camcorders/ilme-fx30/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "massKg": {
+        "url": "https://www.sony.co.uk/electronics/support/camcorders-and-video-cameras-interchangeable-lens-camcorders/ilme-fx30/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "massCondition": {
+        "url": "https://www.sony.co.uk/electronics/support/camcorders-and-video-cameras-interchangeable-lens-camcorders/ilme-fx30/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "massReadyKg": {
+        "url": "https://www.sony.co.uk/electronics/support/camcorders-and-video-cameras-interchangeable-lens-camcorders/ilme-fx30/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "dimensionsMm": {
+        "url": "https://www.sony.co.uk/electronics/support/camcorders-and-video-cameras-interchangeable-lens-camcorders/ilme-fx30/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "wattsTypical": {
+        "url": "https://www.sony.co.uk/electronics/support/camcorders-and-video-cameras-interchangeable-lens-camcorders/ilme-fx30/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "powerCondition": {
+        "url": "https://www.sony.co.uk/electronics/support/camcorders-and-video-cameras-interchangeable-lens-camcorders/ilme-fx30/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "battery": {
+        "url": "https://www.sony.co.uk/electronics/support/camcorders-and-video-cameras-interchangeable-lens-camcorders/ilme-fx30/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "media": {
+        "url": "https://www.sony.co.uk/electronics/support/camcorders-and-video-cameras-interchangeable-lens-camcorders/ilme-fx30/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "mediaSlots": {
+        "url": "https://www.sony.co.uk/electronics/support/camcorders-and-video-cameras-interchangeable-lens-camcorders/ilme-fx30/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "slotLayout": {
+        "url": "https://www.sony.co.uk/electronics/support/camcorders-and-video-cameras-interchangeable-lens-camcorders/ilme-fx30/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "audioIn": {
+        "url": "https://www.sony.co.uk/electronics/support/camcorders-and-video-cameras-interchangeable-lens-camcorders/ilme-fx30/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "audioInputCount": {
+        "url": "https://www.sony.co.uk/electronics/support/camcorders-and-video-cameras-interchangeable-lens-camcorders/ilme-fx30/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "optionalAudioHandle": {
+        "url": "https://www.sony.co.uk/electronics/support/camcorders-and-video-cameras-interchangeable-lens-camcorders/ilme-fx30/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "phantomOptions": {
+        "url": "https://www.sony.co.uk/electronics/support/camcorders-and-video-cameras-interchangeable-lens-camcorders/ilme-fx30/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "control": {
+        "url": "https://www.sony.co.uk/electronics/support/camcorders-and-video-cameras-interchangeable-lens-camcorders/ilme-fx30/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "recordModes": {
+        "url": "https://www.sony.co.uk/electronics/support/camcorders-and-video-cameras-interchangeable-lens-camcorders/ilme-fx30/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "usbSpeedGbps": {
+        "url": "https://www.sony.co.uk/electronics/support/camcorders-and-video-cameras-interchangeable-lens-camcorders/ilme-fx30/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoOut": {
+        "url": "https://www.sony.co.uk/electronics/support/camcorders-and-video-cameras-interchangeable-lens-camcorders/ilme-fx30/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoConnector": {
+        "url": "https://www.sony.co.uk/electronics/support/camcorders-and-video-cameras-interchangeable-lens-camcorders/ilme-fx30/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoOutputCount": {
+        "url": "https://www.sony.co.uk/electronics/support/camcorders-and-video-cameras-interchangeable-lens-camcorders/ilme-fx30/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "ports": [
+      {
+        "id": "hdmi-out",
+        "dir": "out",
+        "domain": "video",
+        "connector": "HDMI A",
+        "protocol": "HDMI",
+        "formats": [],
+        "formatsComplete": false,
+        "source": "https://www.sony.co.uk/electronics/support/camcorders-and-video-cameras-interchangeable-lens-camcorders/ilme-fx30/specifications",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "mic-in",
+        "dir": "in",
+        "domain": "audio",
+        "connector": "3.5 mm TRS",
+        "protocol": "analog audio",
+        "source": "https://www.sony.co.uk/electronics/support/camcorders-and-video-cameras-interchangeable-lens-camcorders/ilme-fx30/specifications",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "headphones",
+        "dir": "out",
+        "domain": "audio",
+        "connector": "3.5 mm TRS",
+        "protocol": "analog audio",
+        "source": "https://www.sony.co.uk/electronics/support/camcorders-and-video-cameras-interchangeable-lens-camcorders/ilme-fx30/specifications",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "usb-c",
+        "dir": "out",
+        "domain": "data",
+        "connector": "USB-C",
+        "protocol": "USB 3.2",
+        "source": "https://www.sony.co.uk/electronics/support/camcorders-and-video-cameras-interchangeable-lens-camcorders/ilme-fx30/specifications",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "multi-usb",
+        "dir": "out",
+        "domain": "data",
+        "connector": "Micro USB",
+        "protocol": "USB",
+        "source": "https://www.sony.co.uk/electronics/support/camcorders-and-video-cameras-interchangeable-lens-camcorders/ilme-fx30/specifications",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "battery",
+        "dir": "in",
+        "domain": "power",
+        "connector": "NP-FZ100",
+        "protocol": "DC",
+        "minV": null,
+        "maxV": null,
+        "source": "https://www.sony.co.uk/electronics/support/camcorders-and-video-cameras-interchangeable-lens-camcorders/ilme-fx30/specifications",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "lens",
+        "dir": "out",
+        "domain": "mechanical",
+        "connector": "E",
+        "protocol": "E",
+        "source": "https://www.sony.co.uk/electronics/support/camcorders-and-video-cameras-interchangeable-lens-camcorders/ilme-fx30/specifications",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      }
+    ]
   },
   {
     "id": "sony-fx6",
     "type": "camera",
     "name": "Sony FX6",
-    "source": "https://electronics.sony.com/cinema-line/",
-    "spec": {},
-    "notes": "Индекс модели/семейства. Точный вариант, порты, питание и комплектность требуют проверки по паспорту.",
-    "checked": null,
-    "status": "indexed"
+    "source": "https://pro.sony/support/res/manuals/5024/c3bfbc891ee0f149e46d142754fd6aa7/50244581M.pdf",
+    "spec": {
+      "mount": "E",
+      "coverage": "Full Frame",
+      "massKg": 0.89,
+      "massCondition": "body only",
+      "massReadyKg": 2.59,
+      "wattsTypical": 18,
+      "wattsTestHigh": 36,
+      "powerCondition": "18 W XAVC-I QFHD 59.94p, VF on; 36 W with S&Q and external devices; not absolute maximum",
+      "dcMinV": 18,
+      "dcMaxV": 20.5,
+      "powerInput": [
+        "BP-U",
+        "19.5V DC"
+      ],
+      "battery": "BP-U",
+      "batteryLifeMin": 105,
+      "batteryLifeCondition": "BP-U35, 18 W reference mode",
+      "media": [
+        "CFexpress Type A",
+        "SD"
+      ],
+      "mediaSlots": 2,
+      "slotLayout": [
+        "CFexpress A / SD",
+        "CFexpress A / SD"
+      ],
+      "videoOut": [
+        "HDMI",
+        "SDI"
+      ],
+      "videoOutputCount": 2,
+      "audioIn": [
+        "XLR"
+      ],
+      "audioInputCount": 2,
+      "phantomOptions": [
+        48
+      ],
+      "control": [
+        "Wi-Fi",
+        "LTC"
+      ],
+      "recordModes": [
+        "XAVC-I",
+        "XAVC-L"
+      ],
+      "maxBitrateMbps": 600,
+      "ndRange": "1/4–1/128 variable",
+      "environment": "0…40 °C",
+      "includedItems": [
+        "BP-U35",
+        "BC-CU1",
+        "AC adapter",
+        "LCD monitor",
+        "Handle",
+        "Grip remote",
+        "Cold shoe kit"
+      ]
+    },
+    "notes": "Источник: страницы 161–162 руководства; XLR на съёмной ручке не моделируется как постоянно установленный физический порт корпуса. SDI скорости 1.5/3/6/12G, точные режимы отдельно.",
+    "checked": "2026-12-09",
+    "status": "partial",
+    "fieldSources": {
+      "mount": {
+        "url": "https://pro.sony/support/res/manuals/5024/c3bfbc891ee0f149e46d142754fd6aa7/50244581M.pdf",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "coverage": {
+        "url": "https://pro.sony/support/res/manuals/5024/c3bfbc891ee0f149e46d142754fd6aa7/50244581M.pdf",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "massKg": {
+        "url": "https://pro.sony/support/res/manuals/5024/c3bfbc891ee0f149e46d142754fd6aa7/50244581M.pdf",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "massCondition": {
+        "url": "https://pro.sony/support/res/manuals/5024/c3bfbc891ee0f149e46d142754fd6aa7/50244581M.pdf",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "massReadyKg": {
+        "url": "https://pro.sony/support/res/manuals/5024/c3bfbc891ee0f149e46d142754fd6aa7/50244581M.pdf",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "wattsTypical": {
+        "url": "https://pro.sony/support/res/manuals/5024/c3bfbc891ee0f149e46d142754fd6aa7/50244581M.pdf",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "wattsTestHigh": {
+        "url": "https://pro.sony/support/res/manuals/5024/c3bfbc891ee0f149e46d142754fd6aa7/50244581M.pdf",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "powerCondition": {
+        "url": "https://pro.sony/support/res/manuals/5024/c3bfbc891ee0f149e46d142754fd6aa7/50244581M.pdf",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "dcMinV": {
+        "url": "https://pro.sony/support/res/manuals/5024/c3bfbc891ee0f149e46d142754fd6aa7/50244581M.pdf",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "dcMaxV": {
+        "url": "https://pro.sony/support/res/manuals/5024/c3bfbc891ee0f149e46d142754fd6aa7/50244581M.pdf",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "powerInput": {
+        "url": "https://pro.sony/support/res/manuals/5024/c3bfbc891ee0f149e46d142754fd6aa7/50244581M.pdf",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "battery": {
+        "url": "https://pro.sony/support/res/manuals/5024/c3bfbc891ee0f149e46d142754fd6aa7/50244581M.pdf",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "batteryLifeMin": {
+        "url": "https://pro.sony/support/res/manuals/5024/c3bfbc891ee0f149e46d142754fd6aa7/50244581M.pdf",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "batteryLifeCondition": {
+        "url": "https://pro.sony/support/res/manuals/5024/c3bfbc891ee0f149e46d142754fd6aa7/50244581M.pdf",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "media": {
+        "url": "https://pro.sony/support/res/manuals/5024/c3bfbc891ee0f149e46d142754fd6aa7/50244581M.pdf",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "mediaSlots": {
+        "url": "https://pro.sony/support/res/manuals/5024/c3bfbc891ee0f149e46d142754fd6aa7/50244581M.pdf",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "slotLayout": {
+        "url": "https://pro.sony/support/res/manuals/5024/c3bfbc891ee0f149e46d142754fd6aa7/50244581M.pdf",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoOut": {
+        "url": "https://pro.sony/support/res/manuals/5024/c3bfbc891ee0f149e46d142754fd6aa7/50244581M.pdf",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoOutputCount": {
+        "url": "https://pro.sony/support/res/manuals/5024/c3bfbc891ee0f149e46d142754fd6aa7/50244581M.pdf",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "audioIn": {
+        "url": "https://pro.sony/support/res/manuals/5024/c3bfbc891ee0f149e46d142754fd6aa7/50244581M.pdf",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "audioInputCount": {
+        "url": "https://pro.sony/support/res/manuals/5024/c3bfbc891ee0f149e46d142754fd6aa7/50244581M.pdf",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "phantomOptions": {
+        "url": "https://pro.sony/support/res/manuals/5024/c3bfbc891ee0f149e46d142754fd6aa7/50244581M.pdf",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "control": {
+        "url": "https://pro.sony/support/res/manuals/5024/c3bfbc891ee0f149e46d142754fd6aa7/50244581M.pdf",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "recordModes": {
+        "url": "https://pro.sony/support/res/manuals/5024/c3bfbc891ee0f149e46d142754fd6aa7/50244581M.pdf",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "maxBitrateMbps": {
+        "url": "https://pro.sony/support/res/manuals/5024/c3bfbc891ee0f149e46d142754fd6aa7/50244581M.pdf",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "ndRange": {
+        "url": "https://pro.sony/support/res/manuals/5024/c3bfbc891ee0f149e46d142754fd6aa7/50244581M.pdf",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "environment": {
+        "url": "https://pro.sony/support/res/manuals/5024/c3bfbc891ee0f149e46d142754fd6aa7/50244581M.pdf",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "includedItems": {
+        "url": "https://pro.sony/support/res/manuals/5024/c3bfbc891ee0f149e46d142754fd6aa7/50244581M.pdf",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "ports": [
+      {
+        "id": "hdmi-out",
+        "dir": "out",
+        "domain": "video",
+        "connector": "HDMI A",
+        "protocol": "HDMI",
+        "formats": [],
+        "formatsComplete": false,
+        "source": "https://pro.sony/support/res/manuals/5024/c3bfbc891ee0f149e46d142754fd6aa7/50244581M.pdf",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "sdi-out",
+        "dir": "out",
+        "domain": "video",
+        "connector": "BNC",
+        "protocol": "SDI",
+        "source": "https://pro.sony/support/res/manuals/5024/c3bfbc891ee0f149e46d142754fd6aa7/50244581M.pdf",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "tc-in",
+        "dir": "in",
+        "domain": "control",
+        "connector": "BNC",
+        "protocol": "LTC",
+        "source": "https://pro.sony/support/res/manuals/5024/c3bfbc891ee0f149e46d142754fd6aa7/50244581M.pdf",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "tc-out",
+        "dir": "out",
+        "domain": "control",
+        "connector": "BNC",
+        "protocol": "LTC",
+        "source": "https://pro.sony/support/res/manuals/5024/c3bfbc891ee0f149e46d142754fd6aa7/50244581M.pdf",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "headphones",
+        "dir": "out",
+        "domain": "audio",
+        "connector": "3.5 mm TRS",
+        "protocol": "analog audio",
+        "source": "https://pro.sony/support/res/manuals/5024/c3bfbc891ee0f149e46d142754fd6aa7/50244581M.pdf",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "dc-in",
+        "dir": "in",
+        "domain": "power",
+        "connector": "EIAJ DC",
+        "protocol": "DC",
+        "minV": 18,
+        "maxV": 20.5,
+        "source": "https://pro.sony/support/res/manuals/5024/c3bfbc891ee0f149e46d142754fd6aa7/50244581M.pdf",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "battery",
+        "dir": "in",
+        "domain": "power",
+        "connector": "BP-U",
+        "protocol": "DC",
+        "minV": null,
+        "maxV": null,
+        "source": "https://pro.sony/support/res/manuals/5024/c3bfbc891ee0f149e46d142754fd6aa7/50244581M.pdf",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "usb-c",
+        "dir": "out",
+        "domain": "data",
+        "connector": "USB-C",
+        "protocol": "USB 3.2",
+        "source": "https://pro.sony/support/res/manuals/5024/c3bfbc891ee0f149e46d142754fd6aa7/50244581M.pdf",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "multi-usb",
+        "dir": "out",
+        "domain": "data",
+        "connector": "Micro USB",
+        "protocol": "USB 2.0",
+        "source": "https://pro.sony/support/res/manuals/5024/c3bfbc891ee0f149e46d142754fd6aa7/50244581M.pdf",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "lens",
+        "dir": "out",
+        "domain": "mechanical",
+        "connector": "E",
+        "protocol": "E",
+        "source": "https://pro.sony/support/res/manuals/5024/c3bfbc891ee0f149e46d142754fd6aa7/50244581M.pdf",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      }
+    ]
   },
   {
     "id": "sony-fx9",
@@ -1114,11 +2236,140 @@ const SetBuilderCatalog=(function catalogAPI(models){
     "id": "sony-fx2",
     "type": "camera",
     "name": "Sony FX2",
-    "source": "https://electronics.sony.com/cinema-line/",
-    "spec": {},
-    "notes": "Индекс модели/семейства. Точный вариант, порты, питание и комплектность требуют проверки по паспорту.",
-    "checked": null,
-    "status": "indexed"
+    "source": "https://www.sony.co.uk/electronics/interchangeable-lens-cameras/ilme-fx2/specifications",
+    "spec": {
+      "mount": "E",
+      "coverage": "Full Frame",
+      "battery": "NP-FZ100",
+      "media": [
+        "CFexpress Type A",
+        "SD"
+      ],
+      "mediaSlots": 2,
+      "slotLayout": [
+        "CFexpress A / SD UHS-I/II",
+        "SD UHS-I/II"
+      ],
+      "videoOut": [
+        "HDMI"
+      ],
+      "videoConnector": "HDMI Type A",
+      "videoOutputCount": 1,
+      "recordModes": [
+        "XAVC HS",
+        "XAVC S",
+        "XAVC S-I"
+      ],
+      "videoMax": "2160p59.94",
+      "externalRaw": "4672x2628 16-bit RAW"
+    },
+    "notes": "Только первый слот CFexpress A; второй SD. Остальные параметры корпуса требуют сверки.",
+    "checked": "2026-12-09",
+    "status": "partial",
+    "fieldSources": {
+      "mount": {
+        "url": "https://www.sony.co.uk/electronics/interchangeable-lens-cameras/ilme-fx2/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "coverage": {
+        "url": "https://www.sony.co.uk/electronics/interchangeable-lens-cameras/ilme-fx2/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "battery": {
+        "url": "https://www.sony.co.uk/electronics/interchangeable-lens-cameras/ilme-fx2/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "media": {
+        "url": "https://www.sony.co.uk/electronics/interchangeable-lens-cameras/ilme-fx2/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "mediaSlots": {
+        "url": "https://www.sony.co.uk/electronics/interchangeable-lens-cameras/ilme-fx2/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "slotLayout": {
+        "url": "https://www.sony.co.uk/electronics/interchangeable-lens-cameras/ilme-fx2/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoOut": {
+        "url": "https://www.sony.co.uk/electronics/interchangeable-lens-cameras/ilme-fx2/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoConnector": {
+        "url": "https://www.sony.co.uk/electronics/interchangeable-lens-cameras/ilme-fx2/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoOutputCount": {
+        "url": "https://www.sony.co.uk/electronics/interchangeable-lens-cameras/ilme-fx2/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "recordModes": {
+        "url": "https://www.sony.co.uk/electronics/interchangeable-lens-cameras/ilme-fx2/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoMax": {
+        "url": "https://www.sony.co.uk/electronics/interchangeable-lens-cameras/ilme-fx2/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "externalRaw": {
+        "url": "https://www.sony.co.uk/electronics/interchangeable-lens-cameras/ilme-fx2/specifications",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "ports": [
+      {
+        "id": "hdmi-out",
+        "dir": "out",
+        "domain": "video",
+        "connector": "HDMI A",
+        "protocol": "HDMI",
+        "formats": [
+          "2160p23.98",
+          "2160p25",
+          "2160p29.97",
+          "2160p50",
+          "2160p59.94"
+        ],
+        "formatsComplete": false,
+        "source": "https://www.sony.co.uk/electronics/interchangeable-lens-cameras/ilme-fx2/specifications",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "battery",
+        "dir": "in",
+        "domain": "power",
+        "connector": "NP-FZ100",
+        "protocol": "DC",
+        "minV": null,
+        "maxV": null,
+        "source": "https://www.sony.co.uk/electronics/interchangeable-lens-cameras/ilme-fx2/specifications",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "lens",
+        "dir": "out",
+        "domain": "mechanical",
+        "connector": "E",
+        "protocol": "E",
+        "source": "https://www.sony.co.uk/electronics/interchangeable-lens-cameras/ilme-fx2/specifications",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      }
+    ]
   },
   {
     "id": "sony-burano",
@@ -5446,11 +6697,229 @@ const SetBuilderCatalog=(function catalogAPI(models){
     "id": "nikon-z7-ii",
     "type": "camera",
     "name": "Nikon Z7 II",
-    "source": "https://www.nikonusa.com/content/webcam-utility",
-    "spec": {},
-    "notes": "Индекс модели/семейства. Уточнить точную версию и паспорт.",
-    "checked": null,
-    "status": "indexed"
+    "source": "https://onlinemanual.nikonimglib.com/z7II_z6II/en/15_technical_notes_08.html",
+    "spec": {
+      "mount": "Z",
+      "coverage": "Full Frame",
+      "effectiveMP": 45.7,
+      "massKg": 0.615,
+      "massCondition": "body only",
+      "dimensionsMm": [
+        134,
+        100.5,
+        69.5
+      ],
+      "mountPoints": [
+        "1/4-20"
+      ],
+      "videoOut": [
+        "HDMI"
+      ],
+      "videoConnector": "HDMI Type C",
+      "videoOutputCount": 1,
+      "audioIn": [
+        "3.5mm"
+      ],
+      "audioInputCount": 1,
+      "control": [
+        "Wi-Fi",
+        "Bluetooth",
+        "Nikon remote"
+      ],
+      "battery": "EN-EL15c",
+      "media": [
+        "CFexpress Type B",
+        "XQD",
+        "SD UHS-II"
+      ],
+      "mediaSlots": 2,
+      "slotLayout": [
+        "CFexpress B / XQD",
+        "SD"
+      ],
+      "powerInput": [
+        "EN-EL15c",
+        "EH-7P charging adapter",
+        "EH-5d/c/b via EP-5B"
+      ],
+      "environment": "0…40 °C; ≤85% RH no condensation"
+    },
+    "notes": "Два различных физических слота; Mini HDMI, не полноразмерный. Скорость записи и внешние форматы требуют уточнения.",
+    "checked": "2026-12-09",
+    "status": "partial",
+    "fieldSources": {
+      "mount": {
+        "url": "https://onlinemanual.nikonimglib.com/z7II_z6II/en/15_technical_notes_08.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "coverage": {
+        "url": "https://onlinemanual.nikonimglib.com/z7II_z6II/en/15_technical_notes_08.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "effectiveMP": {
+        "url": "https://onlinemanual.nikonimglib.com/z7II_z6II/en/15_technical_notes_08.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "massKg": {
+        "url": "https://onlinemanual.nikonimglib.com/z7II_z6II/en/15_technical_notes_08.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "massCondition": {
+        "url": "https://onlinemanual.nikonimglib.com/z7II_z6II/en/15_technical_notes_08.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "dimensionsMm": {
+        "url": "https://onlinemanual.nikonimglib.com/z7II_z6II/en/15_technical_notes_08.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "mountPoints": {
+        "url": "https://onlinemanual.nikonimglib.com/z7II_z6II/en/15_technical_notes_08.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoOut": {
+        "url": "https://onlinemanual.nikonimglib.com/z7II_z6II/en/15_technical_notes_08.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoConnector": {
+        "url": "https://onlinemanual.nikonimglib.com/z7II_z6II/en/15_technical_notes_08.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoOutputCount": {
+        "url": "https://onlinemanual.nikonimglib.com/z7II_z6II/en/15_technical_notes_08.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "audioIn": {
+        "url": "https://onlinemanual.nikonimglib.com/z7II_z6II/en/15_technical_notes_08.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "audioInputCount": {
+        "url": "https://onlinemanual.nikonimglib.com/z7II_z6II/en/15_technical_notes_08.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "control": {
+        "url": "https://onlinemanual.nikonimglib.com/z7II_z6II/en/15_technical_notes_08.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "battery": {
+        "url": "https://onlinemanual.nikonimglib.com/z7II_z6II/en/15_technical_notes_08.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "media": {
+        "url": "https://onlinemanual.nikonimglib.com/z7II_z6II/en/15_technical_notes_08.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "mediaSlots": {
+        "url": "https://onlinemanual.nikonimglib.com/z7II_z6II/en/15_technical_notes_08.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "slotLayout": {
+        "url": "https://onlinemanual.nikonimglib.com/z7II_z6II/en/15_technical_notes_08.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "powerInput": {
+        "url": "https://onlinemanual.nikonimglib.com/z7II_z6II/en/15_technical_notes_08.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "environment": {
+        "url": "https://onlinemanual.nikonimglib.com/z7II_z6II/en/15_technical_notes_08.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "ports": [
+      {
+        "id": "hdmi-out",
+        "dir": "out",
+        "domain": "video",
+        "connector": "HDMI C",
+        "protocol": "HDMI",
+        "formats": [],
+        "formatsComplete": false,
+        "source": "https://onlinemanual.nikonimglib.com/z7II_z6II/en/15_technical_notes_08.html",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "mic-in",
+        "dir": "in",
+        "domain": "audio",
+        "connector": "3.5 mm TRS",
+        "protocol": "analog audio",
+        "source": "https://onlinemanual.nikonimglib.com/z7II_z6II/en/15_technical_notes_08.html",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "headphones",
+        "dir": "out",
+        "domain": "audio",
+        "connector": "3.5 mm TRS",
+        "protocol": "analog audio",
+        "source": "https://onlinemanual.nikonimglib.com/z7II_z6II/en/15_technical_notes_08.html",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "usb-c",
+        "dir": "out",
+        "domain": "data",
+        "connector": "USB-C",
+        "protocol": "USB",
+        "source": "https://onlinemanual.nikonimglib.com/z7II_z6II/en/15_technical_notes_08.html",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "accessory",
+        "dir": "in",
+        "domain": "control",
+        "connector": "Nikon accessory terminal",
+        "protocol": "Nikon remote",
+        "source": "https://onlinemanual.nikonimglib.com/z7II_z6II/en/15_technical_notes_08.html",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "battery",
+        "dir": "in",
+        "domain": "power",
+        "connector": "EN-EL15c",
+        "protocol": "DC",
+        "minV": null,
+        "maxV": null,
+        "source": "https://onlinemanual.nikonimglib.com/z7II_z6II/en/15_technical_notes_08.html",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "lens",
+        "dir": "out",
+        "domain": "mechanical",
+        "connector": "Z",
+        "protocol": "Z",
+        "source": "https://onlinemanual.nikonimglib.com/z7II_z6II/en/15_technical_notes_08.html",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      }
+    ]
   },
   {
     "id": "nikon-z7",
@@ -5466,11 +6935,229 @@ const SetBuilderCatalog=(function catalogAPI(models){
     "id": "nikon-z6-ii",
     "type": "camera",
     "name": "Nikon Z6 II",
-    "source": "https://www.nikonusa.com/content/webcam-utility",
-    "spec": {},
-    "notes": "Индекс модели/семейства. Уточнить точную версию и паспорт.",
-    "checked": null,
-    "status": "indexed"
+    "source": "https://onlinemanual.nikonimglib.com/z7II_z6II/en/15_technical_notes_08.html",
+    "spec": {
+      "mount": "Z",
+      "coverage": "Full Frame",
+      "effectiveMP": 24.5,
+      "massKg": 0.615,
+      "massCondition": "body only",
+      "dimensionsMm": [
+        134,
+        100.5,
+        69.5
+      ],
+      "mountPoints": [
+        "1/4-20"
+      ],
+      "videoOut": [
+        "HDMI"
+      ],
+      "videoConnector": "HDMI Type C",
+      "videoOutputCount": 1,
+      "audioIn": [
+        "3.5mm"
+      ],
+      "audioInputCount": 1,
+      "control": [
+        "Wi-Fi",
+        "Bluetooth",
+        "Nikon remote"
+      ],
+      "battery": "EN-EL15c",
+      "media": [
+        "CFexpress Type B",
+        "XQD",
+        "SD UHS-II"
+      ],
+      "mediaSlots": 2,
+      "slotLayout": [
+        "CFexpress B / XQD",
+        "SD"
+      ],
+      "powerInput": [
+        "EN-EL15c",
+        "EH-7P charging adapter",
+        "EH-5d/c/b via EP-5B"
+      ],
+      "environment": "0…40 °C; ≤85% RH no condensation"
+    },
+    "notes": "Два различных физических слота; Mini HDMI, не полноразмерный. Скорость записи и внешние форматы требуют уточнения.",
+    "checked": "2026-12-09",
+    "status": "partial",
+    "fieldSources": {
+      "mount": {
+        "url": "https://onlinemanual.nikonimglib.com/z7II_z6II/en/15_technical_notes_08.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "coverage": {
+        "url": "https://onlinemanual.nikonimglib.com/z7II_z6II/en/15_technical_notes_08.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "effectiveMP": {
+        "url": "https://onlinemanual.nikonimglib.com/z7II_z6II/en/15_technical_notes_08.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "massKg": {
+        "url": "https://onlinemanual.nikonimglib.com/z7II_z6II/en/15_technical_notes_08.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "massCondition": {
+        "url": "https://onlinemanual.nikonimglib.com/z7II_z6II/en/15_technical_notes_08.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "dimensionsMm": {
+        "url": "https://onlinemanual.nikonimglib.com/z7II_z6II/en/15_technical_notes_08.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "mountPoints": {
+        "url": "https://onlinemanual.nikonimglib.com/z7II_z6II/en/15_technical_notes_08.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoOut": {
+        "url": "https://onlinemanual.nikonimglib.com/z7II_z6II/en/15_technical_notes_08.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoConnector": {
+        "url": "https://onlinemanual.nikonimglib.com/z7II_z6II/en/15_technical_notes_08.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoOutputCount": {
+        "url": "https://onlinemanual.nikonimglib.com/z7II_z6II/en/15_technical_notes_08.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "audioIn": {
+        "url": "https://onlinemanual.nikonimglib.com/z7II_z6II/en/15_technical_notes_08.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "audioInputCount": {
+        "url": "https://onlinemanual.nikonimglib.com/z7II_z6II/en/15_technical_notes_08.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "control": {
+        "url": "https://onlinemanual.nikonimglib.com/z7II_z6II/en/15_technical_notes_08.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "battery": {
+        "url": "https://onlinemanual.nikonimglib.com/z7II_z6II/en/15_technical_notes_08.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "media": {
+        "url": "https://onlinemanual.nikonimglib.com/z7II_z6II/en/15_technical_notes_08.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "mediaSlots": {
+        "url": "https://onlinemanual.nikonimglib.com/z7II_z6II/en/15_technical_notes_08.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "slotLayout": {
+        "url": "https://onlinemanual.nikonimglib.com/z7II_z6II/en/15_technical_notes_08.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "powerInput": {
+        "url": "https://onlinemanual.nikonimglib.com/z7II_z6II/en/15_technical_notes_08.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "environment": {
+        "url": "https://onlinemanual.nikonimglib.com/z7II_z6II/en/15_technical_notes_08.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "ports": [
+      {
+        "id": "hdmi-out",
+        "dir": "out",
+        "domain": "video",
+        "connector": "HDMI C",
+        "protocol": "HDMI",
+        "formats": [],
+        "formatsComplete": false,
+        "source": "https://onlinemanual.nikonimglib.com/z7II_z6II/en/15_technical_notes_08.html",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "mic-in",
+        "dir": "in",
+        "domain": "audio",
+        "connector": "3.5 mm TRS",
+        "protocol": "analog audio",
+        "source": "https://onlinemanual.nikonimglib.com/z7II_z6II/en/15_technical_notes_08.html",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "headphones",
+        "dir": "out",
+        "domain": "audio",
+        "connector": "3.5 mm TRS",
+        "protocol": "analog audio",
+        "source": "https://onlinemanual.nikonimglib.com/z7II_z6II/en/15_technical_notes_08.html",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "usb-c",
+        "dir": "out",
+        "domain": "data",
+        "connector": "USB-C",
+        "protocol": "USB",
+        "source": "https://onlinemanual.nikonimglib.com/z7II_z6II/en/15_technical_notes_08.html",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "accessory",
+        "dir": "in",
+        "domain": "control",
+        "connector": "Nikon accessory terminal",
+        "protocol": "Nikon remote",
+        "source": "https://onlinemanual.nikonimglib.com/z7II_z6II/en/15_technical_notes_08.html",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "battery",
+        "dir": "in",
+        "domain": "power",
+        "connector": "EN-EL15c",
+        "protocol": "DC",
+        "minV": null,
+        "maxV": null,
+        "source": "https://onlinemanual.nikonimglib.com/z7II_z6II/en/15_technical_notes_08.html",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "lens",
+        "dir": "out",
+        "domain": "mechanical",
+        "connector": "Z",
+        "protocol": "Z",
+        "source": "https://onlinemanual.nikonimglib.com/z7II_z6II/en/15_technical_notes_08.html",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      }
+    ]
   },
   {
     "id": "nikon-z6",
@@ -5486,11 +7173,113 @@ const SetBuilderCatalog=(function catalogAPI(models){
     "id": "nikon-zf",
     "type": "camera",
     "name": "Nikon Zf",
-    "source": "https://www.nikonusa.com/content/webcam-utility",
-    "spec": {},
-    "notes": "Индекс модели/семейства. Уточнить точную версию и паспорт.",
-    "checked": null,
-    "status": "indexed"
+    "source": "https://imaging.nikon.com/imaging/lineup/mirrorless/z_f/",
+    "spec": {
+      "mount": "Z",
+      "coverage": "Full Frame",
+      "videoOut": [
+        "HDMI"
+      ],
+      "videoConnector": "HDMI Type D",
+      "videoOutputCount": 1,
+      "battery": "EN-EL15c",
+      "media": [
+        "SD UHS-II",
+        "microSDHC",
+        "microSDXC"
+      ],
+      "mediaSlots": 2,
+      "slotLayout": [
+        "SD UHS-II",
+        "microSD UHS-I"
+      ]
+    },
+    "notes": "Два разных слота SD и microSD. Остальные интерфейсы уточняются.",
+    "checked": "2026-12-09",
+    "status": "partial",
+    "fieldSources": {
+      "mount": {
+        "url": "https://imaging.nikon.com/imaging/lineup/mirrorless/z_f/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "coverage": {
+        "url": "https://imaging.nikon.com/imaging/lineup/mirrorless/z_f/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoOut": {
+        "url": "https://imaging.nikon.com/imaging/lineup/mirrorless/z_f/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoConnector": {
+        "url": "https://imaging.nikon.com/imaging/lineup/mirrorless/z_f/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoOutputCount": {
+        "url": "https://imaging.nikon.com/imaging/lineup/mirrorless/z_f/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "battery": {
+        "url": "https://imaging.nikon.com/imaging/lineup/mirrorless/z_f/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "media": {
+        "url": "https://imaging.nikon.com/imaging/lineup/mirrorless/z_f/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "mediaSlots": {
+        "url": "https://imaging.nikon.com/imaging/lineup/mirrorless/z_f/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "slotLayout": {
+        "url": "https://imaging.nikon.com/imaging/lineup/mirrorless/z_f/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "ports": [
+      {
+        "id": "hdmi-out",
+        "dir": "out",
+        "domain": "video",
+        "connector": "HDMI D",
+        "protocol": "HDMI",
+        "formats": [],
+        "formatsComplete": false,
+        "source": "https://imaging.nikon.com/imaging/lineup/mirrorless/z_f/",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "battery",
+        "dir": "in",
+        "domain": "power",
+        "connector": "EN-EL15c",
+        "protocol": "DC",
+        "minV": null,
+        "maxV": null,
+        "source": "https://imaging.nikon.com/imaging/lineup/mirrorless/z_f/",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "lens",
+        "dir": "out",
+        "domain": "mechanical",
+        "connector": "Z",
+        "protocol": "Z",
+        "source": "https://imaging.nikon.com/imaging/lineup/mirrorless/z_f/",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      }
+    ]
   },
   {
     "id": "nikon-zfc",
@@ -5506,11 +7295,162 @@ const SetBuilderCatalog=(function catalogAPI(models){
     "id": "nikon-z50-ii",
     "type": "camera",
     "name": "Nikon Z50 II",
-    "source": "https://www.nikonusa.com/content/webcam-utility",
-    "spec": {},
-    "notes": "Индекс модели/семейства. Уточнить точную версию и паспорт.",
-    "checked": null,
-    "status": "indexed"
+    "source": "https://imaging.nikon.com/imaging/lineup/mirrorless/z50_2/",
+    "spec": {
+      "mount": "Z",
+      "coverage": "APS-C",
+      "massKg": 0.495,
+      "massReadyKg": 0.55,
+      "massCondition": "body only",
+      "dimensionsMm": [
+        127,
+        96.8,
+        66.5
+      ],
+      "mountPoints": [
+        "1/4-20"
+      ],
+      "videoOut": [
+        "HDMI"
+      ],
+      "videoConnector": "HDMI Type D",
+      "videoOutputCount": 1,
+      "battery": "EN-EL25a",
+      "supportedBatteries": [
+        "EN-EL25a",
+        "EN-EL25"
+      ],
+      "media": [
+        "SD UHS-II"
+      ],
+      "mediaSlots": 1,
+      "powerInput": [
+        "EN-EL25a",
+        "EH-8P via UC-E25"
+      ],
+      "environment": "0…40 °C; ≤85% RH no condensation"
+    },
+    "notes": "Micro HDMI. Остальные интерфейсы уточняются.",
+    "checked": "2026-12-09",
+    "status": "partial",
+    "fieldSources": {
+      "mount": {
+        "url": "https://imaging.nikon.com/imaging/lineup/mirrorless/z50_2/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "coverage": {
+        "url": "https://imaging.nikon.com/imaging/lineup/mirrorless/z50_2/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "massKg": {
+        "url": "https://imaging.nikon.com/imaging/lineup/mirrorless/z50_2/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "massReadyKg": {
+        "url": "https://imaging.nikon.com/imaging/lineup/mirrorless/z50_2/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "massCondition": {
+        "url": "https://imaging.nikon.com/imaging/lineup/mirrorless/z50_2/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "dimensionsMm": {
+        "url": "https://imaging.nikon.com/imaging/lineup/mirrorless/z50_2/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "mountPoints": {
+        "url": "https://imaging.nikon.com/imaging/lineup/mirrorless/z50_2/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoOut": {
+        "url": "https://imaging.nikon.com/imaging/lineup/mirrorless/z50_2/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoConnector": {
+        "url": "https://imaging.nikon.com/imaging/lineup/mirrorless/z50_2/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "videoOutputCount": {
+        "url": "https://imaging.nikon.com/imaging/lineup/mirrorless/z50_2/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "battery": {
+        "url": "https://imaging.nikon.com/imaging/lineup/mirrorless/z50_2/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "supportedBatteries": {
+        "url": "https://imaging.nikon.com/imaging/lineup/mirrorless/z50_2/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "media": {
+        "url": "https://imaging.nikon.com/imaging/lineup/mirrorless/z50_2/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "mediaSlots": {
+        "url": "https://imaging.nikon.com/imaging/lineup/mirrorless/z50_2/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "powerInput": {
+        "url": "https://imaging.nikon.com/imaging/lineup/mirrorless/z50_2/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "environment": {
+        "url": "https://imaging.nikon.com/imaging/lineup/mirrorless/z50_2/",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "ports": [
+      {
+        "id": "hdmi-out",
+        "dir": "out",
+        "domain": "video",
+        "connector": "HDMI D",
+        "protocol": "HDMI",
+        "formats": [],
+        "formatsComplete": false,
+        "source": "https://imaging.nikon.com/imaging/lineup/mirrorless/z50_2/",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "battery",
+        "dir": "in",
+        "domain": "power",
+        "connector": "EN-EL25a",
+        "protocol": "DC",
+        "minV": null,
+        "maxV": null,
+        "source": "https://imaging.nikon.com/imaging/lineup/mirrorless/z50_2/",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      },
+      {
+        "id": "lens",
+        "dir": "out",
+        "domain": "mechanical",
+        "connector": "Z",
+        "protocol": "Z",
+        "source": "https://imaging.nikon.com/imaging/lineup/mirrorless/z50_2/",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      }
+    ]
   },
   {
     "id": "nikon-z50",
@@ -6810,13 +8750,81 @@ const SetBuilderCatalog=(function catalogAPI(models){
     "id": "nikon-en-el15c",
     "type": "battery",
     "name": "Nikon EN-EL15c",
-    "source": "https://www.nikonusa.com/p/en-el15c-rechargeable-li-ion-battery/27213/overview",
+    "source": "https://onlinemanual.nikonimglib.com/z6III/en/specifications_384.html",
     "spec": {
-      "battery": "EN-EL15c"
+      "battery": "EN-EL15c",
+      "nominalV": 7,
+      "capacityMah": 2280,
+      "capacityWh": 15.96,
+      "massKg": 0.08,
+      "dimensionsMm": [
+        40,
+        56,
+        20.5
+      ],
+      "chargers": [
+        "MH-25a",
+        "EH-8P via compatible camera"
+      ],
+      "capacityCondition": "Wh calculated from rated 7.0 V × 2.28 Ah"
     },
-    "notes": "Частичный паспорт. Проверить совместимость точной ревизии и режима записи/питания.",
-    "checked": "2026-12-08",
-    "status": "partial"
+    "notes": "Расчётная энергия по номиналу, диапазон напряжения и допустимый ток не опубликованы в этой таблице.",
+    "checked": "2026-12-09",
+    "status": "partial",
+    "fieldSources": {
+      "battery": {
+        "url": "https://onlinemanual.nikonimglib.com/z6III/en/specifications_384.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "nominalV": {
+        "url": "https://onlinemanual.nikonimglib.com/z6III/en/specifications_384.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "capacityMah": {
+        "url": "https://onlinemanual.nikonimglib.com/z6III/en/specifications_384.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "capacityWh": {
+        "url": "https://onlinemanual.nikonimglib.com/z6III/en/specifications_384.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "massKg": {
+        "url": "https://onlinemanual.nikonimglib.com/z6III/en/specifications_384.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "dimensionsMm": {
+        "url": "https://onlinemanual.nikonimglib.com/z6III/en/specifications_384.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "chargers": {
+        "url": "https://onlinemanual.nikonimglib.com/z6III/en/specifications_384.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      },
+      "capacityCondition": {
+        "url": "https://onlinemanual.nikonimglib.com/z6III/en/specifications_384.html",
+        "kind": "manufacturer",
+        "date": "2026-12-09"
+      }
+    },
+    "ports": [
+      {
+        "id": "battery-out",
+        "dir": "out",
+        "domain": "power",
+        "connector": "EN-EL15c",
+        "protocol": "DC",
+        "source": "https://onlinemanual.nikonimglib.com/z6III/en/specifications_384.html",
+        "sourceKind": "manufacturer",
+        "checked": "2026-12-09"
+      }
+    ]
   },
   {
     "id": "sony-npf570",
