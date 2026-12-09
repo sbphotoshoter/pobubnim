@@ -31,6 +31,34 @@ const SetBuilderRental=(function createRental(C,W,A,L){
   validateCart(g);return g
  }
  function allocate(g,rowId,assembly,qty,id){const r=rows(g).find(x=>x.id===rowId),a=A.groups(g).find(x=>x.id===assembly);if(!r||!a||a.cls!==r.dept||!Number.isInteger(qty)||qty<1||qty>r.qty-used(g,r.id))throw Error("Недостаточно свободных единиц или выбран другой цех");if(!C.get(r.model)||r.type==="cable")throw Error("Выберите кабель на связи или уточните модель");if(g.devices.length+qty>300)throw Error("Лимит приборов в смене");const result=[];for(let i=0;i<qty;i++){const d=W.fromCatalog(r.model,id());d.assembly=a.id;d.cartId=r.id;g.devices.push(d);result.push(d.id)}return result}
+ // Batch planning uses existing reserved physical units; it never purchases or creates cables.
+ function allocationPlan(g,assembly,requests){
+  const target=A.groups(g).find(x=>x.id===assembly);
+  if(!target||!Array.isArray(requests)||!requests.length||requests.length>600)throw Error("Выберите сэтап и оборудование");
+  const seen=new Set(),items=[];let total=0;
+  for(const req of requests){
+   if(!req||typeof req.rowId!=="string"||seen.has(req.rowId)||!Number.isInteger(req.qty)||req.qty<1)throw Error("Некорректное количество или повтор позиции");
+   seen.add(req.rowId);
+   const r=rows(g).find(x=>x.id===req.rowId),m=r&&C.get(r.model);
+   if(!r||!m||r.dept!==target.cls||r.type!==m.type||!A.allowed(target.cls,m.type)||["cable","videoCable","audioCable","dcCable"].includes(m.type))throw Error("Позиция не подходит для назначения в этот сэтап");
+   const free=r.qty-used(g,r.id);
+   if(req.qty>free)throw Error("Недостаточно свободных единиц: "+r.name);
+   items.push({rowId:r.id,name:r.name,source:r.source,qty:req.qty,free});total+=req.qty;
+  }
+  if(g.devices.length+total>300)throw Error("Лимит приборов в смене");
+  return {assembly:target.id,name:target.name,items,total};
+ }
+ function allocateBatch(g,assembly,requests,id){
+  const plan=allocationPlan(g,assembly,requests);
+  // Stage every device before modifying the graph, including identifier collisions.
+  const devices=[],seen=new Set(g.devices.map(d=>d.id));
+  for(const item of plan.items){const r=rows(g).find(x=>x.id===item.rowId);for(let i=0;i<item.qty;i++){
+   const key=id();if(!validId(key)||seen.has(key))throw Error("Повтор идентификатора прибора");seen.add(key);
+   devices.push({...W.fromCatalog(r.model,key),assembly:plan.assembly,cartId:r.id});
+  }}
+  const candidate={...g,devices:[...g.devices,...devices]};L.validate(candidate);validateCart(candidate);
+  g.devices=candidate.devices;return devices.map(d=>d.id);
+ }
  function newShift(p,name,id){if(!name?.trim()||name.trim().length>120||shifts(p).length>=40)throw Error("Некорректное название или лимит смен");const next={id:id(),name:name.trim(),graph:W.blank()};p.shiftPlans??=[];p.shiftPlans.push(next);return switchShift(p,next.id)}
  function switchShift(p,id){if(active(p).id===id)return;const i=(p.shiftPlans||[]).findIndex(x=>x.id===id);if(i<0)throw Error("Смена не найдена");const next=p.shiftPlans[i];p.shiftPlans[i]={...active(p),graph:p.engineering||W.blank()};p.activeShift={id:next.id,name:next.name};p.engineering=next.graph;return p}
  function removeShift(p,id){
@@ -101,6 +129,6 @@ const SetBuilderRental=(function createRental(C,W,A,L){
   });
   const basket=rows(g);return {setups,interfaces:count(crossing),total:{...count(v.rows),devices:g.devices.length,issues:v.issueDetails.length,unallocated:basket.reduce((n,r)=>n+r.qty-used(g,r.id),0)}};
  }
- return {review,compareShifts,active,shifts,rows,used,validateCart,validateProject,add,reconcile,allocate,newShift,switchShift,removeShift,summary,sourceSummary,sources,proposals,profileAvailability};
+ return {allocationPlan,allocateBatch,review,compareShifts,active,shifts,rows,used,validateCart,validateProject,add,reconcile,allocate,newShift,switchShift,removeShift,summary,sourceSummary,sources,proposals,profileAvailability};
 })(typeof SetBuilderCatalog!=="undefined"?SetBuilderCatalog:require('./catalog.js'),typeof SetBuilderWorkbench!=="undefined"?SetBuilderWorkbench:require('./workbench.js'),typeof SetBuilderAssemblies!=="undefined"?SetBuilderAssemblies:require('./assemblies.js'),typeof SetBuilderPlanning!=="undefined"?SetBuilderPlanning:require('./planning.js'));
 if(typeof module!=="undefined")module.exports=SetBuilderRental;
