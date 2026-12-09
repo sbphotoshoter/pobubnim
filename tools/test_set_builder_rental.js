@@ -16,4 +16,17 @@ assert.equal(C.get("sony-fx2").spec.slotLayout[1],"SD UHS-I/II");
 assert.equal(C.get("nikon-zf").spec.slotLayout[1],"microSD UHS-I");
 assert.equal(W.fromCatalog("nikon-z8","a").ports.filter(x=>x.connector==="USB-C").length,2);
 assert.equal(W.fromCatalog("nikon-z6-ii","b").ports.find(x=>x.id==="hdmi-out").connector,"HDMI C");
-console.log("Rental shift, cart allocation, cable substitution and passport regressions passed");
+// Procurement split: same model, multiple rows and shifts, no cross-source mixing.
+const q=E.blank();J.reconcile(q.engineering,id);
+let own=J.add(q.engineering,"bmpcc6k-original","camera","own",2,id);
+let rent=J.add(q.engineering,"bmpcc6k-original","camera","rental",1,id);rent.rate=500;
+J.allocate(q.engineering,own.id,"camera-1",1,id);
+J.newShift(q,"Вторая",id);J.reconcile(q.engineering,id);
+let rent2=J.add(q.engineering,"bmpcc6k-original","camera","rental",3,id);rent2.rate=600;
+let other=J.add(q.engineering,"bmpcc6k-original","camera","other",1,id);
+const breakdown=J.sourceSummary(q);
+assert.deepEqual(breakdown.map(x=>[x.source,x.peak,x.unitShifts,x.assigned,x.cost,x.missing]),[["own",2,2,1,0,0],["rental",3,4,0,2300,0],["other",1,1,0,0,1]]);
+const q2=J.active(q).id;J.removeShift(q,q2);assert.equal(J.active(q).id,"shift-1");assert.equal(q.engineering.devices.length,1);assert.equal(J.shifts(q).length,1);J.validateProject(q);
+assert.throws(()=>J.removeShift(q,"shift-1"));assert.throws(()=>J.removeShift(q,"missing"));
+J.newShift(q,"Новая",id);const keep=J.active(q).id;J.removeShift(q,"shift-1");assert.equal(J.active(q).id,keep);J.validateProject(q);
+console.log("Rental shift, cart allocation, cable substitution, procurement split and passport regressions passed");

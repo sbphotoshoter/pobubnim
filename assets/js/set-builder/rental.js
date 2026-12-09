@@ -27,11 +27,19 @@ const SetBuilderRental=(function createRental(C,W,A,L){
   for(const d of g.devices)take(d,d.model,d.name,d.category,department(g,d));
   for(const l of g.links){const need=cableNeed(g,l);if(!need){delete l.cartId;continue}take(l,need.model,need.name,need.type,need.dept,need.generic)}
   g.cart=g.cart.filter(r=>!r.generatedCable||r.source!=="unassigned"||r.rate!==null||used(g,r.id)>0);
+  for(const r of g.cart)if(r.generatedCable&&r.source==="unassigned"&&r.rate===null)r.qty=used(g,r.id);
   validateCart(g);return g
  }
  function allocate(g,rowId,assembly,qty,id){const r=rows(g).find(x=>x.id===rowId),a=A.groups(g).find(x=>x.id===assembly);if(!r||!a||a.cls!==r.dept||!Number.isInteger(qty)||qty<1||qty>r.qty-used(g,r.id))throw Error("Недостаточно свободных единиц или выбран другой цех");if(!C.get(r.model)||r.type==="cable")throw Error("Выберите кабель на связи или уточните модель");if(g.devices.length+qty>300)throw Error("Лимит приборов в смене");const result=[];for(let i=0;i<qty;i++){const d=W.fromCatalog(r.model,id());d.assembly=a.id;d.cartId=r.id;g.devices.push(d);result.push(d.id)}return result}
  function newShift(p,name,id){if(!name?.trim()||name.trim().length>120||shifts(p).length>=40)throw Error("Некорректное название или лимит смен");const next={id:id(),name:name.trim(),graph:W.blank()};p.shiftPlans??=[];p.shiftPlans.push(next);return switchShift(p,next.id)}
  function switchShift(p,id){if(active(p).id===id)return;const i=(p.shiftPlans||[]).findIndex(x=>x.id===id);if(i<0)throw Error("Смена не найдена");const next=p.shiftPlans[i];p.shiftPlans[i]={...active(p),graph:p.engineering||W.blank()};p.activeShift={id:next.id,name:next.name};p.engineering=next.graph;return p}
+ function removeShift(p,id){
+  if(!shifts(p).some(s=>s.id===id))throw Error("Смена не найдена");
+  if(shifts(p).length<=1)throw Error("Нельзя удалить последнюю смену");
+  if(active(p).id===id)switchShift(p,p.shiftPlans[0].id);
+  p.shiftPlans=p.shiftPlans.filter(s=>s.id!==id);
+  return p;
+ }
  function proposals(g,assembly){
  const ds=g.devices.filter(d=>A.groupFor(g,d).id===assembly),unique=type=>{const a=ds.filter(d=>d.category===type);return a.length===1?a[0]:null},out=[];
  function pair(from,to,domain){if(!from||!to||g.links.some(l=>l.from===from.id&&l.to===to.id))return;const options=W.suggest(g,from.id,to.id).filter(c=>c.domain===domain);if(options.length!==1)return;const c=options[0];out.push({from:from.id,to:to.id,...c})}
@@ -46,6 +54,25 @@ const SetBuilderRental=(function createRental(C,W,A,L){
  for(const s of shifts(p)){const local=new Map(),entries=rows(s.graph);let cost=0,missing=0;for(const r of entries){const k=r.model||r.type+":"+r.name;const q=local.get(k)||{name:r.name,qty:0};q.qty+=r.qty;local.set(k,q);if(r.rate!==null)cost+=r.rate*r.qty;else if(r.source!=="own")missing++;}for(const [k,q] of local){const prev=total.get(k)||{name:q.name,peak:0,unitShifts:0};prev.peak=Math.max(prev.peak,q.qty);prev.unitShifts+=q.qty;total.set(k,prev)}knownCost+=cost;unknownRates+=missing;perShift.push({id:s.id,name:s.name,qty:entries.reduce((a,r)=>a+r.qty,0),assigned:entries.reduce((a,r)=>a+used(s.graph,r.id),0),cost,missing})}
  return {total:[...total.values()].sort((a,b)=>a.name.localeCompare(b.name)),perShift,knownCost,unknownRates}
  }
- return {active,shifts,rows,used,validateCart,validateProject,add,reconcile,allocate,newShift,switchShift,summary,sources,proposals,profileAvailability};
+ // Calculate each procurement source independently; per-source peaks need not occur in the same shift.
+ function sourceSummary(p){
+  const result=new Map();
+  for(const s of shifts(p)){
+   const local=new Map();
+   for(const r of rows(s.graph)){
+    const key=JSON.stringify([r.source,r.model||r.type+":"+r.name]);
+    const q=local.get(key)||{source:r.source,name:r.name,model:r.model,qty:0,assigned:0,cost:0,missing:0};
+    q.qty+=r.qty;q.assigned+=used(s.graph,r.id);
+    if(r.rate!==null)q.cost+=r.rate*r.qty;else if(r.source!=="own")q.missing++;
+    local.set(key,q);
+   }
+   for(const [key,q] of local){
+    const v=result.get(key)||{source:q.source,name:q.name,model:q.model,peak:0,unitShifts:0,assigned:0,cost:0,missing:0};
+    v.peak=Math.max(v.peak,q.qty);v.unitShifts+=q.qty;v.assigned+=q.assigned;v.cost+=q.cost;v.missing+=q.missing;result.set(key,v);
+   }
+  }
+  return [...result.values()].sort((a,b)=>sources.indexOf(a.source)-sources.indexOf(b.source)||a.name.localeCompare(b.name,"ru"));
+ }
+ return {active,shifts,rows,used,validateCart,validateProject,add,reconcile,allocate,newShift,switchShift,removeShift,summary,sourceSummary,sources,proposals,profileAvailability};
 })(typeof SetBuilderCatalog!=="undefined"?SetBuilderCatalog:require('./catalog.js'),typeof SetBuilderWorkbench!=="undefined"?SetBuilderWorkbench:require('./workbench.js'),typeof SetBuilderAssemblies!=="undefined"?SetBuilderAssemblies:require('./assemblies.js'),typeof SetBuilderPlanning!=="undefined"?SetBuilderPlanning:require('./planning.js'));
 if(typeof module!=="undefined")module.exports=SetBuilderRental;
