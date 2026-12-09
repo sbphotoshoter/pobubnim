@@ -38,6 +38,18 @@ await click('[data-action="catalog-add-assembly"][data-value="arri-alexa-mini-lf
 await click('[data-action="wb-add-optical-chain"][data-value="sigma-cine-35-t15-pl|arri-pl-lpl-k20016936"]');
 assert(await evalJS("JSON.parse(localStorage.getItem('pobubnim-set-builder-v1')).engineering.devices.some(d=>d.model==='arri-pl-lpl-k20016936')"));
 assert(await evalJS("document.body.innerText.includes('Круг изображения 43.3')"));
-for(const [width,height] of [[390,844],[844,390],[768,1024],[1440,900]]){await cdp("Emulation.setDeviceMetricsOverride",{width,height,deviceScaleFactor:1,mobile:width<768});await click('[data-tab="workbench"]');assert(await evalJS("document.documentElement.scrollWidth<=innerWidth+2"),"Horizontal overflow at "+width);await click('[data-tab="profile"]');assert(await evalJS("document.documentElement.scrollWidth<=innerWidth+2"),"Profile overflow at "+width);await click('[data-tab="catalog"]');assert(await evalJS("document.documentElement.scrollWidth<=innerWidth+2"),"Catalogue overflow at "+width);await click('[data-tab="standards"]');assert(await evalJS("document.documentElement.scrollWidth<=innerWidth+2"),"Standards overflow at "+width)}
+await click('[data-tab="rental"]');
+assert(await evalJS("document.body.innerText.includes('Комплектация смены')"));
+await click('[data-action="rent-new-shift"]');
+assert.equal(await evalJS("JSON.parse(localStorage.getItem('pobubnim-set-builder-v1')).engineering.devices.length"),0);
+await evalJS("(()=>{const x=document.querySelector('[data-scope=rental-view][data-key=query]');x.value='Pocket Cinema Camera 6K (2019)';x.dispatchEvent(new Event('change',{bubbles:true}));return true})()");
+await click('[data-action="rent-add"][data-value="bmpcc6k-original"]');
+await click('[data-action="rent-add"][data-value="bmpcc6k-original"]');
+assert.equal(await evalJS("JSON.parse(localStorage.getItem('pobubnim-set-builder-v1')).engineering.cart[0].qty"),2);
+await click('[data-action="rent-allocate"]');
+assert.equal(await evalJS("JSON.parse(localStorage.getItem('pobubnim-set-builder-v1')).engineering.devices.length"),1);
+await evalJS("(()=>{const x=document.querySelector('[data-scope=rental-view][data-key=shift]');x.value='shift-1';x.dispatchEvent(new Event('change',{bubbles:true}));return true})()");
+assert(await evalJS("JSON.parse(localStorage.getItem('pobubnim-set-builder-v1')).engineering.devices.some(d=>d.model==='arri-pl-lpl-k20016936')"));
+for(const [width,height] of [[390,844],[844,390],[768,1024],[1440,900]]){await cdp("Emulation.setDeviceMetricsOverride",{width,height,deviceScaleFactor:1,mobile:width<768});await click('[data-tab="workbench"]');assert(await evalJS("document.documentElement.scrollWidth<=innerWidth+2"),"Horizontal overflow at "+width);await click('[data-tab="profile"]');assert(await evalJS("document.documentElement.scrollWidth<=innerWidth+2"),"Profile overflow at "+width);await click('[data-tab="catalog"]');assert(await evalJS("document.documentElement.scrollWidth<=innerWidth+2"),"Catalogue overflow at "+width);await click('[data-tab="standards"]');assert(await evalJS("document.documentElement.scrollWidth<=innerWidth+2"),"Standards overflow at "+width);await click('[data-tab="rental"]');assert(await evalJS("document.documentElement.scrollWidth<=innerWidth+2"),"Rental overflow at "+width)}
 assert.deepEqual(errors,[]);ws.close();console.log("Chromium smoke passed");
 })().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>{browser.kill();try{fs.rmSync(dir,{recursive:true,force:true})}catch{}});
