@@ -50,4 +50,13 @@ assert.equal(review.setups.find(s=>s.id==="broadcast-1").crossing,1);
 assert.equal(review.setups.reduce((n,s)=>n+s.links,0)+review.interfaces.links,review.total.links);
 assert.equal(JSON.stringify(reviewGraph),snapshot);
 assert.equal(J.review(W.blank()).total.devices,0);
+// Batch allocation preserves row identity, source, rates and reserves. Failure is atomic.
+const batch=W.blank();J.reconcile(batch,id);
+const rcam=J.add(batch,"bmpcc6k-original","camera","own",2,id),rmon=J.add(batch,"atomos-ninja","camera","rental",2,id),rwire=J.add(batch,"smallrig-2956","camera","rental",1,id),rlight=J.add(batch,"aputure-storm-400x","light","rental",1,id);
+rmon.rate=700;const req=[{rowId:rcam.id,qty:1},{rowId:rmon.id,qty:2}];const beforeBatch=JSON.stringify(batch);
+assert.equal(J.allocationPlan(batch,"camera-1",req).total,3);assert.equal(JSON.stringify(batch),beforeBatch);
+for(const bad of [[...req,{rowId:rcam.id,qty:1}],[{rowId:rmon.id,qty:3}],[{rowId:rwire.id,qty:1}],[{rowId:rlight.id,qty:1}],[{rowId:rcam.id,qty:0}]]){assert.throws(()=>J.allocateBatch(batch,"camera-1",bad,id));assert.equal(JSON.stringify(batch),beforeBatch)}
+assert.throws(()=>J.allocateBatch(batch,"camera-1",req,()=> "collision"));assert.equal(JSON.stringify(batch),beforeBatch);
+const ids=J.allocateBatch(batch,"camera-1",req,id);assert.equal(ids.length,3);assert.equal(J.used(batch,rcam.id),1);assert.equal(J.used(batch,rmon.id),2);assert.equal(rmon.rate,700);assert.equal(batch.links.length,0);assert.equal(J.used(batch,rwire.id),0);assert.equal(batch.cart.length,4);
+J.reconcile(batch,id);J.validateCart(batch);assert.equal(J.used(batch,rcam.id),1);
 console.log("Rental shift, cart allocation, cable substitution, procurement split and passport regressions passed");

@@ -57,3 +57,6 @@ Adds a non-mutating shift comparison keyed by department, exact model/custom typ
 
 ## Alpha 0.15 candidate — active shift review and accessible schematic selection
 Read-only shift-wide review groups device remarks, internal links and unique cross-assembly links; avoids false readiness and does not treat spares as missing. Fixes cross-assembly readiness counts under domain filters. SVG device nodes support click/keyboard selection, open simple inspector and preserve canvas scroll during rerender. Tests cover no mutation, no cross-link double count and keyboard selection. CI pending. No new physical geometry or complete setup wizard.
+
+## Alpha 0.16 candidate — batch assembly from the rental basket
+A read-only allocation plan validates the target department, exact inventory rows, available quantities, duplicate requests, cable exclusions and device limit. An atomic batch stages physical instances, validates the combined graph and preserves sources, rates and unselected reserves. The rental wizard starts with zero selected quantities, previews the total, and opens the engineering graph after committing. No automatic cable or power connection. Added unit and Chromium regression cases. CI pending. This is a first guided allocation step, not a complete project wizard.
