@@ -34,3 +34,5 @@ details summary{cursor:pointer;min-height:44px;padding:12px 0}.graph{scrollbar-w
 
 /* Technical desk: schematic grid, category pictograms, explicit domain legend. */
 .engineering-canvas{background:#10100e;border:1px solid #393934;min-height:210px;max-height:540px;overflow:auto}.engineering-canvas svg{display:block;max-width:none}.wb-legend{display:flex;flex-wrap:wrap;gap:8px 14px;padding:10px 0;color:var(--muted);font-size:11px}.wb-legend span{display:inline-flex;align-items:center;gap:6px}.wb-legend i{width:9px;height:9px;border-radius:2px;display:inline-block}
+
+.readiness-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.readiness-grid>div{border:1px solid var(--line);border-radius:8px;padding:12px;min-width:0}.readiness-grid b{font-size:24px;display:block}.readiness-grid small{display:block;color:var(--muted);overflow-wrap:anywhere}@media(max-width:600px){.readiness-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}

@@ -3,6 +3,23 @@ const SetBuilderCatalog=(function catalogAPI(models){
  const S=typeof SetBuilderStandards!=="undefined"?SetBuilderStandards:require('./standards.js');
  const designs=[{"id":"sigma-cine-18-35-t2","source":"https://www.sigma-global.com/en/cine-lenses/high-speed-zoom/18_35_2/","spec":{"coverage":"Super 35","imageCircleMm":28.4,"focalRange":[18,35],"aperture":"T2","opticType":["zoom","spherical"]}},{"id":"sigma-cine-35-t15","source":"https://www.sigma-global.com/en/cine-lenses/ff-high-speed-prime/35_15/","spec":{"coverage":"Full Frame","imageCircleMm":43.3,"focalRange":[35,35],"aperture":"T1.5","opticType":["prime","spherical"]}},{"id":"arri-signature-prime-47","source":"https://www.arri.com/en/cine-lenses/signature-lenses/signature-primes-zooms/signature-primes/technical-data-signature-prime","spec":{"coverage":"Large Format","focalRange":[47,47],"aperture":"T1.8","opticType":["prime","spherical"]}},{"id":"arri-alexa-35-body","source":"https://www.arri.com/en/camera-systems/cameras/alexa-35","spec":{"coverage":"Super 35","activeAreaMm":[28,19.2],"coverageMode":"4.6K 3:2 Open Gate","sensorModes":[{"id":"open-gate","label":"4.6K 3:2 Open Gate","activeAreaMm":[28,19.2]}]}},{"id":"arri-alexa-mini-lf-body","source":"https://www.arri.com/en/camera-systems/cameras/alexa-mini-lf","spec":{"coverage":"Large Format","activeAreaMm":[36.7,25.54],"coverageMode":"LF Open Gate","sensorModes":[{"id":"open-gate","label":"LF Open Gate","activeAreaMm":[36.7,25.54]}]}}];
  const designMap=new Map(designs.map(d=>[d.id,d]));
+ // Direction-specific video standards, not recording resolutions. The two ATEM Mini Pro variants share these published HDMI tables.
+ const hdProgressive=["1080p23.98","1080p24","1080p25","1080p29.97","1080p30","1080p50","1080p59.94","1080p60"];
+ const hdInput=["720p50","720p59.94","720p60",...hdProgressive,"1080i50","1080i59.94","1080i60"];
+ for(const m of models.filter(x=>["blackmagic-atem-mini-pro","blackmagic-atem-mini-pro-iso"].includes(x.id))){
+  const source="https://www.blackmagicdesign.com/nl/products/atemmini/techspecs";
+  const evidence={url:source,kind:"manufacturer",date:"2026-12-09"};
+  m.spec={...m.spec,formats:[...hdInput],videoInputFormats:[...hdInput],videoOutputFormats:[...hdProgressive]};
+  m.fieldSources={...m.fieldSources,formats:evidence,videoInputFormats:evidence,videoOutputFormats:evidence};
+  const port=(id,dir,formats)=>({id,dir,domain:"video",connector:"HDMI A",protocol:"HDMI",formats:[...formats],formatsComplete:true,source,sourceKind:"manufacturer",checked:"2026-12-09"});
+  const previous=m.ports||[];
+  const primary=previous.filter(p=>p.domain==="video");
+  m.ports=primary.length?previous.map(p=>p.domain==="video"?{...p,...port(p.id,p.dir,p.dir==="in"?hdInput:hdProgressive)}:p):[...Array.from({length:4},(_,i)=>port("hdmi-in-"+(i+1),"in",hdInput)),port("hdmi-out","out",hdProgressive)];
+  // Old ISO fallback uses video-in/out IDs; preserve those for saved graph templates.
+  if(m.id.endsWith("-iso")&&!primary.length)m.ports=m.ports.map(p=>({...p,id:p.dir==="in"?p.id.replace("hdmi-in-","video-in-"):"video-out-1"}));
+  m.checked="2026-12-09";
+ }
+
  // Inherited optical/body data is stored once; actual mount configuration remains a separate instance/SKU.
  for(const m of models){if(m.designRef){const d=designMap.get(m.designRef);if(!d)throw Error("Unknown design");m.spec={...d.spec,...m.spec};m.fieldSources={...Object.fromEntries(Object.keys(d.spec).map(k=>[k,{url:d.source,kind:"manufacturer",date:"2026-12-09"}])),...m.fieldSources}}}
  const T=(function taxonomyAPI(){

@@ -73,6 +73,9 @@ const SetBuilderWorkbench=(function createWorkbench(C,R){
   const r=R.ports[model],k=known[model];
   const base=r?r.ports.map(p=>({...p,connector:p.connector==="BNC SDI"?"BNC":p.connector,domain:p.connector==="Mars II RF"?"radio":"video",protocol:p.connector==="Mars II RF"?"Mars II RF":p.connector.includes("HDMI")?"HDMI":"SDI"})):k?.ports||[];
   const ports=(m.ports?.length?m.ports:[...base,...(supplemental[model]||[])]).map(p=>({minV:null,maxV:null,maxA:null,polarity:"",...p,formats:p.formats||[],source:p.source||r?.source||k?.source||m.source,evidence:"partial"}));
+  // Original Pocket 6K manufacturer's archived specifications, not its 6K recording mode.
+  if(model==="bmpcc6k-original"){const p=ports.find(x=>x.id==="hdmi-out");if(p){p.formats=["1080p23.98","1080p24","1080p25","1080p29.97","1080p30","1080p50","1080p59.94","1080p60"];p.formatsComplete=true;p.source="https://www.ttimedical.com/wp-content/uploads/2019/11/blackmagic-pocket-cinema-camera-6k-techspecs.pdf";}}
+
   return {id,model,name:m.name,category:m.type,ports,watts:r?.watts??k?.watts??(m.fieldSources?.wattsMax?m.spec.wattsMax:null)??(m.fieldSources?.wattsTypicalUpper?m.spec.wattsTypicalUpper:null),capacity:m.spec.capacityWh??null,maxWatts:m.fieldSources?.maxWatts?m.spec.maxWatts:null,notes:m.ports?.length?m.notes:"",source:r?.source||k?.source||m.source,group:"1"};
  }
  function custom(id,name,category="custom"){return {id,model:"",name,category,ports:[],watts:null,capacity:null,maxWatts:null,notes:"",source:"",group:"1"}}
@@ -113,8 +116,13 @@ const SetBuilderWorkbench=(function createWorkbench(C,R){
    }
    if(l.cableModel){const m=C.get(l.cableModel);if(!m||!C.cablesFor(a,b).some(x=>x.id===m.id)||l.cable!==m.name)unknown.push("Выбранный кабель не совпадает с текущей записью каталога; перепроверить модель");}
    if(a.domain==="video"){
-    if(!l.format||!a.formats.length||!b.formats.length)unknown.push("Не подтверждён формат сигнала обоих портов");
-    else if(!a.formats.includes(l.format)||!b.formats.includes(l.format)){if((!a.formats.includes(l.format)&&a.formatsComplete===false)||(!b.formats.includes(l.format)&&b.formatsComplete===false))unknown.push("Формат не входит в подтверждённое подмножество; сверить полную таблицу");else conflicts.push("Выбранный формат отсутствует в паспорте");}
+    if(!l.format)unknown.push("Не выбран формат сигнала");
+    else if([a,b].some(p=>p.formatsComplete===true&&!p.formats.includes(l.format)))conflicts.push("Выбранный формат не поддерживается портом с полной таблицей форматов");
+    else if(!a.formats.length||!b.formats.length)unknown.push("Не подтверждён формат сигнала обоих портов");
+    else {
+     const excluded=[a,b].filter(p=>!p.formats.includes(l.format));
+     if(excluded.length)unknown.push("Формат не входит в подтверждённое подмножество; сверить полную таблицу");
+    }
    }
    if(a.domain==="power"){
     if(![a.minV,a.maxV,b.minV,b.maxV,a.maxA,b.maxA,l.cableA].every(Number.isFinite)||!a.polarity||!b.polarity)unknown.push("Не хватает напряжения по диапазону, тока или полярности");
