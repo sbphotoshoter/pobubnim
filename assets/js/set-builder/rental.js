@@ -3,6 +3,28 @@ const SetBuilderRental=(function createRental(C,W,A,L){
  const copy=x=>JSON.parse(JSON.stringify(x)),validId=x=>typeof x==="string"&&/^[a-zA-Z0-9-]{1,100}$/.test(x),sources=["own","rental","other","unassigned"];
  const active=p=>p.activeShift||{id:"shift-1",name:"Смена 1"};
  const shifts=p=>[{...active(p),graph:p.engineering||W.blank()},...(p.shiftPlans||[])];
+ // Project-local civil minutes. All intervals use the same wall clock, not the device timezone.
+ function minute(v){
+  if(typeof v!=="string"||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(v))throw Error("Укажите дату и время начала и окончания");
+  const ms=Date.parse(v+":00Z");if(!Number.isFinite(ms)||new Date(ms).toISOString().slice(0,16)!==v)throw Error("Некорректная дата или время");return ms/60000;
+ }
+ function interval(s){if(s.schedule===undefined)return null;if(!s.schedule||typeof s.schedule!=="object"||Array.isArray(s.schedule))throw Error("Некорректное расписание смены");const start=minute(s.schedule.start),end=minute(s.schedule.end);if(end<=start)throw Error("Окончание должно быть позже начала");return {start,end}}
+ function setSchedule(p,shiftId,start,end){
+  const s=shifts(p).find(x=>x.id===shiftId);if(!s)throw Error("Смена не найдена");const {graph,...meta}=s;
+  if(start===""&&end==="")delete meta.schedule;else{meta.schedule={start,end};interval(meta)}
+  if(shiftId===active(p).id)p.activeShift=meta;else p.shiftPlans=p.shiftPlans.map(x=>x.id===shiftId?{...meta,graph}:x);return p;
+ }
+ function scheduleReview(p){
+  const all=shifts(p),dated=all.filter(s=>interval(s)).sort((a,b)=>a.schedule.start.localeCompare(b.schedule.start)||a.id.localeCompare(b.id)),overlaps=[];
+  for(let i=0;i<dated.length;i++)for(let k=i+1;k<dated.length;k++){const x=dated[i],y=dated[k];if(x.schedule.start<y.schedule.end&&y.schedule.start<x.schedule.end)overlaps.push({names:[x.name,y.name],start:x.schedule.start>y.schedule.start?x.schedule.start:y.schedule.start,end:x.schedule.end<y.schedule.end?x.schedule.end:y.schedule.end})}
+  return {dated:dated.length,undated:all.length-dated.length,overlaps};
+ }
+ function demandBounds(reservations){
+  const events=new Map();let unknownMax=0,unknownTotal=0,undated=0;
+  for(const {shift,qty} of reservations){const span=interval(shift);if(!span){unknownMax=Math.max(unknownMax,qty);unknownTotal+=qty;undated++;continue}events.set(span.start,(events.get(span.start)||0)+qty);events.set(span.end,(events.get(span.end)||0)-qty)}
+  let current=0,scheduledPeak=0;for(const [,delta] of [...events].sort((a,b)=>a[0]-b[0])){current+=delta;scheduledPeak=Math.max(scheduledPeak,current)}
+  return {peak:Math.max(scheduledPeak,unknownMax),peakUpper:scheduledPeak+unknownTotal,scheduledPeak,undated};
+ }
  const department=(g,d)=>A.groupFor(g,d).cls;
  function cableNeed(g,l){const d=g.devices.find(x=>x.id===l.from),port=d?.ports.find(p=>p.id===l.out);if(!port||["mechanical","radio"].includes(port.domain))return null;const m=C.get(l.cableModel);return m?{model:m.id,name:m.name,type:m.type,dept:department(g,d),generic:false}:{model:"",name:(l.cable||"Кабель: "+(port.connector||"разъём уточнить")+" → "+(g.devices.find(x=>x.id===l.to)?.ports.find(p=>p.id===l.in)?.connector||"разъём уточнить")).slice(0,250),type:"cable",dept:department(g,d),generic:true}}
  const rows=g=>g.cart||[];
@@ -15,7 +37,7 @@ const SetBuilderRental=(function createRental(C,W,A,L){
   for(const l of g.links)if(l.cartId!==undefined){const r=g.cart.find(r=>r.id===l.cartId),need=cableNeed(g,l);if(!r||!need||r.model!==need.model||r.type!==need.type||r.dept!==need.dept||need.generic&&r.name!==need.name)throw Error("Назначение кабеля не соответствует корзине")}
   return g
  }
- function validateProject(p){if(p.activeShift!==undefined&&(!validId(p.activeShift.id)||typeof p.activeShift.name!=="string"||!p.activeShift.name.trim()||p.activeShift.name.length>120))throw Error("Некорректная смена");if(p.shiftPlans!==undefined&&(!Array.isArray(p.shiftPlans)||p.shiftPlans.length>39))throw Error("Некорректный список смен");const ids=new Set();for(const s of shifts(p)){if(!validId(s.id)||ids.has(s.id)||typeof s.name!=="string"||!s.name.trim()||s.name.length>120)throw Error("Некорректная смена");ids.add(s.id);L.validate(s.graph);validateCart(s.graph)}return p}
+ function validateProject(p){if(p.activeShift!==undefined&&(!validId(p.activeShift.id)||typeof p.activeShift.name!=="string"||!p.activeShift.name.trim()||p.activeShift.name.length>120))throw Error("Некорректная смена");if(p.shiftPlans!==undefined&&(!Array.isArray(p.shiftPlans)||p.shiftPlans.length>39))throw Error("Некорректный список смен");const ids=new Set();for(const s of shifts(p)){if(!validId(s.id)||ids.has(s.id)||typeof s.name!=="string"||!s.name.trim()||s.name.length>120)throw Error("Некорректная смена");ids.add(s.id);interval(s);L.validate(s.graph);validateCart(s.graph)}return p}
  function add(g,model,dept,source,qty,id){const m=C.get(model);if(!m||!Object.hasOwn(A.classes,dept)||!A.allowed(dept,m.type)||!sources.includes(source)||!Number.isInteger(qty)||qty<1||qty>1000)throw Error("Выберите допустимую модель, цех и количество");g.cart??=[];let r=g.cart.find(x=>x.model===m.id&&x.dept===dept&&x.source===source&&x.rate===null);if(r){if(r.qty+qty>1000)throw Error("Слишком большое количество");r.qty+=qty}else{r={id:id(),model:m.id,name:m.name,type:m.type,dept,source,qty,rate:null};g.cart.push(r)}return r}
  function reconcile(g,id){
   A.migrate(g);g.cart??=[];
@@ -60,7 +82,7 @@ const SetBuilderRental=(function createRental(C,W,A,L){
   g.devices=candidate.devices;return devices.map(d=>d.id);
  }
  function newShift(p,name,id){if(!name?.trim()||name.trim().length>120||shifts(p).length>=40)throw Error("Некорректное название или лимит смен");const next={id:id(),name:name.trim(),graph:W.blank()};p.shiftPlans??=[];p.shiftPlans.push(next);return switchShift(p,next.id)}
- function switchShift(p,id){if(active(p).id===id)return;const i=(p.shiftPlans||[]).findIndex(x=>x.id===id);if(i<0)throw Error("Смена не найдена");const next=p.shiftPlans[i];p.shiftPlans[i]={...active(p),graph:p.engineering||W.blank()};p.activeShift={id:next.id,name:next.name};p.engineering=next.graph;return p}
+ function switchShift(p,id){if(active(p).id===id)return;const i=(p.shiftPlans||[]).findIndex(x=>x.id===id);if(i<0)throw Error("Смена не найдена");const next=p.shiftPlans[i];p.shiftPlans[i]={...active(p),graph:p.engineering||W.blank()};const {graph,...meta}=next;p.activeShift=meta;p.engineering=graph;return p}
  function removeShift(p,id){
   if(!shifts(p).some(s=>s.id===id))throw Error("Смена не найдена");
   if(shifts(p).length<=1)throw Error("Нельзя удалить последнюю смену");
@@ -77,30 +99,24 @@ const SetBuilderRental=(function createRental(C,W,A,L){
  pair(unique("lamp"),unique("modifier"),"mechanical");pair(unique("mic"),unique("recorder"),"audio");
  return out
  }
- function profileAvailability(p,profile){const result=[];for(const s of shifts(p)){const demand=new Map();for(const r of rows(s.graph).filter(x=>x.source==="own")){const key=r.model||r.name;const q=demand.get(key)||{name:r.name,type:r.type,qty:0};q.qty+=r.qty;demand.set(key,q)}for(const [key,q] of demand){const qty=profile.gear.filter(x=>x.source==="own"&&x.type===q.type&&(x.model===q.name||x.model===key)).reduce((a,x)=>a+x.qty,0);if(q.qty>qty)result.push({shift:s.name,name:q.name,need:q.qty,stock:qty})}}return result}
- function summary(p){const total=new Map(),perShift=[];let knownCost=0,unknownRates=0;
- for(const s of shifts(p)){const local=new Map(),entries=rows(s.graph);let cost=0,missing=0;for(const r of entries){const k=r.model||r.type+":"+r.name;const q=local.get(k)||{name:r.name,qty:0};q.qty+=r.qty;local.set(k,q);if(r.rate!==null)cost+=r.rate*r.qty;else if(r.source!=="own")missing++;}for(const [k,q] of local){const prev=total.get(k)||{name:q.name,peak:0,unitShifts:0};prev.peak=Math.max(prev.peak,q.qty);prev.unitShifts+=q.qty;total.set(k,prev)}knownCost+=cost;unknownRates+=missing;perShift.push({id:s.id,name:s.name,qty:entries.reduce((a,r)=>a+r.qty,0),assigned:entries.reduce((a,r)=>a+used(s.graph,r.id),0),cost,missing})}
- return {total:[...total.values()].sort((a,b)=>a.name.localeCompare(b.name)),perShift,knownCost,unknownRates}
- }
- // Calculate each procurement source independently; per-source peaks need not occur in the same shift.
- function sourceSummary(p){
-  const result=new Map();
-  for(const s of shifts(p)){
-   const local=new Map();
-   for(const r of rows(s.graph)){
-    const key=JSON.stringify([r.source,r.model||r.type+":"+r.name]);
-    const q=local.get(key)||{source:r.source,name:r.name,model:r.model,qty:0,assigned:0,cost:0,missing:0};
-    q.qty+=r.qty;q.assigned+=used(s.graph,r.id);
-    if(r.rate!==null)q.cost+=r.rate*r.qty;else if(r.source!=="own")q.missing++;
-    local.set(key,q);
-   }
-   for(const [key,q] of local){
-    const v=result.get(key)||{source:q.source,name:q.name,model:q.model,peak:0,unitShifts:0,assigned:0,cost:0,missing:0};
-    v.peak=Math.max(v.peak,q.qty);v.unitShifts+=q.qty;v.assigned+=q.assigned;v.cost+=q.cost;v.missing+=q.missing;result.set(key,v);
-   }
+ // Shared aggregation for procurement and project manifests.
+ function aggregate(p,bySource){
+  const totals=new Map();for(const shift of shifts(p)){const local=new Map();
+   for(const r of rows(shift.graph)){const key=JSON.stringify([...(bySource?[r.source]:[]),r.model||"",r.model?"":r.type,r.model?"":r.name]);
+    const q=local.get(key)||{name:r.name,model:r.model,type:r.type,source:r.source,qty:0,assigned:0,cost:0,missing:0};
+    q.qty+=r.qty;q.assigned+=used(shift.graph,r.id);if(r.rate!==null)q.cost+=r.rate*r.qty;else if(r.source!=="own")q.missing++;local.set(key,q);}
+   for(const [key,q] of local){const v=totals.get(key)||{name:q.name,model:q.model,type:q.type,...(bySource?{source:q.source}:{}),unitShifts:0,assigned:0,cost:0,missing:0,reservations:[]};
+    v.unitShifts+=q.qty;v.assigned+=q.assigned;v.cost+=q.cost;v.missing+=q.missing;v.reservations.push({shift,qty:q.qty});totals.set(key,v)}
   }
-  return [...result.values()].sort((a,b)=>sources.indexOf(a.source)-sources.indexOf(b.source)||a.name.localeCompare(b.name,"ru"));
+  return [...totals.values()].map(({reservations,...v})=>({...v,...demandBounds(reservations)})).sort((a,b)=>(bySource?sources.indexOf(a.source)-sources.indexOf(b.source):0)||a.name.localeCompare(b.name,"ru"));
  }
+ function profileAvailability(p,profile){const result=[];for(const r of aggregate(p,true).filter(x=>x.source==="own")){
+  const stock=profile.gear.filter(x=>x.source==="own"&&x.type===r.type&&(x.model===r.name||!!r.model&&x.model===r.model)).reduce((a,x)=>a+x.qty,0);
+  if(r.peakUpper>stock)result.push({shift:r.undated?"Расписание неполное":"По расписанию",name:r.name,need:r.peak,upper:r.peakUpper,stock,certain:r.peak>stock})
+ }return result}
+ function summary(p){const perShift=shifts(p).map(s=>{const entries=rows(s.graph);let cost=0,missing=0;for(const r of entries){if(r.rate!==null)cost+=r.rate*r.qty;else if(r.source!=="own")missing++}return {id:s.id,name:s.name,qty:entries.reduce((a,r)=>a+r.qty,0),assigned:entries.reduce((a,r)=>a+used(s.graph,r.id),0),cost,missing}});
+ return {total:aggregate(p,false),perShift,knownCost:perShift.reduce((n,s)=>n+s.cost,0),unknownRates:perShift.reduce((n,s)=>n+s.missing,0)}}
+ function sourceSummary(p){return aggregate(p,true)}
  // Compare planned quantities, allocation and rates by department, exact model (or custom name), and source.
  function compareShifts(p,fromId,toId){
   const all=shifts(p),from=all.find(s=>s.id===fromId),to=all.find(s=>s.id===toId);
@@ -129,6 +145,6 @@ const SetBuilderRental=(function createRental(C,W,A,L){
   });
   const basket=rows(g);return {setups,interfaces:count(crossing),total:{...count(v.rows),devices:g.devices.length,issues:v.issueDetails.length,unallocated:basket.reduce((n,r)=>n+r.qty-used(g,r.id),0)}};
  }
- return {allocationPlan,allocateBatch,review,compareShifts,active,shifts,rows,used,validateCart,validateProject,add,reconcile,allocate,newShift,switchShift,removeShift,summary,sourceSummary,sources,proposals,profileAvailability};
+ return {setSchedule,scheduleReview,allocationPlan,allocateBatch,review,compareShifts,active,shifts,rows,used,validateCart,validateProject,add,reconcile,allocate,newShift,switchShift,removeShift,summary,sourceSummary,sources,proposals,profileAvailability};
 })(typeof SetBuilderCatalog!=="undefined"?SetBuilderCatalog:require('./catalog.js'),typeof SetBuilderWorkbench!=="undefined"?SetBuilderWorkbench:require('./workbench.js'),typeof SetBuilderAssemblies!=="undefined"?SetBuilderAssemblies:require('./assemblies.js'),typeof SetBuilderPlanning!=="undefined"?SetBuilderPlanning:require('./planning.js'));
 if(typeof module!=="undefined")module.exports=SetBuilderRental;

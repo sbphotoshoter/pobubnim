@@ -59,4 +59,28 @@ for(const bad of [[...req,{rowId:rcam.id,qty:1}],[{rowId:rmon.id,qty:3}],[{rowId
 assert.throws(()=>J.allocateBatch(batch,"camera-1",req,()=> "collision"));assert.equal(JSON.stringify(batch),beforeBatch);
 const ids=J.allocateBatch(batch,"camera-1",req,id);assert.equal(ids.length,3);assert.equal(J.used(batch,rcam.id),1);assert.equal(J.used(batch,rmon.id),2);assert.equal(rmon.rate,700);assert.equal(batch.links.length,0);assert.equal(J.used(batch,rwire.id),0);assert.equal(batch.cart.length,4);
 J.reconcile(batch,id);J.validateCart(batch);assert.equal(J.used(batch,rcam.id),1);
+// Scheduling: half-open intervals, overnight, source separation, uncertain demand, roundtrip.
+const cal=E.blank();J.reconcile(cal.engineering,id);
+const modelCal="bmpcc6k-original",s1=J.active(cal).id;
+J.add(cal.engineering,modelCal,"camera","own",2,id);
+J.setSchedule(cal,s1,"2026-12-10T20:00","2026-12-11T04:00");
+J.newShift(cal,"B",id);J.reconcile(cal.engineering,id);const s2=J.active(cal).id;
+J.add(cal.engineering,modelCal,"camera","own",3,id);J.add(cal.engineering,modelCal,"camera","rental",1,id);
+J.setSchedule(cal,s2,"2026-12-11T02:00","2026-12-11T09:00");
+assert.equal(J.summary(cal).total[0].peak,6);assert.equal(J.summary(cal).total[0].peakUpper,6);
+assert.equal(J.sourceSummary(cal).find(x=>x.source==="own").peak,5);assert.equal(J.scheduleReview(cal).overlaps.length,1);
+const calProfile={gear:[{source:"own",type:"camera",model:modelCal,qty:4}]};
+assert.equal(J.profileAvailability(cal,calProfile)[0].certain,true);
+J.switchShift(cal,s1);assert.equal(J.active(cal).schedule.start,"2026-12-10T20:00");
+J.switchShift(cal,s2);assert.equal(J.active(cal).schedule.end,"2026-12-11T09:00");
+J.setSchedule(cal,s2,"2026-12-11T04:00","2026-12-11T09:00");
+assert.equal(J.scheduleReview(cal).overlaps.length,0);assert.equal(J.summary(cal).total[0].peak,4);
+assert.deepEqual(J.profileAvailability(cal,calProfile),[]);
+J.setSchedule(cal,s2,"","");
+const unknown=J.summary(cal).total[0];assert.equal(unknown.peak,4);assert.equal(unknown.peakUpper,6);assert.equal(unknown.undated,1);
+assert.equal(J.profileAvailability(cal,calProfile)[0].certain,false);
+const savedCal=JSON.stringify(cal);
+for(const times of [["2026-02-30T12:00","2026-03-01T13:00"],["2026-12-11T12:00",""],["2026-12-11T12:00","2026-12-11T12:00"]]){assert.throws(()=>J.setSchedule(cal,s2,...times));assert.equal(JSON.stringify(cal),savedCal)}
+J.validateProject(JSON.parse(savedCal));J.newShift(cal,"Copy without dates",id);assert.equal(J.active(cal).schedule,undefined);
+const badCal=JSON.parse(savedCal);badCal.activeShift.schedule={start:"2026-12-11T12:00",end:"2026-12-11T11:00"};assert.throws(()=>J.validateProject(badCal));
 console.log("Rental shift, cart allocation, cable substitution, procurement split and passport regressions passed");

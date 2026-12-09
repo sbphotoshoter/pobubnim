@@ -48,7 +48,14 @@ await click('[data-tab="rental"]');
 assert(await evalJS("document.body.innerText.includes('Комплектация смены')"));
 assert(await evalJS("document.body.innerText.includes('Обзор готовности смены')"));
 await click('[data-action="workspace-mode"][data-value="pro"]');assert.equal(await evalJS("localStorage.getItem('pobubnim-set-builder-mode')"),"pro");await click('[data-action="workspace-mode"][data-value="simple"]');assert.equal(await evalJS("localStorage.getItem('pobubnim-set-builder-mode')"),"simple");
-await click('[data-action="rent-new-shift"]');assert(await evalJS("document.body.innerText.includes('Сравнить смены')"));await click('[data-action="compare-toggle"]');
+await evalJS("(()=>{document.querySelector('[data-schedule=start]').value='2026-12-10T08:00';document.querySelector('[data-schedule=end]').value='2026-12-10T18:00';return true})()");
+await click('[data-action="rent-schedule-save"]');
+assert.equal(await evalJS("JSON.parse(localStorage.getItem('pobubnim-set-builder-v1')).activeShift.schedule.start"),"2026-12-10T08:00");
+await click('[data-action="rent-new-shift"]');assert(await evalJS("document.body.innerText.includes('Сравнить смены')"));
+assert(await evalJS("!JSON.parse(localStorage.getItem('pobubnim-set-builder-v1')).activeShift.schedule"));
+await evalJS("(()=>{document.querySelector('[data-schedule=start]').value='2026-12-10T10:00';document.querySelector('[data-schedule=end]').value='2026-12-10T20:00';return true})()");
+await click('[data-action="rent-schedule-save"]');
+assert(await evalJS("document.body.innerText.includes('пересечений пар смен: 1')"));await click('[data-action="compare-toggle"]');
 assert.equal(await evalJS("JSON.parse(localStorage.getItem('pobubnim-set-builder-v1')).engineering.devices.length"),0);
 await evalJS("(()=>{const x=document.querySelector('[data-scope=rental-view][data-key=query]');x.value='Pocket Cinema Camera 6K (2019)';x.dispatchEvent(new Event('change',{bubbles:true}));return true})()");
 await click('[data-action="rent-add"][data-value="bmpcc6k-original"]');
@@ -66,6 +73,7 @@ assert(await evalJS("document.querySelector('[data-tab=workbench]').getAttribute
 await click('[data-tab="rental"]');
 await evalJS("(()=>{const x=document.querySelector('[data-scope=rental-view][data-key=shift]');x.value='shift-1';x.dispatchEvent(new Event('change',{bubbles:true}));return true})()");
 assert(await evalJS("JSON.parse(localStorage.getItem('pobubnim-set-builder-v1')).engineering.devices.some(d=>d.model==='arri-pl-lpl-k20016936')"));
+assert.equal(await evalJS("document.querySelector('[data-schedule=start]').value"),"2026-12-10T08:00");
 for(const [width,height] of [[390,844],[844,390],[768,1024],[1440,900]]){await cdp("Emulation.setDeviceMetricsOverride",{width,height,deviceScaleFactor:1,mobile:width<768});await click('[data-tab="workbench"]');assert(await evalJS("document.documentElement.scrollWidth<=innerWidth+2"),"Horizontal overflow at "+width);await click('[data-tab="profile"]');assert(await evalJS("document.documentElement.scrollWidth<=innerWidth+2"),"Profile overflow at "+width);await click('[data-tab="catalog"]');assert(await evalJS("document.documentElement.scrollWidth<=innerWidth+2"),"Catalogue overflow at "+width);await click('[data-tab="standards"]');assert(await evalJS("document.documentElement.scrollWidth<=innerWidth+2"),"Standards overflow at "+width);await click('[data-tab="rental"]');assert(await evalJS("document.documentElement.scrollWidth<=innerWidth+2"),"Rental overflow at "+width)}
 assert.deepEqual(errors,[]);ws.close();console.log("Chromium smoke passed");
 })().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>{browser.kill();try{fs.rmSync(dir,{recursive:true,force:true})}catch{}});
