@@ -45,4 +45,18 @@ v.links[0].format="2160p25";ninja.ports.find(p=>p.id==="hdmi-in").formats=[];
 assert.equal(W.check(v).rows[0].status,"conflict");
 v.links=[wire("b","n","hdmi-out","sw","hdmi-in-1")];v.links[0].format="2160p25";
 assert.equal(W.check(v).rows[0].status,"conflict");
+// Directed transit, source-specific HDMI tables, upstream conflict, ambiguous and missing inputs.
+const sg=W.blank();sg.devices=["bmpcc6k-original","atomos-ninja","mars400s-ii-tx","mars400s-ii-rx","atomos-ninja"].map((m,i)=>W.fromCatalog(m,"s"+i));
+sg.links=[wire("sa","s0","hdmi-out","s1","hdmi-in"),wire("sb","s1","hdmi-out","s2","hdmi-in"),W.link("sc","s2","rf-out","s3","rf-in"),wire("sd","s3","hdmi-out","s4","hdmi-in")];
+const snapshot=JSON.stringify(sg),trace=()=>W.signalPaths(sg).find(x=>x.id==="sd");
+assert.deepEqual(trace().devices,["s0","s1","s2","s3","s4"]);assert.equal(trace().status,"unknown");assert.equal(trace().format,"1080p25");assert.equal(JSON.stringify(sg),snapshot);
+assert(sg.devices[2].ports.find(p=>p.id==="hdmi-in").formats.includes("1080p59.94"));
+assert(!sg.devices[3].ports.find(p=>p.id==="hdmi-out").formats.includes("1080p59.94"));
+assert(sg.devices[3].ports.find(p=>p.id==="hdmi-out").formatsComplete);
+sg.links[0].format="2160p25";assert.equal(trace().status,"conflict");sg.links[0].format="1080p25";
+sg.links[3].format="1080p59.94";assert.equal(trace().status,"conflict");sg.links[3].format="1080p25";
+sg.links[1].format="1080p50";assert(trace().reasons.some(x=>x.includes("Формат меняется")));sg.links[1].format="1080p25";
+sg.devices[1].ports.find(p=>p.id==="hdmi-in").evidence="user";assert(!trace().devices.includes("s0"));sg.devices[1].ports.find(p=>p.id==="hdmi-in").evidence="partial";
+sg.links.shift();assert(trace().reasons.some(x=>x.includes("Нет подтверждённого входного сигнала")));
+const amb=W.blank();amb.devices=[W.fromCatalog("bmpcc6k-original","a"),W.custom("b","SDI source","camera"),W.fromCatalog("mars400s-ii-tx","tx"),W.fromCatalog("mars400s-ii-rx","rx")];amb.devices[1].ports=[W.port("sdi","out","video","BNC","SDI")];amb.links=[wire("ha","a","hdmi-out","tx","hdmi-in"),{...W.link("si","b","sdi","tx","sdi-in"),endA:"BNC",endB:"BNC",cable:"SDI",cableProtocol:"SDI",format:"1080p25"},W.link("rf","tx","rf-out","rx","rf-in")];assert(W.signalPaths(amb).find(x=>x.id==="rf").reasons.some(x=>x.includes("Несколько возможных входов")));
 console.log("Workbench regression passed");

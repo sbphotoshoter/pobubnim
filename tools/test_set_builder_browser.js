@@ -28,6 +28,8 @@ await evalJS("(()=>{const x=document.querySelector('[data-scope=catalog][data-ke
 await click('[data-action="catalog-add-assembly"][data-value="amaran-200x-s"]');
 assert(await evalJS("JSON.parse(localStorage.getItem('pobubnim-set-builder-v1')).engineering.devices.some(x=>x.model==='amaran-200x-s')"));
 await click('[data-action="wb-starter"][data-value="camera-wireless"]');
+assert(await evalJS("document.body.innerText.includes('Прохождение видеосигнала')"));
+assert(await evalJS("document.querySelectorAll('.signal-paths article').length>=2"));
 const nodeSelector=".engineering-canvas .wb-node[data-action=wb-select]";
 assert(await evalJS("document.querySelectorAll("+JSON.stringify(nodeSelector)+").length>0"));
 await evalJS("(()=>{const n=document.querySelectorAll('.engineering-canvas .wb-node')[1];n.focus();n.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));return true})()");
