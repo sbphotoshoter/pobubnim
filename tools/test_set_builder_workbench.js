@@ -22,4 +22,16 @@ bat.ports[0].maxV=22;assert.equal(W.check(g).rows.at(-1).status,"conflict");
 W.removeDevice(g,"d0");assert(!g.links.some(x=>x.from==="d0"||x.to==="d0"));
 assert(C.models.filter(x=>x.status==="indexed").every(x=>!Object.keys(x.spec).length));
 assert.equal(W.fromCatalog("blackmagic-atem-mini-pro","test").ports.length,5);
+// Complete output and input tables are distinct; partial knowledge is not an exclusion.
+const atem=W.fromCatalog("blackmagic-atem-mini-pro","sw"),cam=W.fromCatalog("bmpcc6k-original","cam"),ninja=W.fromCatalog("atomos-ninja","n");
+assert(atem.ports.find(p=>p.dir==="in").formats.includes("720p50"));
+assert(!atem.ports.find(p=>p.dir==="out").formats.includes("720p50"));
+assert(atem.ports.every(p=>p.formatsComplete===true));
+const v=W.blank();v.devices=[cam,ninja,atem];
+v.links=[wire("f","cam","hdmi-out","n","hdmi-in")];v.links[0].format="1080p29.97";
+assert.equal(W.check(v).rows[0].status,"unknown");
+v.links[0].format="2160p25";ninja.ports.find(p=>p.id==="hdmi-in").formats=[];
+assert.equal(W.check(v).rows[0].status,"conflict");
+v.links=[wire("b","n","hdmi-out","sw","hdmi-in-1")];v.links[0].format="2160p25";
+assert.equal(W.check(v).rows[0].status,"conflict");
 console.log("Workbench regression passed");
