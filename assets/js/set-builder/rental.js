@@ -30,10 +30,20 @@ const SetBuilderRental=(function createRental(C,W,A,L){
  function allocate(g,rowId,assembly,qty,id){const r=rows(g).find(x=>x.id===rowId),a=A.groups(g).find(x=>x.id===assembly);if(!r||!a||a.cls!==r.dept||!Number.isInteger(qty)||qty<1||qty>r.qty-used(g,r.id))throw Error("Недостаточно свободных единиц или выбран другой цех");if(!C.get(r.model))throw Error("Модель отсутствует в каталоге");if(g.devices.length+qty>300)throw Error("Лимит приборов в смене");const result=[];for(let i=0;i<qty;i++){const d=W.fromCatalog(r.model,id());d.assembly=a.id;d.cartId=r.id;g.devices.push(d);result.push(d.id)}return result}
  function newShift(p,name,id){if(!name?.trim()||name.trim().length>120||shifts(p).length>=40)throw Error("Некорректное название или лимит смен");const next={id:id(),name:name.trim(),graph:W.blank()};p.shiftPlans??=[];p.shiftPlans.push(next);return switchShift(p,next.id)}
  function switchShift(p,id){if(active(p).id===id)return;const i=(p.shiftPlans||[]).findIndex(x=>x.id===id);if(i<0)throw Error("Смена не найдена");const next=p.shiftPlans[i];p.shiftPlans[i]={...active(p),graph:p.engineering||W.blank()};p.activeShift={id:next.id,name:next.name};p.engineering=next.graph;return p}
+ function proposals(g,assembly){
+ const ds=g.devices.filter(d=>A.groupFor(g,d).id===assembly),unique=type=>{const a=ds.filter(d=>d.category===type);return a.length===1?a[0]:null},out=[];
+ function pair(from,to,domain){if(!from||!to||g.links.some(l=>l.from===from.id&&l.to===to.id))return;const options=W.suggest(g,from.id,to.id).filter(c=>c.domain===domain);if(options.length!==1)return;const c=options[0];out.push({from:from.id,to:to.id,...c})}
+ const cam=unique("camera"),lens=unique("lens"),ad=unique("lensAdapter"),mon=unique("monitor"),tx=unique("tx"),rx=unique("rx");
+ if(ad){pair(cam,ad,"mechanical");pair(ad,lens,"mechanical")}else pair(cam,lens,"mechanical");
+ pair(cam,mon,"video");if(mon)pair(mon,tx,"video");else pair(cam,tx,"video");pair(tx,rx,"radio");pair(rx,unique("director"),"video");
+ pair(unique("lamp"),unique("modifier"),"mechanical");pair(unique("mic"),unique("recorder"),"audio");
+ return out
+ }
+ function profileAvailability(p,profile){const result=[];for(const s of shifts(p)){const demand=new Map();for(const r of rows(s.graph).filter(x=>x.source==="own")){const key=r.model||r.name;const q=demand.get(key)||{name:r.name,type:r.type,qty:0};q.qty+=r.qty;demand.set(key,q)}for(const [key,q] of demand){const qty=profile.gear.filter(x=>x.source==="own"&&x.type===q.type&&(x.model===q.name||x.model===key)).reduce((a,x)=>a+x.qty,0);if(q.qty>qty)result.push({shift:s.name,name:q.name,need:q.qty,stock:qty})}}return result}
  function summary(p){const total=new Map(),perShift=[];let knownCost=0,unknownRates=0;
  for(const s of shifts(p)){const local=new Map(),entries=rows(s.graph);let cost=0,missing=0;for(const r of entries){const k=r.model||r.name;const q=local.get(k)||{name:r.name,qty:0};q.qty+=r.qty;local.set(k,q);if(r.rate!==null)cost+=r.rate*r.qty;else if(r.source!=="own")missing++;}for(const [k,q] of local){const prev=total.get(k)||{name:q.name,peak:0,unitShifts:0};prev.peak=Math.max(prev.peak,q.qty);prev.unitShifts+=q.qty;total.set(k,prev)}knownCost+=cost;unknownRates+=missing;perShift.push({id:s.id,name:s.name,qty:entries.reduce((a,r)=>a+r.qty,0),assigned:entries.reduce((a,r)=>a+used(s.graph,r.id),0),cost,missing})}
  return {total:[...total.values()].sort((a,b)=>a.name.localeCompare(b.name)),perShift,knownCost,unknownRates}
  }
- return {active,shifts,rows,used,validateCart,validateProject,add,reconcile,allocate,newShift,switchShift,summary,sources};
+ return {active,shifts,rows,used,validateCart,validateProject,add,reconcile,allocate,newShift,switchShift,summary,sources,proposals,profileAvailability};
 })(typeof SetBuilderCatalog!=="undefined"?SetBuilderCatalog:require('./catalog.js'),typeof SetBuilderWorkbench!=="undefined"?SetBuilderWorkbench:require('./workbench.js'),typeof SetBuilderAssemblies!=="undefined"?SetBuilderAssemblies:require('./assemblies.js'),typeof SetBuilderPlanning!=="undefined"?SetBuilderPlanning:require('./planning.js'));
 if(typeof module!=="undefined")module.exports=SetBuilderRental;
