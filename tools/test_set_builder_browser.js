@@ -28,6 +28,7 @@ await evalJS("(()=>{const x=document.querySelector('[data-scope=catalog][data-ke
 await click('[data-action="catalog-add-assembly"][data-value="amaran-200x-s"]');
 assert(await evalJS("JSON.parse(localStorage.getItem('pobubnim-set-builder-v1')).engineering.devices.some(x=>x.model==='amaran-200x-s')"));
 await click('[data-action="wb-starter"][data-value="camera-wireless"]');
+assert(await evalJS("document.querySelectorAll(\'.engineering-canvas .wb-node\').length >= 4"));assert(await evalJS("document.querySelectorAll(\'.engineering-canvas .wb-edge\').length >= 2"));assert(await evalJS("document.querySelector(\'.wb-legend\').innerText.includes(\'Питание\')"));
 assert(await evalJS("JSON.parse(localStorage.getItem('pobubnim-set-builder-v1')).engineering.links.length===4"));
 await evalJS("(()=>{const x=document.querySelector('[data-action=wb-cable-model]');if(!x)return false;x.click();return true})()");
 assert(await evalJS("JSON.parse(localStorage.getItem('pobubnim-set-builder-v1')).engineering.links.some(x=>x.cableModel==='smallrig-2956')"));
