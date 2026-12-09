@@ -85,7 +85,7 @@ const SetBuilderWorkbench=(function createWorkbench(C,R){
   for(const d of g.devices){
    if(!d||!validId(d.id)||ds.has(d.id)||!str(d.name)||!d.name.trim()||!str(d.model,100)||!str(d.category,100)||!str(d.notes,4000)||!str(d.source,1500)||!str(d.group,100)||![d.watts,d.capacity,d.maxWatts].every(num)||!Array.isArray(d.ports)||d.ports.length>200)throw Error("Некорректный прибор");
    const ps=new Set();
-   for(const p of d.ports){if(!p||!validId(p.id)||ps.has(p.id)||!domains.includes(p.domain)||!["in","out"].includes(p.dir)||!str(p.connector,100)||!str(p.protocol,100)||!str(p.source,1500)||!["partial","user"].includes(p.evidence)||!str(p.polarity,100)||![p.minV,p.maxV,p.maxA].every(num)||p.minV!==null&&p.maxV!==null&&p.minV>p.maxV||!Array.isArray(p.formats)||p.formats.length>50||p.formats.some(x=>!str(x,100)))throw Error("Некорректный порт");ps.add(p.id)}
+   for(const p of d.ports){if(!p||!validId(p.id)||ps.has(p.id)||!domains.includes(p.domain)||!["in","out"].includes(p.dir)||!str(p.connector,100)||!str(p.protocol,100)||!str(p.source,1500)||!["partial","user"].includes(p.evidence)||!str(p.polarity,100)||![p.minV,p.maxV,p.maxA].every(num)||(p.requiredA!==undefined&&!num(p.requiredA))||p.minV!==null&&p.maxV!==null&&p.minV>p.maxV||!Array.isArray(p.formats)||p.formats.length>50||p.formats.some(x=>!str(x,100)))throw Error("Некорректный порт");ps.add(p.id)}
    ds.set(d.id,d)
   }
   const ids=new Set();
@@ -125,8 +125,20 @@ const SetBuilderWorkbench=(function createWorkbench(C,R){
     }
    }
    if(a.domain==="power"){
-    if(![a.minV,a.maxV,b.minV,b.maxV,a.maxA,b.maxA,l.cableA].every(Number.isFinite)||!a.polarity||!b.polarity)unknown.push("Не хватает напряжения по диапазону, тока или полярности");
-    else {if(a.minV<b.minV||a.maxV>b.maxV)conflicts.push("Диапазон выхода выходит за допустимый вход");if(a.maxA<b.maxA||l.cableA<b.maxA)conflicts.push("Недостаточный допустимый ток");if(a.polarity!==b.polarity)conflicts.push("Полярность не совпадает")}
+    // Each known constraint can independently disqualify an edge; incomplete evidence never certifies it.
+    const finite=Number.isFinite;
+    if(![a.minV,a.maxV,b.minV,b.maxV].every(finite))unknown.push("Не полностью указан диапазон напряжения");
+    if((finite(a.minV)&&finite(b.minV)&&a.minV<b.minV)||(finite(a.maxV)&&finite(b.maxV)&&a.maxV>b.maxV))conflicts.push("Диапазон выхода выходит за допустимый вход");
+    if(!finite(b.requiredA))unknown.push("Не указан требуемый ток потребителя; допустимый ток входа не равен потреблению");
+    if(!finite(a.maxA))unknown.push("Не указан допустимый ток выхода");
+    if(!finite(l.cableA))unknown.push("Не указан допустимый ток кабеля");
+    if(finite(b.requiredA)){
+     if(finite(a.maxA)&&a.maxA<b.requiredA)conflicts.push("Недостаточный допустимый ток выхода");
+     if(finite(l.cableA)&&l.cableA<b.requiredA)conflicts.push("Недостаточный допустимый ток кабеля");
+     if(finite(b.maxA)&&b.maxA<b.requiredA)conflicts.push("Требуемый ток превышает заявленный допустимый ток входа");
+    }
+    if(!a.polarity||!b.polarity)unknown.push("Не указана полярность обоих портов");
+    else if(a.polarity.trim().toLowerCase()!==b.polarity.trim().toLowerCase())conflicts.push("Полярность не совпадает");
     unknown.push("Проверить распиновку, пусковые токи и разрешённые производителем кабели");
    }
    if(a.domain==="mechanical"){
