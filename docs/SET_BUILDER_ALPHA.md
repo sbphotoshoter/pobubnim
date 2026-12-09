@@ -45,3 +45,6 @@ Alpha 0.10 normalization addendum: ten additional canonical reference terms for 
 
 ## Alpha 0.11 candidate — rental polish
 Adds removal of active/inactive shifts (last shift protected; active shift replacement preserves remaining graph) and source-separated procurement summary with peak, unit-shifts, allocated unit-shifts, known cost and missing rates. Automatically generated unpriced unresolved cable rows shrink to current link demand; manually sourced/priced rows retain their quantity. No booking, physical verification or overlap scheduling. Regression assertions added; CI required before merge.
+
+## Alpha 0.12 candidate — visual engineering desk
+Owner requested the visual language of the promotional carousel. Adds schematic grid, category pictograms, device IN/OUT counts, selected-device outline, domain-colored directed links and legend. Unknown and conflicting connections remain dashed; actual port IDs and evidence remain in existing link cards. Category pictograms are not manufacturer CAD, physical connector positions, dimensions or assembly certification. Existing graph data and validation unchanged. Browser assertions added; CI pending. 3D exploded views and model-specific dimensioned drawings require separately verified assets and mechanical geometry.
