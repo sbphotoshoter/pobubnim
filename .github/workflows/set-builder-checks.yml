@@ -27,6 +27,7 @@ jobs:
           node tools/test_set_builder_planning.js
           node tools/test_set_builder_passports.js
           node tools/test_set_builder_standards.js
+          node tools/test_set_builder_rental.js
       - name: Chromium smoke
         run: |
           export CHROME_BIN="$(command -v google-chrome || command -v chromium)"
