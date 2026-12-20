@@ -163,7 +163,7 @@ def search(end):
         batch = api(
             base + "/search-urls/in-search/samples", {"limit": 100, "offset": offset}
         )
-        in_search.update(urllib.parse.urlsplit(e["url"]).path for e in batch["samples"])
+        in_search.update(e["url"] for e in batch["samples"])
         if offset + 100 >= batch["count"]:
             break
     history = api(
@@ -174,8 +174,11 @@ def search(end):
             "date_to": end,
         },
     )
+    canonical = {"https://pobubnim.ru" + path for path in PATHS}
+    extra = len(in_search - canonical)
     return (
-        f"В поиске из карты сайта <b>{len(PATHS & in_search)} из {len(PATHS)}</b>\n"
+        f"В поиске из карты сайта <b>{len(canonical & in_search)} из {len(PATHS)}</b>\n"
+        + (f"Других адресов в поиске {extra}\n" if extra else "")
         + week_text(history["indicators"], end)
     )
 
