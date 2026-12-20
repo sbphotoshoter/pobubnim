@@ -30,7 +30,7 @@ with sync_playwright() as pw:
         cards = p.locator(".film[data-src]")
         assert cards.count() == 42
         errors = []
-        for i in range(42) if not mobile else [0, 1, 29, 41]:
+        for i in range(42):
             c = cards.nth(i)
             try:
                 c.evaluate("c=>c.scrollIntoView({block:'center',behavior:'instant'})")

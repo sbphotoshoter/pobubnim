@@ -88,7 +88,7 @@ h1{{margin-top:22px;font-family:'Manrope';font-size:58px;font-weight:800;letter-
     <div class="rc"><b>{num}</b><i>{numsub}</i></div>
   </div>
 </div>
-<div class="mark">ПОБУБНИМ · MONOLITHAPP.GITHUB.IO</div>
+<div class="mark">ПОБУБНИМ · POBUBNIM.RU</div>
 """
 
 
