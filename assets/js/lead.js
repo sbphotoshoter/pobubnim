@@ -75,27 +75,28 @@
     dlg = document.createElement("dialog");
     dlg.className = "lead";
     dlg.id = "lead";
+    dlg.setAttribute("aria-labelledby", "lead-title");
     dlg.innerHTML =
       '<form method="dialog" class="lead-in">' +
       /* type=button: крестик внутри формы иначе «отправлял» её, браузер проверял
          обязательное поле и не выпускал из окна (жалоба владельца 17.09) */
       '<button type="button" class="lead-close" aria-label="Закрыть">&times;</button>' +
       '<span class="label">Заявка</span>' +
-      '<h3>Опишите задачу — отвечу в тот же день</h3>' +
-      '<label>Как вас зовут<input type="text" id="lf-name" class="ym-disable-keys" autocomplete="name" placeholder="Имя"></label>' +
-      '<label>Телефон или телеграм<input type="text" id="lf-contact" class="ym-disable-keys" autocomplete="tel" placeholder="+7… или @ник" aria-required="true"></label>' +
+      '<h3 id="lead-title">Как с вами связаться?</h3>' +
+      '<label>Телефон или Telegram · обязательно<input type="text" id="lf-contact" class="ym-disable-keys" autocomplete="tel" placeholder="+7… или @ник" aria-required="true" aria-describedby="lf-status"></label>' +
+      '<label>Имя · по желанию<input type="text" id="lf-name" class="ym-disable-keys" autocomplete="name" placeholder="Имя"></label>' +
       '<input type="text" id="lf-website" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">' +
       '<label>Что нужно<select id="lf-what">' +
       WHAT.map(function (w) { return '<option>' + w + '</option>'; }).join("") +
       '</select></label>' +
-      '<label>Пара слов о задаче<textarea id="lf-desc" class="ym-disable-keys" rows="3" placeholder="' + HINT + '"></textarea></label>' +
+      '<label>О задаче · по желанию<textarea id="lf-desc" class="ym-disable-keys" rows="2" placeholder="' + HINT + '"></textarea></label>' +
       /* согласие — отдельной строкой и отдельным действием (решение владельца 17.09;
          с 01.09.2025 согласие на обработку данных оформляется отдельно от прочих
          документов). Галочка не стоит заранее: поставленная за человека — не согласие */
-      '<label class="lead-consent"><input type="checkbox" id="lf-consent">' +
+      '<label class="lead-consent"><input type="checkbox" id="lf-consent" aria-required="true" aria-describedby="lf-status">' +
       '<span>Даю <a href="/soglasie.html" target="_blank" rel="noopener">согласие на обработку персональных данных</a></span></label>' +
-      '<button type="button" class="btn btn-lamp" id="lf-send">Отправить заявку</button>' +
-      '<p class="lead-alt" id="lf-status">Заявка придёт мне мгновенно — отвечаю в тот же день. Привычнее мессенджер? Пишите напрямую: ' +
+      '<button type="submit" class="btn btn-lamp" id="lf-send">Отправить заявку</button>' +
+      '<p class="lead-alt" id="lf-status" role="status" aria-live="polite">Отвечу в тот же день. Можно написать напрямую ' +
       '<a href="' + TG + '" target="_blank" rel="noopener">@sbphotoshoter</a> или ' +
       '<a href="https://vk.ru/sbphotoshoter" target="_blank" rel="noopener">ВКонтакте</a></p>' +
       '<a class="btn btn-lamp" id="lf-tg" hidden target="_blank" rel="noopener" href="' + TG + '">Открыть телеграм с готовым текстом</a>' +
@@ -120,40 +121,63 @@
     if (!elSend.disabled) elSend.click();
   });
 
+  var initialStatus = elStatus.innerHTML;
+  var elDesc = dlg.querySelector("#lf-desc");
+  var suggested = "";
+  var pending = false;
+  var closeTimer = null;
+  var hints = {
+    "Музыкальный клип": "Ссылка на трек, дата релиза и пример клипа",
+    "Свадебное кино": "Дата свадьбы, город и площадки",
+    "Имиджевый фильм": "Что показать, кому и к какому сроку",
+    "Съёмка мероприятия": "Город, дата, время и формат события",
+    "Цветокоррекция": "Хронометраж, камера и срок сдачи"
+  };
   function hintFor() {
     var d = dlg.querySelector("#lf-desc");
-    if (d && elWhat) d.placeholder = /^(Обучение|Разбор)/.test(elWhat.value) ? HINT_EDU : HINT;
+    if (d && elWhat) d.placeholder = /^(Обучение|Разбор)/.test(elWhat.value) ? HINT_EDU : (hints[elWhat.value] || HINT);
   }
   if (elWhat) elWhat.addEventListener("change", hintFor);
 
-  function openWith(topic) {
-    if (topic && elWhat) {
-      for (var i = 0; i < elWhat.options.length; i++) {
-        if (elWhat.options[i].text === topic) { elWhat.selectedIndex = i; break; }
-      }
+  function openWith(topic, note) {
+    if (pending) {
+      if (!dlg.open) dlg.showModal();
+      return;
+    }
+    clearTimeout(closeTimer);
+    var service = document.querySelector(".svc-hero [data-lead]:not([data-lead=''])");
+    if (!topic && service) topic = service.dataset.lead;
+    if (!topic && location.pathname === "/education.html") topic = "Обучение";
+    if (topic && WHAT.includes(topic)) elWhat.value = topic;
+    else if (!elDesc.value || elDesc.value === suggested) elWhat.selectedIndex = 0;
+    // Подсказка заменяет только другую подсказку. Сохраняем набранный текст.
+    if (!elDesc.value || elDesc.value === suggested) {
+      suggested = note || "";
+      elDesc.value = suggested;
     }
     hintFor();
-    if (elTg) elTg.hidden = true;
-    if (elSend) {
-      elSend.disabled = false;
-      elSend.textContent = "Отправить заявку";
-      elSend.className = "btn btn-lamp";
-    }
+    elStatus.innerHTML = initialStatus;
+    elTg.hidden = true;
+    elSend.disabled = false;
+    elSend.textContent = "Отправить заявку";
+    elSend.className = "btn btn-lamp";
     if (!dlg.open) dlg.showModal();
+    dlg.scrollTop = 0;
   }
 
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("[data-lead]");
     if (!b) return;
     e.preventDefault();
-    openWith(b.getAttribute("data-lead"));
+    openWith(b.getAttribute("data-lead"), b.dataset.leadNote);
+    if (b.dataset.filmId && typeof ym === "function") {
+      ym(window.YM_ID || 111935483, "params", {video: {[b.dataset.filmId]: {brief: 1}}});
+    }
   });
   /* открыть окно с темой и готовым описанием — так подборщик формата (podbor.js)
      передаёт в заявку то, что человек уже выбрал, а не заставляет писать заново */
   window.pbLead = function (topic, desc) {
-    openWith(topic);
-    var d = dlg.querySelector("#lf-desc");
-    if (d && desc) d.value = desc;
+    openWith(topic, desc);
   };
   if (location.hash === "#zayavka") openWith(null);
   addEventListener("hashchange", function () { if (location.hash === "#zayavka") openWith(null); });
@@ -184,7 +208,9 @@
     try { return window.pbSource(); } catch (_) { return null; }
   }
 
-  elSend.addEventListener("click", async function () {
+  elSend.addEventListener("click", async function (event) {
+    event.preventDefault();
+    if (pending || elSend.disabled) return;
     var name = dlg.querySelector("#lf-name").value.trim();
     var contact = dlg.querySelector("#lf-contact").value.trim();
     var what = elWhat.value;
@@ -200,10 +226,16 @@
       elStatus.textContent = "Отметьте согласие на обработку данных — без него я не могу принять заявку.";
       return;
     }
+    pending = true;
     elSend.disabled = true;
+    elTg.hidden = true;
     elSend.textContent = "Отправляю…";
+    elStatus.textContent = "Жду подтверждения отправки…";
+    var controller = new AbortController();
+    var timeout = setTimeout(function () { controller.abort(); }, 18000);
     try {
       var r = await fetch(RPC, {
+        signal: controller.signal,
         method: "POST",
         headers: { apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json" },
         body: JSON.stringify({ p: {
@@ -214,13 +246,15 @@
         } }),
       });
       var res = await r.json();
-      if (!res.ok) throw new Error(res.error || "fail");
-      if (window.pbGoal) pbGoal("lead_send", { page: location.pathname });
+      if (!r.ok || !res.ok) throw new Error(res.error || "fail");
+      try { if (window.pbGoal) pbGoal("lead_send", { page: location.pathname }); } catch (_) {}
+      dlg.querySelector("form").reset();
+      suggested = "";
       dlg.dataset.sent = "1";
       quiet(30);  /* заявка у меня — подсказки месяц не нужны */
       elSend.textContent = "Заявка у меня — отвечу в тот же день";
       elStatus.textContent = "Готово. Если удобнее мессенджер — я и там на связи: @sbphotoshoter.";
-      setTimeout(function () {
+      closeTimer = setTimeout(function () {
         dlg.close();
         elSend.disabled = false;
         elSend.textContent = "Отправить заявку";
@@ -238,11 +272,21 @@
         elTg.href = TG + "?text=" + encodeURIComponent(text);
         elTg.hidden = false;
       }
-      elStatus.textContent = "Не смог отправить — связь подвела. Текст заявки уже собран: " +
-        "откройте телеграм кнопкой ниже или попробуйте ещё раз.";
+      elStatus.textContent = controller.signal.aborted
+        ? "Ответ не пришёл вовремя. Уточните в Telegram, дошла ли заявка."
+        : "Не смог отправить. Можно повторить попытку или открыть Telegram с готовым текстом.";
+      var vk = document.createElement("a");
+      vk.href = "https://vk.ru/sbphotoshoter";
+      vk.target = "_blank";
+      vk.rel = "noopener";
+      vk.textContent = "Написать во ВКонтакте";
+      elStatus.append(" ", vk);
       elSend.disabled = false;
       elSend.textContent = "Отправить ещё раз";
       elSend.className = "btn btn-ghost";
+    } finally {
+      clearTimeout(timeout);
+      pending = false;
     }
   });
 
@@ -256,6 +300,13 @@
   function tgText() {
     var p = location.pathname, h1 = document.querySelector("h1"), topic = "";
     if (h1) topic = (h1.querySelector(".label") || h1).textContent.replace(/\s+/g, " ").trim().slice(0, 80);
+    if (h1 && p.startsWith("/services/")) {
+      var serviceHeading = h1.cloneNode(true);
+      var label = serviceHeading.querySelector(".label");
+      if (label) label.remove();
+      var subject = serviceHeading.textContent.replace(/\s+/g, " ").trim();
+      if (subject && subject !== topic) topic = subject + " · " + topic;
+    }
     var hi = "Здравствуйте! ";
     if (/^\/(education\.html|uroki\/(index\.html)?)$/.test(p))
       return hi + "Хочу на обучение.\nНаправление (съёмка, монтаж в DaVinci, цвет, свет, разбор материала): \nЧто снимаю и на что: ";
@@ -362,7 +413,7 @@
   /* закрыл форму, не отправив: одна альтернатива без полей */
   var openedAt = 0;
   dlg.addEventListener("close", function () {
-    if (dlg.dataset.sent || Date.now() - openedAt < 3000 || !allowed("pb_tip_form")) return;
+    if (pending || dlg.dataset.sent || Date.now() - openedAt < 3000 || !allowed("pb_tip_form")) return;
     ssSet("pb_tip_form");
     ssSet("pb_tip");
     setTimeout(function () {

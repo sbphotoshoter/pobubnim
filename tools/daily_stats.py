@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Ежедневная сводка по сайту pobubnim.github.io в личку Савелия.
+"""Ежедневная сводка по сайту pobubnim.ru в личку Савелия.
 
 Источники: Яндекс.Метрика (счётчик 111935483) + Яндекс.Вебмастер
 (хост под рабочим аккаунтом). Только stdlib.
@@ -8,7 +8,8 @@
   C:/Users/User/.pobubnim/yandex_oauth.txt
 (токен со скоупами metrika:read + webmaster:verify + webmaster:hostinfo).
 Отправка в ТГ — через готовый бот монолита:
-  python C:/src/monolith_assistant/scripts/notify_founder.py --text-file ...
+  C:/src/monolith_assistant/scripts/notify_founder.py, метод send_message.
+Отметки об отправке — в ~/.pobubnim/daily, без текста сообщений.
 
 Запуск:
   python tools/daily_stats.py            показать сводку за вчера в консоли
@@ -18,53 +19,50 @@
 
 Планировщик Windows: задача PobubnimDailyStats, ежедневно 09:00 (--send).
 """
+
 from __future__ import annotations
 
-import io
+import argparse
+import importlib.util
+from html import escape
+import re
 import json
-import subprocess
 import sys
 import urllib.parse
 import urllib.request
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8")
+if sys.stdout and hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
+
+MSK = timezone(timedelta(hours=3))
+STATE = Path.home() / ".pobubnim" / "daily"
+PATHS = {
+    urllib.parse.urlsplit(u).path
+    for u in re.findall(
+        r"<loc>(.*?)</loc>",
+        (Path(__file__).resolve().parents[1] / "sitemap.xml").read_text("utf-8"),
+    )
+}
 
 COUNTER = 111935483
-# Вебмастер грузит новый хост не сразу: пока по pobubnim.ru данных нет, читаем
-# старое зеркало. Как только Яндекс его поднимет, сводка переедет сама —
-# руками менять ничего не придётся.
 HOST_NEW = "https:pobubnim.ru:443"
-HOST_OLD = "https:pobubnim.github.io:443"
-_host_cache = []
-
-
-def host_id(uid: int) -> str:
-    """Новый хост, если он уже загружен в Вебмастер; иначе старое зеркало."""
-    if _host_cache:
-        return _host_cache[0]
-    try:
-        api(f"https://api.webmaster.yandex.net/v4/user/{uid}/hosts/{HOST_NEW}/summary/")
-        _host_cache.append(HOST_NEW)
-    except Exception:
-        _host_cache.append(HOST_OLD)
-    return _host_cache[0]
 TOKEN_FILE = Path.home() / ".pobubnim" / "yandex_oauth.txt"
 NOTIFY = Path("C:/src/monolith_assistant/scripts/notify_founder.py")
 
 TRAFFIC_RU = {
-    "organic": "поиск", "direct": "прямые заходы", "internal": "внутренние",
-    "referral": "ссылки с сайтов", "social": "соцсети", "ad": "реклама",
-    "recommend": "рекомендательные", "messenger": "мессенджеры", "email": "почта",
-    "saved": "сохранённые страницы", "undefined": "не определён",
-}
-GOAL_RU = {
-    "lead_send": "заявка отправлена", "lead_open": "открыта форма заявки",
-    "tg_click": "клик в телеграм", "vk_click": "клик во ВКонтакте",
-    "channel_click": "переход в канал", "tool_word": "скачали Word",
-    "tool_pdf": "печать/PDF", "tool_copy": "копия документа",
-    "lesson_board": "работа с доской урока", "lesson_slider": "ползунки уроков",
+    "organic": "поиск",
+    "direct": "прямые заходы",
+    "internal": "внутренние",
+    "referral": "ссылки с сайтов",
+    "social": "соцсети",
+    "ad": "реклама",
+    "recommend": "рекомендательные",
+    "messenger": "мессенджеры",
+    "email": "почта",
+    "saved": "сохранённые страницы",
+    "undefined": "не определён",
 }
 
 
@@ -80,10 +78,12 @@ def wait_for_network(minutes: int = NET_WAIT_MIN) -> bool:
     """Ждёт, пока API Метрики начнёт отвечать. Сеть на машине падает волнами,
     и утренний запуск не должен молча пропадать из-за провала."""
     import time
+
     deadline = time.time() + minutes * 60
     probe = urllib.request.Request(
         "https://api-metrika.yandex.net/management/v1/counters?per_page=1",
-        headers={"Authorization": "OAuth " + token()})
+        headers={"Authorization": "OAuth " + token()},
+    )
     while True:
         try:
             with urllib.request.urlopen(probe, timeout=20):
@@ -111,6 +111,7 @@ def api(url: str, params: dict | None = None) -> dict:
             last = e
             if attempt < len(PAUSES):
                 import time
+
                 time.sleep(PAUSES[attempt])
     raise last  # type: ignore[misc]
 
@@ -126,208 +127,267 @@ def fmt_time(sec: float) -> str:
     return f"{sec // 60}:{sec % 60:02d}"
 
 
-def plural(n: int, forms: tuple[str, str, str]) -> str:
-    u = n % 100
-    if 10 < u < 20:
-        return forms[2]
-    u %= 10
-    return forms[0] if u == 1 else forms[1] if 1 < u < 5 else forms[2]
+def clean_path(value: str) -> str:
+    path = urllib.parse.urlsplit(value or "/").path
+    return path if path in PATHS else "другая страница"
+
+
+def week_text(indicators, end):
+    def series(field):
+        return {
+            x["date"][:10]: int(x["value"])
+            for x in indicators.get(field, [])
+            if x.get("value") is not None and x["date"][:10] <= end
+        }
+
+    shows, clicks = series("TOTAL_SHOWS"), series("TOTAL_CLICKS")
+    days = sorted(shows.keys() & clicks.keys())[-7:]
+    if not days:
+        return "Поиск · полных данных пока нет."
+    a, b = sum(shows[d] for d in days), sum(clicks[d] for d in days)
+
+    def short(d):
+        return date.fromisoformat(d).strftime("%d.%m")
+
+    return (
+        f"{short(days[0])}–{short(days[-1])} · дней с данными {len(days)}\n"
+        f"Показы {a} · клики {b} · CTR " + (f"{100 * b / a:.2f}%" if a else "—")
+    )
+
+
+def search(end):
+    uid = api("https://api.webmaster.yandex.net/v4/user")["user_id"]
+    base = f"https://api.webmaster.yandex.net/v4/user/{uid}/hosts/{HOST_NEW}"
+    in_search = set()
+    for offset in range(0, 10000, 100):
+        batch = api(
+            base + "/search-urls/in-search/samples", {"limit": 100, "offset": offset}
+        )
+        in_search.update(urllib.parse.urlsplit(e["url"]).path for e in batch["samples"])
+        if offset + 100 >= batch["count"]:
+            break
+    history = api(
+        base + "/search-queries/all/history",
+        {
+            "query_indicator": ["TOTAL_SHOWS", "TOTAL_CLICKS"],
+            "date_from": (date.fromisoformat(end) - timedelta(days=20)).isoformat(),
+            "date_to": end,
+        },
+    )
+    return (
+        f"В поиске из карты сайта <b>{len(PATHS & in_search)} из {len(PATHS)}</b>\n"
+        + week_text(history["indicators"], end)
+    )
 
 
 def collect(d1: str, d2: str, label: str) -> str:
-    lines: list[str] = []
+    def stat(metrics, **opts):
+        return metrika({"metrics": metrics, "date1": d1, "date2": d2, **opts})
 
-    # --- Метрика: общие числа ---
-    tot = metrika({
-        "metrics": "ym:s:visits,ym:s:users,ym:s:pageviews,"
-                   "ym:s:avgVisitDurationSeconds,ym:s:bounceRate",
-        "date1": d1, "date2": d2,
-    }).get("totals") or [0, 0, 0, 0, 0]
-    visits, users, views, avg, bounce = (list(tot) + [0] * 5)[:5]
-    lines.append(f"📊 <b>ПОБУБНИМ — сводка за {label}</b>")
-    lines.append("")
-    lines.append(f"Визиты: <b>{int(visits)}</b> · посетители: <b>{int(users)}</b> "
-                 f"· просмотры: <b>{int(views)}</b>")
-    lines.append(f"Время на сайте: <b>{fmt_time(avg)}</b> · отказы: {bounce:.0f}%")
+    def breakdown(dim, field, title):
+        rows = stat(field, dimensions=dim, sort="-" + field, limit=5)["data"]
+        result = ["", f"<b>{title}</b>"]
+        for row in rows:
+            val = row["dimensions"][0]
+            text = (
+                TRAFFIC_RU.get(val.get("id"), "другой источник")
+                if dim == "ym:s:trafficSource"
+                else clean_path(val.get("name"))
+            )
+            result.append(f"· {escape(text)} — {int(row['metrics'][0])}")
+        return result
 
-    if int(visits) == 0:
-        lines.append("")
-        lines.append("Пока тихо: визитов за период нет.")
-    else:
-        # --- источники ---
-        src = metrika({
-            "metrics": "ym:s:visits", "dimensions": "ym:s:trafficSource",
-            "date1": d1, "date2": d2, "sort": "-ym:s:visits", "limit": 5,
-        })["data"]
-        if src:
-            lines.append("")
-            lines.append("<b>Откуда пришли</b>")
-            for row in src:
-                sid = row["dimensions"][0].get("id", "")
-                nm = TRAFFIC_RU.get(sid, row["dimensions"][0].get("name", sid))
-                lines.append(f"· {nm} — {int(row['metrics'][0])}")
-
-        # --- топ страниц ---
-        pages = metrika({
-            "metrics": "ym:pv:pageviews", "dimensions": "ym:pv:URLPath",
-            "date1": d1, "date2": d2, "sort": "-ym:pv:pageviews", "limit": 5,
-        })["data"]
-        if pages:
-            lines.append("")
-            lines.append("<b>Топ страниц</b>")
-            for row in pages:
-                path = row["dimensions"][0]["name"] or "/"
-                lines.append(f"· {path} — {int(row['metrics'][0])}")
-
-        # --- цели: список из management API, достижения одним stat-запросом ---
+    report = stat(
+        "ym:s:visits,ym:s:users,ym:s:pageviews,ym:s:avgVisitDurationSeconds,ym:s:bounceRate"
+    )
+    visits, users, views, avg, bounce = report["totals"]
+    lines = [
+        f"📊 <b>ПОБУБНИМ · {escape(label)}</b>",
+        f"Визиты <b>{int(visits)}</b> · посетители {int(users)} · просмотры {int(views)}",
+    ]
+    if visits:
+        lines.append(f"На сайте {fmt_time(avg)} · отказы {bounce:.0f}%")
+        goal_ids = (
+            632611641,
+            601892176,
+            604632008,
+            601891988,
+            601892095,
+            601892119,
+            632597330,
+            601892126,
+        )
         try:
-            glist = api(f"https://api-metrika.yandex.net/management/v1/counter/{COUNTER}/goals").get("goals", [])
-            if glist:
-                metrics = ",".join(f"ym:s:goal{g['id']}reaches" for g in glist[:18])
-                vals = metrika({"metrics": metrics, "date1": d1, "date2": d2}).get("totals") or []
-                # одноимённые цели складываем: в кабинете есть дубль «Клик во
-                # ВКонтакте» (id 601892845), удалить его API не может (нет
-                # скоупа metrika:write) — дважды в сводке не показываем
-                merged: dict[str, int] = {}
-                for g, v in zip(glist, vals):
-                    if v:
-                        nm = GOAL_RU.get(g["name"], g["name"])
-                        merged[nm] = merged.get(nm, 0) + int(v)
-                if merged:
-                    lines.append("")
-                    lines.append("<b>Действия (цели)</b>")
-                    for nm, n in sorted(merged.items(), key=lambda x: -x[1]):
-                        lines.append(f"· {nm} — {n}")
-        except Exception:
-            pass  # цели не должны ронять сводку
-
-        # --- интерактивы: параметры визитов lesson → доска → контрол ---
+            values = stat(",".join(f"ym:s:goal{g}visits" for g in goal_ids))["totals"]
+            contact, opened, tried, sent, tg, vk, phone, channel = map(int, values)
+            lines += [
+                "",
+                "<b>Визиты с действиями</b>",
+                f"Связь любым способом <b>{contact}</b> ({100 * contact / visits:.1f}%)",
+                f"Кнопка заявки {opened} · попытка {tried} · отправлено <b>{sent}</b>",
+                f"Личка Telegram {tg} · VK {vk} · номер {phone} · канал {channel}",
+            ]
+        except (OSError, ValueError, TypeError, KeyError):
+            lines.append("Нет ответа по целям связи.")
+        for dim, field, title in (
+            ("ym:s:trafficSource", "ym:s:visits", "Источники"),
+            ("ym:s:startURLPath", "ym:s:visits", "Страницы входа"),
+            ("ym:pv:URLPath", "ym:pv:pageviews", "Просмотры страниц"),
+        ):
+            try:
+                lines += breakdown(dim, field, title)
+            except (OSError, ValueError, KeyError, TypeError):
+                lines.append(title + " · данные недоступны")
         try:
-            for metric in ("ym:s:paramsNumber", "ym:s:visits"):
-                try:
-                    rows = metrika({
-                        "metrics": metric,
-                        "dimensions": "ym:s:paramsLevel2,ym:s:paramsLevel3",
-                        "filters": "ym:s:paramsLevel1=='lesson'",
-                        "date1": d1, "date2": d2, "sort": "-" + metric, "limit": 12,
-                    })["data"]
-                    break
-                except urllib.error.HTTPError:
-                    rows = []
+            glist = api(
+                f"https://api-metrika.yandex.net/management/v1/counter/{COUNTER}/goals"
+            )["goals"]
+            other = [
+                g
+                for g in glist
+                if g["id"] not in goal_ids and not g["name"].startswith("Автоцель")
+            ]
+            hits = []
+            for ix in range(0, len(other), 18):
+                chunk = other[ix : ix + 18]
+                values = stat(",".join(f"ym:s:goal{g['id']}reaches" for g in chunk))[
+                    "totals"
+                ]
+                for goal, count in zip(chunk, values, strict=True):
+                    if count:
+                        hits.append(f"· {escape(goal['name'][:60])} — {int(count)}")
+            if hits:
+                lines += ["", "<b>Действия в инструментах и уроках</b>", *hits[:12]]
+        except (OSError, ValueError, KeyError, TypeError):
+            lines.append("Детали по инструментам недоступны.")
+        try:
+            rows = stat(
+                "ym:s:visits",
+                dimensions="ym:s:paramsLevel2,ym:s:paramsLevel3",
+                filters="ym:s:paramsLevel1=='lesson'",
+                sort="-ym:s:visits",
+                limit=4,
+            )["data"]
             if rows:
-                lines.append("")
-                lines.append("<b>Интерактивы (доска › что крутили)</b>")
+                lines += ["", "<b>Доски уроков · визиты</b>"]
                 for row in rows:
-                    board = row["dimensions"][0].get("name") or "?"
-                    ctrl = row["dimensions"][1].get("name") or "?"
-                    lines.append(f"· {board} › {ctrl} — {int(row['metrics'][0])}")
-        except Exception:
-            pass  # интерактивы не должны ронять сводку
-
-    # --- Вебмастер: индексация и поиск ---
+                    board, control = [
+                        escape((v.get("name") or "—")[:32]) for v in row["dimensions"]
+                    ]
+                    lines.append(f"· {board} › {control} — {int(row['metrics'][0])}")
+        except (OSError, ValueError, TypeError, KeyError):
+            lines.append("Детали уроков недоступны.")
+        if d2 >= "2026-12-20":
+            try:
+                rows = stat(
+                    "ym:s:visits",
+                    dimensions="ym:s:paramsLevel3",
+                    filters="ym:s:paramsLevel1=='video'",
+                )["data"]
+                video = {r["dimensions"][0]["name"]: int(r["metrics"][0]) for r in rows}
+                if video:
+                    lines += [
+                        "",
+                        "<b>Видео · визиты</b>",
+                        f"Старт {video.get('play', 0)} · половина {video.get('half', 0)} · конец {video.get('end', 0)}",
+                        f"К заявке из плеера {video.get('brief', 0)}",
+                        f"Ошибки фильмов {video.get('error', 0)} · превью {video.get('preview_error', 0)}",
+                    ]
+            except (OSError, ValueError, KeyError, TypeError):
+                lines.append("Статистика видео недоступна.")
+    lines += ["", "<b>Поиск Яндекса</b>"]
     try:
-        uid = api("https://api.webmaster.yandex.net/v4/user")["user_id"]
-        base = f"https://api.webmaster.yandex.net/v4/user/{uid}/hosts/{host_id(uid)}"
-        s = api(base + "/summary")
-        # summary пересчитывается раз в сутки и держит вчерашний ноль, когда
-        # страницы в индексе уже есть: живую цифру берём из выборки (28.08)
-        pages = s.get("searchable_pages_count", 0)
-        try:
-            fresh = api(base + "/search-urls/in-search/samples", {"limit": 1}).get("count")
-            if fresh is not None and fresh > (pages or 0):
-                pages = fresh
-        except Exception:
-            pass
-        lines.append("")
-        lines.append("<b>Поиск Яндекса</b>")
-        lines.append(f"Страниц в поиске: <b>{pages}</b> "
-                     f"· исключено: {s.get('excluded_pages_count', '?')} "
-                     f"· ИКС: {s.get('sqi', '?')}")
-        # данные по запросам приходят с лагом в несколько дней: за один вчерашний
-        # день их обычно ещё нет, поэтому берём неделю (28.08)
-        week = (date.fromisoformat(d1) - timedelta(days=6)).isoformat()
-        q = api(base + "/search-queries/popular",
-                {"order_by": "TOTAL_SHOWS",
-                 "query_indicator": ["TOTAL_SHOWS", "TOTAL_CLICKS"],
-                 "date_from": week, "date_to": d2, "limit": 100})
-        rows = q.get("queries", [])
-        shows = sum(int(r.get("indicators", {}).get("TOTAL_SHOWS", 0)) for r in rows)
-        clicks = sum(int(r.get("indicators", {}).get("TOTAL_CLICKS", 0)) for r in rows)
-        rows = rows[:5]  # суммы по всем запросам, в текст — только пятёрка
-        if rows:
-            lines.append(f"За неделю показов: {shows} · кликов: {clicks}")
-            lines.append("<b>Топ запросов за неделю</b>")
-            for r in rows:
-                ind = r.get("indicators", {})
-                lines.append(f"· «{r.get('query_text', '?')}» — "
-                             f"{int(ind.get('TOTAL_SHOWS', 0))} показов, "
-                             f"{int(ind.get('TOTAL_CLICKS', 0))} кликов")
-        else:
-            lines.append("Запросов с показами пока нет — данные Вебмастера идут с лагом в несколько дней.")
-    except urllib.error.HTTPError as e:
-        body = ""
-        try:
-            body = e.read().decode("utf-8", "replace")
-        except Exception:
-            pass
-        lines.append("")
-        if "HOST_NOT_LOADED" in body:
-            lines.append("<b>Поиск Яндекса</b>")
-            lines.append("Сайт ещё загружается в Вебмастер — данные по запросам "
-                         "и страницам в поиске появятся в ближайшие дни.")
-        else:
-            lines.append(f"Вебмастер ответил ошибкой {e.code} — загляну завтра.")
-    except Exception as e:  # сеть или что-то ещё не должно ронять сводку Метрики
-        lines.append("")
-        lines.append(f"Вебмастер недоступен ({type(e).__name__}) — данные поиска в следующей сводке.")
-
-    lines.append("")
-    lines.append('<a href="https://metrika.yandex.ru/dashboard?id=111935483">Метрика</a> · '
-                 '<a href="https://webmaster.yandex.ru/site/https:pobubnim.github.io:443/">Вебмастер</a>')
+        lines.append(search(d2))
+    except (OSError, ValueError, KeyError, TypeError):
+        lines.append("Вебмастер временно недоступен.")
+    lines += [
+        "",
+        f'<a href="https://metrika.yandex.ru/dashboard?id={COUNTER}">Метрика</a> · '
+        f'<a href="https://webmaster.yandex.ru/site/{HOST_NEW}/">Вебмастер</a> · '
+        '<a href="https://pobubnim.ru/admin.html">Заявки</a>',
+    ]
     return "\n".join(lines)
 
 
-def main() -> None:
-    args = sys.argv[1:]
-    if "--days" in args:
-        n = max(1, int(args[args.index("--days") + 1]))
-        end = date.today()
-        start = end - timedelta(days=n - 1)
-        d1, d2 = start.isoformat(), end.isoformat()
-        label = f"{n} дн.: {start:%d.%m} — {end:%d.%m.%Y}"
-    elif "--today" in args:
-        d1 = d2 = date.today().isoformat()
-        label = f"сегодня ({date.today():%d.%m})"
-    else:
-        y = date.today() - timedelta(days=1)
-        d1 = d2 = y.isoformat()
-        label = f"{y:%d.%m.%Y}"
+def deliver(text: str) -> int:
+    # Только штатный канал личной сводки. Не писать текст или конфигурацию в журнал.
+    if len(text) > 4096:
+        raise ValueError("Сводка длиннее лимита")
+    spec = importlib.util.spec_from_file_location("founder_notify", NOTIFY)
+    sender = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(sender)
+    config = json.loads(sender.CONFIG.read_text("utf-8-sig"))
+    chat = str(config.get("founder_chat_id") or sender.FOUNDER_DEFAULT)
+    if not chat.isdecimal():
+        raise ValueError("Ожидается личный чат")
+    result = sender.send_message(config["bot_token"], chat, text)
+    if result["chat"]["type"] != "private" or str(result["chat"]["id"]) != chat:
+        raise ValueError("Не совпадает получатель")
+    return int(result["message_id"])
 
-    if not wait_for_network():
-        msg = (f"📊 <b>ПОБУБНИМ — сводка за {label}</b>\n\n"
-               "Не смог собрать статистику: интернет на машине не отвечал "
-               f"{NET_WAIT_MIN} минут подряд. Цифры не потеряны — они в Метрике, "
-               "следующая сводка придёт как обычно.")
-        print(msg)
-        if "--send" in args:
-            tmp = Path(__file__).with_name("_daily_stats_msg.txt")
-            tmp.write_text(msg, encoding="utf-8")
-            subprocess.run([sys.executable, str(NOTIFY), "--text-file", str(tmp)],
-                           capture_output=True, text=True)
-            tmp.unlink(missing_ok=True)
-        sys.exit(2)
 
-    text = collect(d1, d2, label)
-    print(text)
+def log(event):
+    with (STATE / "runs.log").open("a", encoding="utf-8") as file:
+        print(datetime.now(MSK).isoformat(timespec="seconds"), event, file=file)
 
-    if "--send" in args:
-        tmp = Path(__file__).with_name("_daily_stats_msg.txt")
-        tmp.write_text(text, encoding="utf-8")
-        r = subprocess.run([sys.executable, str(NOTIFY), "--text-file", str(tmp)],
-                           capture_output=True, text=True)
-        tmp.unlink(missing_ok=True)
-        print("SENT" if r.returncode == 0 else f"SEND FAILED: {r.stdout} {r.stderr}")
-        sys.exit(r.returncode)
+
+def publish(key, make_report):
+    STATE.mkdir(parents=True, exist_ok=True)
+    receipt = STATE / (key + ".json")
+    if receipt.exists():
+        log(key + " already sent")
+        return
+    log(key + " start")
+    try:
+        text = make_report()
+        msg_id = deliver(text)
+        receipt.write_text(
+            json.dumps({"day": key, "message_id": msg_id}), encoding="utf-8"
+        )
+        log(f"{key} sent message_id={msg_id}")
+    except Exception as error:
+        log(f"{key} failed {type(error).__name__} {getattr(error, 'code', '')}")
+        raise
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--send", action="store_true")
+    period = parser.add_mutually_exclusive_group()
+    period.add_argument("--days", type=int)
+    period.add_argument("--today", action="store_true")
+    args = parser.parse_args()
+    today = datetime.now(MSK).date()
+    end = today if args.today or args.days is not None else today - timedelta(days=1)
+    start = end - timedelta(days=max(1, args.days or 1) - 1)
+    label = (
+        end.strftime("%d.%m.%Y") if start == end else f"{start:%d.%m} — {end:%d.%m.%Y}"
+    )
+
+    def make_report():
+        if not wait_for_network():
+            raise TimeoutError("Нет подключения")
+        return collect(start.isoformat(), end.isoformat(), label)
+
+    if not args.send:
+        print(make_report())
+        return
+    key = (
+        end.isoformat()
+        if not args.today and args.days is None
+        else f"manual-{start}-{end}"
+    )
+    try:
+        publish(key, make_report)
+    except Exception as error:
+        if sys.stderr:
+            print(
+                "Сбой сводки",
+                type(error).__name__,
+                getattr(error, "code", ""),
+                file=sys.stderr,
+            )
+        sys.exit(1)
 
 
 if __name__ == "__main__":

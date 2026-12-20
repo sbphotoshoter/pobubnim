@@ -63,7 +63,10 @@ def table(P):
                 f'<div class="price-top"><b>{e(it["name"])}</b><span class="price-val">{val}<small>{e(unit)}</small>{also}</span></div>'
                 f'<ul>{lis}</ul>'
                 + (f'<p class="price-drv">{e(drv)}</p>' if drv else "") +
-                f'<div class="price-act">{more}<a href="{TG}?text={quote(ask, safe="")}" target="_blank" rel="noopener">Обсудить в телеграм</a></div>'
+                f'<div class="price-act"><button type="button" class="btn btn-lamp" data-lead="{e(it["lead"])}" '
+                f'data-lead-note="Интересует услуга «{e(it["name"])}».">Оставить заявку</button>'
+                f'{more}<a href="{TG}?text={quote(ask, safe="")}" target="_blank" rel="noopener">Telegram</a>'
+                '<a href="https://vk.ru/sbphotoshoter" target="_blank" rel="noopener">ВКонтакте</a></div>'
                 '</div>')
         out.append("      </div>\n    </div>")
     return "\n".join(out) + "\n    "

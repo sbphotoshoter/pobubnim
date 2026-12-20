@@ -112,23 +112,34 @@ except Exception as e:
     check("Сайт: http отдаёт страницу", False, str(e))
     check("Сайт: http перекинут на https (Enforce HTTPS)", False, "сайт не открылся")
 
-# 4. Старый адрес отдаёт 301 на новый
-req = urllib.request.Request("https://" + OLD + "/", method="HEAD")
-
-
+# 4. Текущие адреса Pages и www должны сохранять путь при редиректе.
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, *a, **k):
         return None
 
 
-try:
-    urllib.request.build_opener(NoRedirect).open(req, timeout=20)
-    check("Старый адрес: 301 на новый", False, "редиректа нет")
-except urllib.error.HTTPError as e:
-    loc = e.headers.get("Location", "")
-    check("Старый адрес: 301 на новый", e.code == 301 and NEW in loc, f"код {e.code}, Location {loc}")
-except Exception as e:
-    check("Старый адрес: 301 на новый", False, str(e))
+def redirect(source):
+    try:
+        req = urllib.request.Request(source, method="HEAD")
+        with urllib.request.build_opener(NoRedirect).open(req, timeout=20) as r:
+            return r.status, r.url
+    except urllib.error.HTTPError as error:
+        return error.code, error.headers.get("Location", "")
+    except OSError as error:
+        return 0, str(error)
+
+
+for prefix in ("https://sbphotoshoter.github.io/pobubnim", "https://www." + NEW):
+    for suffix in ("/", "/raboty.html"):
+        code, dest = redirect(prefix + suffix)
+        check(prefix+suffix, code == 301 and dest == "https://" + NEW + suffix, f"код {code}, Location {dest}")
+
+# Исторический адрес у другого аккаунта. Контроль сохраняется отдельно.
+code, dest = redirect("https://" + OLD + "/")
+if code != 301 or dest != "https://" + NEW + "/":
+    print(f"Внимание: архивный адрес {OLD} не переадресует на сайт (HTTP {code}).")
+    if "--legacy" in sys.argv:
+        bad.append("Отсутствует редирект исторического адреса " + OLD)
 
 # 5. Ключевые файлы на новом домене
 for path, must in (("/sitemap.xml", "<loc>https://" + NEW),

@@ -85,7 +85,7 @@ def main():
                 n = int(float(v))
                 if n and n not in ok:
                     bad.append(f"{rel}: JSON-LD {k}={v} нет в прайсе")
-    r = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "build_prices.py"), "--check"],
+    r = subprocess.run([sys.executable, "-X", "utf8", os.path.join(ROOT, "tools", "build_prices.py"), "--check"],
                        capture_output=True, text=True, encoding="utf-8")
     if r.returncode:
         bad.append(r.stdout.strip() + " — запустить python tools/build_prices.py")

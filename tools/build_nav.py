@@ -154,6 +154,9 @@ def footer_html(inner: str, page_url: str) -> str:
     extra, seen = [], set()
     for a in re.finditer(r'<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', rest, re.S):
         href = abs_url(a.group(1), page_url)
+        # Старые витрины Pages закрыты. Сохраняем путь к работам через свои кейсы.
+        if href.rstrip("/") in {"https://seversvet.github.io", "https://monolithapp.github.io"}:
+            href = "/cases/seversvet.html" if "seversvet" in href else "/cases/monolith.html"
         if href in KNOWN or href in seen or not re.sub(r"<[^>]+>", "", a.group(2)).strip():
             continue
         seen.add(href)

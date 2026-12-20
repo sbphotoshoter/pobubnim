@@ -67,11 +67,11 @@ def card(f: dict, vert: bool, indent: str = "      ") -> str:
     return (
         f'{indent}<div class="film" data-src="{esc(src)}"{" data-vert" if vert else ""}'
         f'{(" data-g=" + chr(34) + esc(f["g"]) + chr(34)) if f.get("g") else ""} '
-        f'tabindex="0" role="button" aria-label="{alt}, смотреть видео">\n'
-        f'{indent}  <img loading="lazy" width="{w}" height="{h}" src="{esc(poster(f))}" alt="{alt}">\n'
+        f'tabindex="0" role="button" aria-haspopup="dialog" aria-description="Смотреть видео">\n'
+        f'{indent}  <img loading="lazy" width="{w}" height="{h}" src="{esc(poster(f))}" alt="{alt}" aria-hidden="true">\n'
         f'{indent}  <video muted loop playsinline preload="none" src="{esc(preview_base(f) + f["id"] + "-loop.mp4")}"></video>\n'
         f'{indent}  <span class="film-len">{f["len"]}</span>\n'
-        f'{indent}  <div class="film-cap"><b>{f["t"]}</b><span>{f["s"]}</span></div>\n'
+        f'{indent}  <div class="film-cap"><b>{f["t"]}</b> <span>{f["s"]}</span></div>\n'
         f"{indent}</div>"
     )
 

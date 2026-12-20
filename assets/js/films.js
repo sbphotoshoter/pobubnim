@@ -27,7 +27,30 @@
     note.hidden = false;
   });
 
-  function openPlayer(src, vert, poster) {
+  // У выбранного примера свой переход к брифу. Форма обрабатывает один обычный клик.
+  const brief = document.createElement("button");
+  brief.type = "button";
+  brief.className = "btn btn-lamp player-brief";
+  brief.textContent = "Обсудить похожую работу";
+  brief.hidden = true;
+  brief.addEventListener("click", () => { pVideo.pause(); player.close(); });
+  player.appendChild(brief);
+  const topics = {
+    reklama: "Рекламный ролик", imidzh: "Имиджевый фильм", sobytiya: "Съёмка мероприятия",
+    klipy: "Музыкальный клип", svadby: "Свадебное кино", vertikal: "Вертикальные ролики для соцсетей",
+    ai: "ИИ-ролик", event: "Съёмка мероприятия", svadba: "Свадебное кино", klip: "Музыкальный клип",
+    cvet: "Цветокоррекция"
+  };
+
+  function openPlayer(src, vert, poster, card) {
+    const title = card.querySelector(".film-cap b")?.textContent.trim();
+    const category = card.closest(".theme")?.id || (card.dataset.g || "").split(" ")[0];
+    const id = src.split("/").pop().replace(/\.mp4$/, "");
+    const topic = topics[category] || (id.startsWith("wedding-") ? topics.svadba : "");
+    brief.hidden = !window.pbLead || !title;
+    brief.dataset.lead = topic;
+    brief.dataset.filmId = id;
+    brief.dataset.leadNote = "Ориентир из портфолио — " + title + ".";
     if (vert) player.setAttribute("data-vert", ""); else player.removeAttribute("data-vert");
     /* постер карточки уже в кэше: даёт кадр и размер вместо чёрной полосы,
        пока тянется полный ролик */
@@ -97,7 +120,7 @@
       ctl.set(el, { start, stop });
       if (inView) inView.observe(el);
     }
-    const open = () => openPlayer(el.dataset.src, vert, img && (img.currentSrc || img.src));
+    const open = () => openPlayer(el.dataset.src, vert, img && (img.currentSrc || img.src), el);
     el.addEventListener("click", open);
     el.addEventListener("keydown", e => {
       if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); }

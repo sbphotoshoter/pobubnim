@@ -25,11 +25,8 @@ from pathlib import Path
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8")
 
-# см. daily_stats.py: пока Вебмастер не поднял новый хост, работаем со старым
 HOST_NEW = "https:pobubnim.ru:443"
-HOST_OLD = "https:pobubnim.github.io:443"
 SITE_NEW = "https://pobubnim.ru"
-SITE_OLD = "https://pobubnim.github.io"
 TOKEN_FILE = Path.home() / ".pobubnim" / "yandex_oauth.txt"
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -78,33 +75,33 @@ def main() -> None:
         urls = []  # заполнится после выбора хоста
 
     uid = api("https://api.webmaster.yandex.net/v4/user")["user_id"]
-    try:
-        api(f"https://api.webmaster.yandex.net/v4/user/{uid}/hosts/{HOST_NEW}/summary/")
-        host, site = HOST_NEW, SITE_NEW
-    except Exception:
-        host, site = HOST_OLD, SITE_OLD
-        print("Новый хост в Вебмастере ещё не загружен — работаем по зеркалу")
+    host, site = HOST_NEW, SITE_NEW
     if not args and "--sitemap" not in sys.argv:
         urls = [site + p for p in CORE]
+    urls = list(dict.fromkeys(urls))
+    if any(not u.startswith(site + "/") for u in urls):
+        raise SystemExit("В переобход можно отправить только адреса pobubnim.ru")
     base = f"https://api.webmaster.yandex.net/v4/user/{uid}/hosts/{host}"
     quota = api(base + "/recrawl/quota")
     left = quota.get("quota_remainder", 0)
     print(f"Квота переобхода: {left} из {quota.get('daily_quota')} на сутки")
 
     sent = skipped = 0
-    for u in urls:
+    for i, u in enumerate(urls):
         if sent >= left:
-            skipped = len(urls) - sent
+            skipped = len(urls) - i
             break
         try:
-            api(base + "/recrawl/queue", {"url": u})
+            task = api(base + "/recrawl/queue", {"url": u})
             sent += 1
-            print(f"  → {u}")
+            print(f"  → {u} · {task.get('task_id', 'отправлено')}")
         except urllib.error.HTTPError as e:
             detail = e.read().decode("utf-8", "replace")[:200]
             print(f"  ! {u} — {e.code} {detail}")
     print(f"Отправлено на переобход: {sent}"
           + (f" · не влезло в квоту: {skipped}" if skipped else ""))
+    if sent != len(urls):
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":
