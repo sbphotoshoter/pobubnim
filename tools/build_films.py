@@ -23,7 +23,7 @@ sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8")
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = json.loads((ROOT / "data" / "films.json").read_text(encoding="utf-8"))
-LIB = "https://seversvet.github.io/assets/film/"
+LIB = "https://sbphotoshoter.github.io/pobubnim-films/film/"
 
 
 def esc(s: str) -> str:
@@ -37,13 +37,16 @@ def plain(s: str) -> str:
 
 
 def poster(f: dict) -> str:
-    # обложки держим у себя: видео остаётся хотлинком на соседнюю площадку,
-    # но её падение больше не превращает портфолио в пустые плашки
+    # Все постеры и короткие превью живут на сайте.
     return f"/assets/img/{f['id']}-poster.webp" if f.get("local") else f"/assets/img/film/{f['id']}.webp"
 
 
 def base(f: dict) -> str:
     return "/assets/video/" if f.get("local") else LIB
+
+
+def preview_base(f: dict) -> str:
+    return "/assets/video/" if f.get("local") else "/assets/video/preview/"
 
 
 def iso_duration(length: str) -> str:
@@ -66,7 +69,7 @@ def card(f: dict, vert: bool, indent: str = "      ") -> str:
         f'{(" data-g=" + chr(34) + esc(f["g"]) + chr(34)) if f.get("g") else ""} '
         f'tabindex="0" role="button" aria-label="{alt}, смотреть видео">\n'
         f'{indent}  <img loading="lazy" width="{w}" height="{h}" src="{esc(poster(f))}" alt="{alt}">\n'
-        f'{indent}  <video muted loop playsinline preload="none" src="{esc(base(f) + f["id"] + "-loop.mp4")}"></video>\n'
+        f'{indent}  <video muted loop playsinline preload="none" src="{esc(preview_base(f) + f["id"] + "-loop.mp4")}"></video>\n'
         f'{indent}  <span class="film-len">{f["len"]}</span>\n'
         f'{indent}  <div class="film-cap"><b>{f["t"]}</b><span>{f["s"]}</span></div>\n'
         f"{indent}</div>"

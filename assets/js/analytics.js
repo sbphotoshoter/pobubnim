@@ -11,6 +11,8 @@ var YM_ID = 111935483;
 (function (m, e, t, r, i, k, a) {
   m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments); };
   m[i].l = 1 * new Date();
+  // Локальные проверки не должны добавлять визиты и цели владельца.
+  if (/^(localhost|127\.0\.0\.1|\[::1\]|)$/.test(location.hostname)) return;
   for (var j = 0; j < document.scripts.length; j++) {
     if (document.scripts[j].src === r) return;
   }
@@ -120,4 +122,43 @@ ym(YM_ID, "init", {
   document.addEventListener("input", function (e) {
     if (e.target.type === "range") lessonOnce("lesson_slider", rangeControl(e.target));
   }, true);
+})();
+
+/* Считаем только пользовательское воспроизведение работ. Фон, предпросмотр,
+   камера инструмента и файлы посетителя никогда не попадают в параметры. */
+(function () {
+  const sessions = new WeakMap();
+  function track(event) {
+    const v = event.target;
+    if (!(v instanceof HTMLVideoElement)) return;
+    if (v.closest(".film") && event.type === "error") {
+      const preview = v.src.match(/\/([a-z0-9_-]+)-loop\.mp4$/);
+      if (preview) ym(YM_ID, "params", { video: { [preview[1]]: { preview_error: 1 } } });
+      return;
+    }
+    if (!v.controls || v.loop) return;
+    if (!v.hasAttribute("src")) { sessions.delete(v); return; }
+    const match = v.src.match(/\/(?:film|assets\/video)\/([a-z0-9_-]+)\.mp4$/);
+    if (!match) return;
+    if (event.type === "emptied") { sessions.delete(v); return; }
+    if (!sessions.has(v)) sessions.set(v, new Set());
+    const seen = sessions.get(v);
+    function record(action) {
+      if (seen.has(action)) return;
+      seen.add(action);
+      ym(YM_ID, "params", { video: { [match[1]]: { [action]: 1 } } });
+    }
+    if (event.type === "play") record("open");
+    if (event.type === "playing") record("play");
+    if (event.type === "error") record("error");
+    if (event.type === "ended") record("end");
+    if (event.type === "timeupdate" && v.duration > 0 && !seen.has("half")) {
+      let seconds = 0;
+      for (let i = 0; i < v.played.length; i++) seconds += v.played.end(i) - v.played.start(i);
+      if (seconds >= v.duration / 2) record("half");
+    }
+  }
+  ["emptied", "play", "playing", "error", "ended", "timeupdate"].forEach(name => {
+    document.addEventListener(name, track, true);
+  });
 })();

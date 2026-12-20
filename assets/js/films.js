@@ -13,15 +13,15 @@
 
   const ready = () => player.removeAttribute("data-loading");
   ["loadeddata", "playing", "error"].forEach(n => pVideo.addEventListener(n, ready));
-  /* видео работ лежат на соседнем домене (seversvet.github.io). Если он недоступен,
+  /* При сбое загрузки
      плеер раньше просто висел с постером: показываем причину и путь написать. */
   pVideo.addEventListener("error", () => {
     let note = player.querySelector(".player-err");
     if (!note) {
       note = document.createElement("p");
       note.className = "player-err";
-      note.innerHTML = 'Видео сейчас не открывается — файл лежит на соседней площадке, бывает, что она недоступна. '
-        + '<a href="https://t.me/sbphotoshoter" target="_blank" rel="noopener">Напишите мне</a>, пришлю ссылку на работу.';
+      note.innerHTML = 'Не удалось загрузить видео. Закройте плеер и попробуйте ещё раз. '
+        + '<a href="https://t.me/sbphotoshoter" target="_blank" rel="noopener">Напишите мне</a>, пришлю ссылку на работу. Или <a href="https://vk.ru/sbphotoshoter" target="_blank" rel="noopener">свяжитесь во ВКонтакте</a>.';
       player.appendChild(note);
     }
     note.hidden = false;
@@ -35,7 +35,9 @@
     player.setAttribute("data-loading", "");
     pVideo.src = src;
     player.showModal();
-    pVideo.play().catch(() => {});
+    pVideo.play().catch(err => {
+      if (err.name === "NotAllowedError" && player.open) ready();
+    });
   }
   /* выход один на все способы закрытия — крестик, фон и Esc: иначе ролик
      остаётся присоединённым к плееру и продолжает висеть в памяти и в сети */
@@ -71,13 +73,13 @@
     const img = el.querySelector("img");
     const vert = el.hasAttribute("data-vert");
     if (img) {
-      /* обложки работ живут на соседней площадке: если она недоступна, карточка
+      /* При сбое загрузки обложки карточка
          должна остаться плашкой с названием, а не битой картинкой с alt-текстом */
       const noimg = () => el.classList.add("noimg");
       img.addEventListener("error", noimg);
       if (img.complete && img.naturalWidth === 0) noimg();
     }
-    if (v) {
+    if (v && !spare) {
       let want = false;
       const show = () => { if (want) el.classList.add("playing"); };
       const start = () => {
@@ -87,8 +89,11 @@
       };
       const stop = () => { want = false; el.classList.remove("playing"); v.pause(); };
       v.addEventListener("playing", show);
-      el.addEventListener("mouseenter", start);
-      el.addEventListener("mouseleave", stop);
+      v.addEventListener("error", stop);
+      if (!inView) {
+        el.addEventListener("mouseenter", start);
+        el.addEventListener("mouseleave", stop);
+      }
       ctl.set(el, { start, stop });
       if (inView) inView.observe(el);
     }
