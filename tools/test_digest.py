@@ -29,6 +29,19 @@ class DigestTest(unittest.TestCase):
         self.assertIn("17.12", s)
         self.assertNotIn("70", s)
 
+    def test_count_only_exact_urls(self):
+        rows = [{"url": "https://pobubnim.ru" + p} for p in ("/?nc=1", "/ceny.html")]
+        with (
+            patch.object(stats, "PATHS", {"/", "/ceny.html"}),
+            patch.object(stats, "api", side_effect=[
+                {"user_id": 1}, {"count": 2, "samples": rows}, {"indicators": {}},
+            ]),
+        ):
+            report = stats.search("2026-12-19")
+            self.assertIn("1 из 2", report)
+            self.assertIn("Других адресов в поиске 1", report)
+            self.assertNotIn("nc=", report)
+
     def test_delivery_once(self):
         with (
             tempfile.TemporaryDirectory() as folder,
