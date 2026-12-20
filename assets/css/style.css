@@ -437,7 +437,9 @@ section:last-of-type { padding-bottom: var(--gap-sec); }
 }
 .film video { opacity: 0; }
 .film.playing video { opacity: 1; }
-.film:hover img { transform: scale(1.04); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .film:hover img { transform: scale(1.04); }
+}
 
 /* обложка не пришла (площадка с медиа недоступна) — мягкая плашка вместо
    битой картинки: название и хронометраж остаются на месте */
@@ -472,7 +474,7 @@ section:last-of-type { padding-bottom: var(--gap-sec); }
   font-weight: 500;
   letter-spacing: 0.06em;
   color: var(--ink);
-  background: rgba(160, 160, 160, 0.14);
+  background: rgba(0, 0, 0, 0.64);
   backdrop-filter: blur(18px) saturate(1.3);
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.09);
 }

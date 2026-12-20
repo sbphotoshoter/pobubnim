@@ -171,8 +171,8 @@ PLAYER_PROBE = """
 
 
 
-# Отказ соседнего домена: подсовываем плееру несуществующий файл и ждём объяснение вместо
-# вечной загрузки (все ролики работ хотлинком с seversvet.github.io — единая точка отказа).
+# Ошибка файла: подсовываем плееру несуществующий файл и ждём объяснение вместо
+# вечной загрузки.
 ERR_PROBE = """(() => {
   const card = document.querySelector('.film[data-src]');
   card.dispatchEvent(new MouseEvent('click', {bubbles: true}));
