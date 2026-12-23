@@ -1,0 +1,20 @@
+name: MONOLITH site checks
+on:
+  pull_request:
+    paths:
+      - 'monolith/**'
+      - 'instrumenty/monolit-crm-dlya-videoprodakshena.html'
+      - 'sitemap.xml'
+      - 'tools/test_monolith_site.py'
+      - 'tools/audit_site.py'
+      - '.github/workflows/monolith-site-checks.yml'
+permissions:
+  contents: read
+jobs:
+  marketing:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/test_monolith_site.py
+      - run: python3 tools/audit_site.py
+      - run: python3 tools/check_prices.py

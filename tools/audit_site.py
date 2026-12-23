@@ -227,7 +227,10 @@ def main():
         for s in p.scripts:
             if "analytics.js" in s:
                 analytics_versions[s.split("analytics.js")[-1]].append(rel)
-        if not service and not any("analytics.js" in s for s in p.scripts):
+        # МОНОЛИТ имеет собственную политику: его счетчик отключён, пока нет согласования.
+        is_monolith = rel.startswith("monolith/")
+        monolith_no_tracking = is_monolith and any(s == "metrika.js" for s in p.scripts) and "var METRIKA_ID = '';" in open(os.path.join(ROOT, "monolith", "metrika.js"), encoding="utf-8").read()
+        if not service and not monolith_no_tracking and not any("analytics.js" in s for s in p.scripts):
             err(rel, "не подключён analytics.js")
 
         for ld in p.jsonld:
