@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Скачать МОНОЛИТ для Windows и Android — бесплатная бета 1.4.36</title>
+<meta name="description" content="Установщик CRM МОНОЛИТ для Windows и приложение для Android. Учёт заказов, клиентов и денег. Бесплатная бета, без рекламы, данные остаются на устройстве.">
+<meta name="theme-color" content="#08080B">
+<meta property="og:type" content="website">
+<meta property="og:title" content="МОНОЛИТ — скачать приложение">
+<meta property="og:description" content="Актуальная версия для Windows, прямая ссылка на установщик и история версий. Бесплатная бета.">
+<meta property="og:url" content="https://pobubnim.ru/monolith/download.html">
+<meta property="og:image" content="https://pobubnim.ru/monolith/assets/og.jpg">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://pobubnim.ru/monolith/assets/og.jpg">
+<style>
+  /* Дизайн-база v2: индиго × эмбер на обсидиане (DESIGN_RULES.md) */
+  :root {
+    --bg:#08080B; --bg-top:#0E0E15; --card:#0E0E15; --card-alt:#191922;
+    --accent:#6E59F0; --accent-bright:#8B78FF; --ember:#F5A623; --ember-deep:#E8890C;
+    --text:#F5F5F7; --muted:#A0A3B4; --muted2:#6B6E80;
+    --edge:rgba(255,255,255,0.08);
+    --positive:#34C77B;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { overflow-x:clip; scroll-behavior:smooth; }
+  body { background:linear-gradient(180deg, var(--bg-top) 0%, var(--bg) 40%, #060608 100%);
+         min-height:100vh; color:var(--text);
+         font-family:'Inter',-apple-system,'Segoe UI',Roboto,sans-serif;
+         line-height:1.65; padding:128px 20px 80px; -webkit-font-smoothing:antialiased; }
+  main { max-width:720px; margin:0 auto; }
+
+  /* ── Навбар (общая шапка сайта) ─────────────────────── */
+  .nav { position:fixed; top:0; left:0; right:0; z-index:50;
+         background:rgba(8,8,11,0.74); backdrop-filter:blur(14px);
+         -webkit-backdrop-filter:blur(14px);
+         border-bottom:1px solid rgba(255,255,255,0.07); }
+  .nav-wrap { max-width:1140px; margin:0 auto; padding:0 24px; height:64px;
+              display:flex; align-items:center; justify-content:space-between; }
+  .nav-logo { display:flex; align-items:center; gap:10px; color:var(--text);
+              text-decoration:none; font-weight:800; letter-spacing:1px; }
+  .nav-logo .logo-mark { width:32px; height:32px; border-radius:9px; font-size:17px; }
+  .nav-links { display:flex; align-items:center; gap:2px; }
+  .nav-links a { padding:9px 13px; border-radius:9px; font-size:15px; font-weight:500;
+                 color:var(--muted); text-decoration:none;
+                 transition:color .2s ease, background .2s ease; }
+  .nav-links a:hover { color:var(--text); background:rgba(110,89,240,0.09); }
+  .nav-links a[aria-current="page"] { color:var(--text); }
+  .nav-cta { display:inline-flex; align-items:center; min-height:40px; padding:0 18px;
+             border-radius:20px; background:var(--accent); color:#fff; font-weight:700;
+             font-size:14.5px; text-decoration:none; white-space:nowrap;
+             transition:background .2s ease, transform .2s ease; }
+  .nav-cta:hover { background:var(--accent-bright); transform:translateY(-1px); }
+  @media (max-width:760px) {
+    .nav-links .nav-opt { display:none; }
+    .nav-links a { padding:8px 10px; font-size:14px; }
+  }
+  @media (max-width:600px) { .nav-links .nav-mid { display:none; } }
+  @media (max-width:420px) { .nav-logo span { display:none; } }
+
+  .eyebrow { color:var(--muted2); font-size:12px; letter-spacing:3px;
+             text-transform:uppercase; font-weight:600; margin-bottom:10px; }
+  h1 { font-size:clamp(30px,6vw,44px); font-weight:800; letter-spacing:-1px;
+       line-height:1.12; margin-bottom:16px; }
+  .lead { color:var(--muted); font-size:17px; margin-bottom:34px; max-width:58ch; }
+  .lead strong { color:var(--text); font-weight:600; }
+
+  /* ── Карточка актуальной версии ─────────────────────── */
+  .dl-hero { position:relative; overflow:hidden;
+             background:linear-gradient(135deg, rgba(110,89,240,0.16), rgba(110,89,240,0.05));
+             border:1px solid rgba(110,89,240,0.35); border-radius:22px;
+             padding:34px 34px 30px; margin-bottom:16px; }
+  .dl-hero-glow { position:absolute; top:-140px; right:-100px; width:420px; height:360px;
+                  background:radial-gradient(closest-side, rgba(110,89,240,0.22), transparent 70%);
+                  pointer-events:none; }
+  .badge-now { display:inline-block; padding:6px 14px; border-radius:100px;
+               background:rgba(110,89,240,0.20); color:var(--accent-bright);
+               font-size:11.5px; font-weight:600; letter-spacing:.06em;
+               text-transform:uppercase; margin-bottom:16px; }
+  .dl-ver { font-size:clamp(32px,7vw,46px); font-weight:800; letter-spacing:-1.2px;
+            line-height:1.05; position:relative; }
+  .dl-ver small { font-size:0.4em; color:var(--muted); font-weight:600;
+                  letter-spacing:0; margin-left:8px; }
+  .dl-kicker { color:var(--accent-bright); font-weight:700; font-size:16px;
+               margin:6px 0 2px; }
+  .dl-feats { list-style:none; margin:20px 0 26px; display:grid; gap:11px; }
+  .dl-feats li { position:relative; padding-left:30px; color:var(--muted); font-size:15px; }
+  .dl-feats li strong { color:var(--text); font-weight:600; }
+  .dl-feats li::before { content:""; position:absolute; left:2px; top:6px;
+                         width:14px; height:14px; border-radius:50%;
+                         background:rgba(110,89,240,0.22);
+                         box-shadow:inset 0 0 0 2px var(--accent-bright); }
+  .btn-indigo { display:inline-flex; align-items:center; justify-content:center; gap:11px;
+                max-width:100%; min-height:56px; padding:14px 32px; border-radius:28px;
+                background:linear-gradient(135deg, var(--accent-bright), var(--accent));
+                color:#fff; font-weight:700; font-size:17px; text-decoration:none;
+                box-shadow:0 10px 34px rgba(110,89,240,0.32),
+                           inset 0 1px 0 rgba(255,255,255,0.22);
+                transition:transform .15s cubic-bezier(.23,1,.32,1), box-shadow .15s; }
+  .btn-indigo:hover { transform:translateY(-1px);
+                      box-shadow:0 14px 40px rgba(110,89,240,0.40),
+                                 inset 0 1px 0 rgba(255,255,255,0.22); }
+  .btn-indigo:active { transform:scale(0.99); }
+  .btn-indigo svg { flex:none; }
+  /* Две платформы = две кнопки. Windows ведёт заливкой, Android рядом контуром:
+     установщик ставится в два клика, APK сперва просит разрешение телефона. */
+  .dl-buttons { display:flex; flex-wrap:wrap; gap:12px; }
+  .btn-outline { display:inline-flex; align-items:center; justify-content:center; gap:11px;
+                 max-width:100%; min-height:56px; padding:14px 28px; border-radius:28px;
+                 border:1px solid rgba(110,89,240,0.45); background:rgba(110,89,240,0.07);
+                 color:var(--text); font-weight:600; font-size:16px; text-decoration:none;
+                 transition:border-color .15s, background .15s,
+                            transform .15s cubic-bezier(.23,1,.32,1); }
+  .btn-outline:hover { border-color:rgba(139,120,255,0.75); background:rgba(110,89,240,0.13);
+                       transform:translateY(-1px); }
+  .btn-outline:active { transform:scale(0.99); }
+  .btn-outline svg { flex:none; color:var(--accent-bright); }
+  @media (max-width:520px) { .dl-buttons { flex-direction:column; }
+                             .dl-buttons a { width:100%; } }
+  .dl-meta { margin-top:14px; color:var(--muted2); font-size:13.5px; line-height:1.7; }
+  .dl-meta b { color:var(--muted); font-weight:600; }
+
+  /* ── Карточка Android ───────────────────────────────── */
+  .card { background:var(--card); border:1px solid var(--edge);
+          border-radius:20px; padding:26px 28px; margin-bottom:16px;
+          box-shadow:inset 0 1px 0 rgba(255,255,255,0.04); }
+  .card h2 { font-size:18px; font-weight:700; letter-spacing:-0.3px; margin-bottom:8px; }
+  .card p { color:var(--muted); font-size:15px; }
+  .card .links { display:flex; flex-wrap:wrap; gap:12px; margin-top:16px; }
+  .btn-ghost { display:inline-flex; align-items:center; min-height:46px; padding:0 22px;
+               border-radius:23px; border:1px solid var(--edge); color:var(--text);
+               font-weight:600; font-size:15px; text-decoration:none;
+               transition:border-color .15s, background .15s; }
+  .btn-ghost:hover { border-color:rgba(255,255,255,0.22); background:rgba(255,255,255,0.04); }
+
+  /* ── История версий ─────────────────────────────────── */
+  .rel-title { font-size:20px; font-weight:800; letter-spacing:-0.4px;
+               margin:38px 0 18px; }
+  .rel-item { background:var(--card); border:1px solid var(--edge);
+              border-radius:16px; padding:20px 22px; margin-bottom:12px; }
+  .rel-head { display:flex; align-items:baseline; gap:12px; margin-bottom:12px;
+              flex-wrap:wrap; }
+  .rel-ver { font-weight:800; font-size:18px; letter-spacing:-0.3px; }
+  .rel-date { color:var(--muted2); font-size:13px; }
+  .rel-list { list-style:none; display:grid; gap:8px; }
+  .rel-list li { position:relative; padding-left:20px; color:var(--muted);
+                 font-size:14.5px; line-height:1.5; }
+  .rel-list li::before { content:""; position:absolute; left:2px; top:9px;
+                         width:6px; height:6px; border-radius:50%; background:var(--muted2); }
+
+  /* ── Переключалка страниц ───────────────────────────── */
+  .pager { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:48px; }
+  .pager a { display:flex; flex-direction:column; gap:5px; padding:20px 22px;
+             border:1px solid var(--edge); border-radius:18px; background:var(--card);
+             text-decoration:none;
+             transition:border-color .2s ease, background .2s ease, transform .2s ease; }
+  .pager a:hover { border-color:rgba(110,89,240,0.4); background:var(--card-alt);
+                   transform:translateY(-2px); }
+  .pager .pg-k { font-size:11.5px; font-weight:600; letter-spacing:.07em;
+                 text-transform:uppercase; color:var(--muted2); }
+  .pager .pg-t { font-weight:700; font-size:16px; color:var(--text); }
+  .pager a.next { align-items:flex-end; text-align:right; }
+  @media (max-width:560px) { .pager { grid-template-columns:1fr; }
+    .pager a.next { align-items:flex-start; text-align:left; } }
+
+  .footer { margin-top:32px; padding-top:24px; border-top:1px solid var(--edge);
+            color:var(--muted2); font-size:14px; line-height:2; }
+  .footer a { color:var(--muted); text-decoration:none; }
+  .footer a:hover { color:var(--text); }
+</style>
+  <script src="metrika.js" defer></script>
+<link rel="canonical" href="https://pobubnim.ru/monolith/download.html">
+<meta name="author" content="Савелий Бубнов">
+</head>
+<body>
+<nav class="nav" aria-label="Основная навигация">
+  <div class="nav-wrap">
+    <a class="nav-logo" href="index.html" aria-label="МОНОЛИТ — на главную">
+      <div class="logo-mark" style="background:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;">М</div>
+      <span>МОНОЛИТ</span>
+    </a>
+    <div class="nav-links" aria-label="Разделы сайта">
+      <a class="nav-opt" href="index.html">Приложение</a>
+      <a href="product.html#market-title">Модель продукта</a>
+      <a href="download.html" aria-current="page">Скачать</a>
+      <a href="/cases/monolith.html">История проекта</a>
+      <a href="product.html">Инвесторам</a>
+      <a class="nav-mid" href="https://t.me/sbphotoshoter" target="_blank" rel="noopener">Обратная связь</a>
+    </div>
+    <a class="nav-cta" href="https://t.me/monolithappru" target="_blank" rel="noopener">Канал</a>
+  </div>
+</nav>
+<main>
+
+  <p class="eyebrow">Бесплатная бета · Windows и Android</p>
+  <h1>Скачать МОНОЛИТ</h1>
+  <p class="lead"><strong>Публичная бета 1.4.36.</strong>
+  Windows-установщик и Android-файл доступны по ссылкам ниже.</p>
+
+  <div class="dl-hero">
+    <div class="dl-hero-glow" aria-hidden="true"></div>
+    <span class="badge-now">Актуальная версия</span>
+    <div class="dl-ver">1.4.36<small>beta · 27.09.2026</small></div>
+    <p class="dl-kicker">Новый каркас интерфейса: боковая панель, верхняя строка и навигатор на телефоне</p>
+    <ul class="dl-feats">
+      <li><strong>Боковая панель</strong>: разделы собраны в «Рабочее» и «Личное», поиск и команды сверху, профиль внизу</li>
+      <li><strong>Верхняя строка</strong>: раздел и фильтры слева, «Проверить», сообщения, важное и «Создать заказ» справа</li>
+      <li><strong>Телефон</strong>: новая шапка, точки страниц внизу, навигатор открывается крючком у края экрана</li>
+      <li><strong>Дальше экраны</strong>: сами разделы переходят на новый вид по одному в следующих обновлениях</li>
+    </ul>
+    <div class="dl-buttons">
+      <a class="btn-indigo" href="https://jkdrnaagjplpyhlsmxii.supabase.co/storage/v1/object/public/releases/windows/MONOLITH_Setup_1.4.36.exe" download>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+        Windows · EXE, 47 МБ
+      </a>
+      <a class="btn-outline" href="https://jkdrnaagjplpyhlsmxii.supabase.co/storage/v1/object/public/releases/android/MONOLITH_1.4.36_arm64.apk" download>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+        Android · APK, 40 МБ
+      </a>
+    </div>
+    <p class="dl-meta">
+      Windows: установщик <b>MONOLITH_Setup_1.4.36.exe</b>. При предупреждении системы безопасности проверьте происхождение файла и обратитесь к автору.<br>
+      Android: файл <b>MONOLITH_1.4.36_arm64.apk</b> для телефонов arm64 — это
+      проверьте совместимость вашего устройства перед установкой.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Android из магазина</h2>
+    <p>Проверить наличие версии приложения можно на странице магазина.</p>
+    <div class="links">
+      <a class="btn-ghost" href="https://www.rustore.ru/catalog/app/ru.monolithapp.assistant" target="_blank" rel="noopener">Открыть в RuStore&nbsp;→</a>
+      <a class="btn-ghost" href="https://t.me/sbphotoshoter" target="_blank" rel="noopener">Написать основателю · @sbphotoshoter</a>
+    </div>
+  </div>
+
+  <h2 class="rel-title" id="history">История версий</h2>
+
+  <div class="rel-item">
+    <div class="rel-head"><span class="rel-ver">1.4.35</span><span class="rel-date">27.09.2026</span></div>
+    <ul class="rel-list">
+      <li>Шифрование всегда: база на компьютере и телефоне хранится зашифрованной, ключ закрыт защищённым чипом устройства (TPM, StrongBox или TEE)</li>
+      <li>Копия под паролем: открывается на любом устройстве, даже если старое сломалось. Забытый пароль восстановить нельзя, запишите его</li>
+      <li>Меньше шума, точнее деньги: Пульс на компьютере в пять карточек, чат без конфетти, поправлены расчёты сумм и налогов</li>
+      <li>Сохранить как: на компьютере копия и выгрузка CSV сохраняются через обычное окно «Сохранить как…»</li>
+    </ul>
+  </div>
+  <div class="rel-item">
+    <div class="rel-head"><span class="rel-ver">1.4.33</span><span class="rel-date">17.09.2026</span></div>
+    <ul class="rel-list">
+      <li>Радар отвечает на заявки сам и по делу: перед ответом ИИ проверяет объявление, ищет ли автор исполнителя, нужна ли ваша услуга, подходит ли город. Отвечает и на вакансии в штат, если профиль это разрешает.</li>
+      <li>Вместо сводок и сигнала на каждый пост в Telegram приходит отчёт об отправленном ответе с текстом и причиной.</li>
+      <li>«Работа» показывает только заказы: лиды живут в Радаре и переносятся в заказ кнопкой.</li>
+    </ul>
+  </div>
+
+  <div class="rel-item">
+    <div class="rel-head"><span class="rel-ver">1.4.31</span><span class="rel-date">02.09.2026</span></div>
+    <ul class="rel-list">
+      <li>Радар сам восстанавливает связь с Telegram после обрыва у провайдера: раньше он замолкал внутри работающей программы, а кабинет писал «вход не выполнен» там, где нужен был VPN.</li>
+      <li>Лента «Рынок» не поднимает наверх мёртвые объявления: старые вакансии с порталов больше не выигрывают у свежих заявок, объявления старше 30 дней радар не берёт вовсе.</li>
+      <li>После переустановки или восстановления из копии лента ШТАБа больше не пустая — обмен перечитывается заново.</li>
+      <li>Клик по фильтрам ленты в четыре раза быстрее; одинаковые объявления схлопнуты в одну строку «×N», пост с несколькими предложениями делится на отдельные карточки.</li>
+      <li>Кабинет ШТАБа показывает состояние каналов от самого радара: ВК и почта без ключа честно помечены, строка Telegram приходит с режимом и лимитами.</li>
+      <li>Витрина ШТАБа: доступ 5 000 ₽ в год.</li>
+    </ul>
+  </div>
+
+  <div class="rel-item">
+    <div class="rel-head"><span class="rel-ver">1.4.30</span><span class="rel-date">01.09.2026</span></div>
+    <ul class="rel-list">
+      <li>Списки выбора (категория расхода и другие) снова с подложкой: пункты меню ложились поверх полей формы.</li>
+      <li>Окно не выходит за края экрана. На ноутбуках и при системном масштабе 125–200% его правый край с кнопками уезжал за кромку, а часть интерфейса была не видна.</li>
+      <li>Экран «Ассистент» на компьютере больше не разваливается при переходе в него: на время перехода в приложении жили два экземпляра экрана, и часть интерфейса могла «переехать».</li>
+      <li>Заказ создаётся без телефона и источника: ассистент называет, чего не хватает, но держат заказ только имя заказчика и сумма.</li>
+      <li>Если разбор оборвался (приложение закрыли раньше ответа), лента честно говорит об этом при следующем открытии.</li>
+    </ul>
+  </div>
+
+  <div class="rel-item">
+    <div class="rel-head"><span class="rel-ver">1.4.29</span><span class="rel-date">01.09.2026</span></div>
+    <ul class="rel-list">
+      <li>Android снова обновляется: файл на этой странице не обновлялся с 1.4.26, теперь свежая сборка есть на обеих платформах.</li>
+      <li>Резервная копия восстанавливается: у всех, у кого включено шифрование, приложение отвечало «Это не резервная копия МОНОЛИТ» на свою же вчерашнюю копию.</li>
+      <li>Если база не открывается (после переустановки Windows теряется ключ шифрования), приложение показывает причину, путь к файлу и предлагает поднять копию или начать заново — раньше оно молча висело на заставке.</li>
+      <li>Заказ, созданный на телефоне, стал полноценным: свой чат проекта, ставка налога, учёт в показателях.</li>
+      <li>Пульс, Работа, Финансы и Клиенты на компьютере переведены на общий язык витрины; «Деньги» больше не пустеют в месяц без расходов.</li>
+      <li>Личное: лента «Рынок» делится по группам, площадка подключается ссылкой, вход на площадку идёт своим окном. Радар отличает визитку исполнителя от заказа и пишет по теме объявления.</li>
+    </ul>
+  </div>
+
+  <div class="rel-item">
+
+    <div class="rel-head"><span class="rel-ver">1.4.28</span><span class="rel-date">31.08.2026</span></div>
+    <ul class="rel-list">
+      <li>Ассистент больше не молчит: вылечена ошибка, из-за которой готовый ответ не показывался на экране, а сервис разбора прогревается заранее — первый запрос идёт быстрее. Пока ассистент думает, он словами говорит, что происходит.</li>
+      <li>Всё заводится вручную: «Создать заказ» → «Заполнить вручную» (название, клиент, сумма, срок), в Клиентах — кнопка «Добавить». Ассистент остаётся главной дверью, но не единственной.</li>
+      <li>Анкета заказа понимает «телефона нет» и «не знаю откуда» — раньше переспрашивала по кругу.</li>
+      <li>Светлая тема: у карточек появились границы. Кот Лысик по умолчанию выключен — включается в Профиль → Оформление.</li>
+    </ul>
+  </div>
+
+  <div class="rel-item">
+    <div class="rel-head"><span class="rel-ver">1.4.27</span><span class="rel-date">31.08.2026</span></div>
+    <ul class="rel-list">
+      <li>Радар заказов едет в установщике: раньше сборщик приходилось поднимать отдельно, теперь он ставится вместе с приложением, стартует с Windows и обходит ленты бирж, телеграм-каналы, сообщества ВК и почту площадок сам, каждые полчаса.</li>
+      <li>Заявки с Авито приходят в ленту «Рынок»: объявление в заголовке, автор и телефон в карточке, фильтр «Авито» в подборках.</li>
+      <li>Хвосты радара зашифрованы: сессия Telegram хранится только в защищённом виде, контакты людей в журнале скрыты масками.</li>
+    </ul>
+  </div>
+
+  <div class="rel-item">
+    <div class="rel-head"><span class="rel-ver">1.4.26</span><span class="rel-date">30.08.2026</span></div>
+    <ul class="rel-list">
+      <li>Каталог источников в ШТАБе: 37 проверенных лент и телеграм-каналов подключаются одним нажатием, поиск hh собирается по профессии и городу, на каналы радар подписывается сам.</li>
+      <li>Обучалка первого захода: откуда берутся заказы и что настроить — пять шагов с живыми отметками, возврат кнопкой «Как это работает».</li>
+      <li>Свой бот уведомлений: токен и chat_id вводятся в приложении, проверяются настоящим сообщением.</li>
+    </ul>
+  </div>
+
+  <div class="rel-item">
+    <div class="rel-head"><span class="rel-ver">1.4.25</span><span class="rel-date">30.08.2026</span></div>
+    <ul class="rel-list">
+      <li>Новый раздел «ШТАБ»: радар слушает hh.ru, биржи и телеграм-чаты и складывает заказы в одну ленту прямо в приложении. Отклик уходит в один клик, лид превращается в заказ кнопкой «В работу». Доступ включается по приглашению — внутри раздела рассказ и цена.</li>
+      <li>Лента ШТАБа раскладывается по группам: съёмка, кино, монтаж, цветокоррекция, событийка, маркетплейсы, фото, SMM, сайты и боты, дизайн. Люди, предлагающие свои услуги, показываются отдельной подборкой «Кандидаты» и не путаются с заказами.</li>
+      <li>Windows-версия на этой странице теперь раздаётся напрямую с GitHub — скачивание больше не зависит от облачного хранилища.</li>
+    </ul>
+  </div>
+
+  <div class="rel-item">
+    <div class="rel-head"><span class="rel-ver">1.4.24</span><span class="rel-date">20.08.2026</span></div>
+    <ul class="rel-list">
+      <li>«Центр важного» собран заново: три колонки стали тремя вопросами — что сделать, на ком висит, что случилось. Этап заказа закрывается прямо из списка и отменяется, не открывая сам заказ.</li>
+      <li>«Сидели, но не отметили» показывает людей, а не длину списка: 21 строка свернулась в семь человек с раскрытием. Закрытые этапы оттуда пропали — раньше они там висели.</li>
+      <li>Экран «Ассистент» показывает, что ассистент сделал: журнал по дням, каждая строка ведёт в заказ или карточку клиента. Рядом — фразы с именами из вашей базы, нажатие кладёт текст в строку ввода и не уводит с экрана.</li>
+      <li>Наблюдения перестали повторять одно число дважды: долг старше 30 дней — часть просроченных обещаний, а не отдельная новость. Напоминание об оплате уходит тому, кто просрочил, а не самому крупному должнику.</li>
+      <li>Числа перестали обрываться многоточием, когда место рядом пустует: суммы на Пульсе, имя клиента, срок личного дела на компьютере и на телефоне. Подпись на графике больше не ложится поверх столбца.</li>
+      <li>Прибыль по заказу считается от гонорара, а не от бюджета клиента: на транзитных заказах она была завышена в разы.</li>
+    </ul>
+  </div>
+
+  <div class="rel-item">
+    <div class="rel-head"><span class="rel-ver">1.4.23</span><span class="rel-date">13.08.2026</span></div>
+    <ul class="rel-list">
+      <li>Раздел «Личное» собран заново. У дела появился срок — раньше дату умел проставить только ассистент, и поправить его было нечем. Дело закрывается галочкой, и это можно отменить: до сих пор закончить дело можно было, только удалив его.</li>
+      <li>Дела разложены по срокам: просрочено, сегодня, на этой неделе, дальше. Наверху экрана — то, что требует ответа сегодня, а не длина всего списка. Пустой список предлагает четыре шаблона: «Купить», «Забрать», «Записаться», «Позвонить».</li>
+      <li>«Мой ритм»: часы за четыре недели и сколько дней прошло без единой отметки. Не «отдыхал», а именно «без отметок» — приложение не знает, работали вы без учёта или отдыхали, и не выдумывает.</li>
+      <li>«Куда уходит время»: заказы с долей и настоящей ставкой часа по каждому.</li>
+      <li>В переписке рядом видно сам заказ: стадия, срок, деньги, этапы и кто на нём работает. На телефоне то же самое свёрнутой строкой под шапкой.</li>
+      <li>Долг команде разложен по заказам, выплата отмечается прямо в строке и отменяется. Ассистент считает деньги по факту: на «кто мне должен» отвечает суммой из базы, а не бюджетами заказов.</li>
+      <li>Ушедшие подрядчики больше не стоят среди работающих, отменённые заказы не числятся в работе.</li>
+    </ul>
+  </div>
+
+  <div class="rel-item">
+    <div class="rel-head"><span class="rel-ver">1.4.22</span><span class="rel-date">03.08.2026</span></div>
+    <ul class="rel-list">
+      <li>Приложение снова рассказывает о себе: «Что нового» на Пульсе показывает, что изменилось в свежей версии.</li>
+      <li>На телефоне появился блок «Ждём на счёт» — обещанные платежи с датами и суммами.</li>
+    </ul>
+  </div>
+
+  <div class="rel-item">
+    <div class="rel-head"><span class="rel-ver">1.4.21</span><span class="rel-date">01.08.2026</span></div>
+    <ul class="rel-list">
+      <li>Ассистент правит записанное, а не только заводит новое: сумму и название расхода, оплату счёта и перенос срока, часы работы («было 3 часа, а не 4»), гонорар человека на заказе, возврат заказа из корзины. Плюс поля, которые раньше правились только руками: источник лида, контакт, налог, штат против подряда.</li>
+      <li>Перед каждым действием приходит карточка и называет его словами: «Записать расход 2 000 ₽ · бензин · заказ ГазТех». Пока не нажал — в базе ничего не изменилось.</li>
+      <li>Голос на телефоне считает сам телефон: речь не уходит на сторону и не обрывается на паузах, диктовать можно длинно. Движок докачивается по требованию, приложение от этого не потяжелело.</li>
+      <li>Ответы стали быстрее: сервер прогревается при открытии ассистента, разбор команды перестал каждый раз пересчитывать одни и те же правила. Если ответ идёт дольше пяти секунд, в пузыре видно, сколько именно секунд прошло.</li>
+      <li>На компьютере появилась команда «Очистить историю ассистента» — раньше она жила только в телефонном меню.</li>
+    </ul>
+  </div>
+
+  <div class="rel-item">
+    <div class="rel-head"><span class="rel-ver">1.4.20</span><span class="rel-date">01.08.2026</span></div>
+    <ul class="rel-list">
+      <li>Android-приложение похудело вдвое: 60 МБ → 35,5 МБ. Внутри лежал движок распознавания речи, который на телефоне не запускался ни разу — он нужен только компьютеру.</li>
+      <li>Один движок базы с шифрованием на все платформы: то, что раньше стояло только в Windows-сборке, приехало в общий код.</li>
+      <li>Приложение стало замечать собственные падения — даже те, после которых оно исчезает молча.</li>
+    </ul>
+  </div>
+
+  <div class="rel-item">
+    <div class="rel-head"><span class="rel-ver">1.4.19</span><span class="rel-date">31.07.2026</span></div>
+    <ul class="rel-list">
+      <li>«Центр важного» собран в одну карточку вместо девяти коробок подряд, сроки читаются одинаково на всех экранах.</li>
+      <li>Аварийные сообщения, «эта сборка» и состояние системы появились на телефоне — раньше это видел только компьютер.</li>
+      <li>Защита данных: резервная копия Android больше не уносит базу в облако Google открытой, открытый HTTP запрещён всему приложению, ключ аккаунта не лежит в буфере обмена вечно.</li>
+      <li>Заставка на простое и замок работают и на телефоне.</li>
+    </ul>
+  </div>
+
+  <div class="rel-item">
+    <div class="rel-head"><span class="rel-ver">1.4.18</span><span class="rel-date">30.07.2026</span></div>
+    <ul class="rel-list">
+      <li>Мобильная версия пересобрана целиком на языке компьютерной: досье клиента, карточка заказа, профиль, Пульс, Работа, Деньги, Клиенты, Команда.</li>
+      <li>Учёт времени на телефоне перестал молчать: сколько наработано, за неделю, честная ставка часа, куда ушло время.</li>
+      <li>Пульс получил периоды — сегодня, неделя, месяц, полгода — и разницу с прошлым периодом.</li>
+      <li>Обучение на телефоне стало интерактивным туром по живым экранам вместо стопки текстовых карточек.</li>
+    </ul>
+  </div>
+
+  <div class="rel-item">
+    <div class="rel-head"><span class="rel-ver">1.4.17</span><span class="rel-date">28.07.2026</span></div>
+    <ul class="rel-list">
+      <li>Ассистент перестал зацикливаться: раньше, пока он собирал заказ, любой вопрос не по теме получал в ответ тот же список недостающих полей. Теперь вопрос получает нормальный ответ, а черновик ждёт данных.</li>
+      <li>Ответ разработчика приходит плашкой и строкой в «Важном» — раньше он всплывал только бейджем внутри «О приложении».</li>
+      <li>Голос на компьютере: распознавание идёт локально, текст растёт прямо по ходу речи, ничего не уходит на сторону.</li>
+      <li>Кот Лысик: маскот ходит по интерфейсу, реагирует на события дела, тап зовёт ассистента с любого экрана.</li>
+      <li>Свой центр уведомлений и напоминания: сигналы доходят, даже когда система глушит всплывающие окна.</li>
+      <li>Быстрее: Профиль открывается за секунду вместо сорока, экран входа перестал грузить процессор (98% → 24%).</li>
+    </ul>
+  </div>
+
+  <div class="rel-item">
+    <div class="rel-head"><span class="rel-ver">1.4.15</span><span class="rel-date">26.07.2026</span></div>
+    <ul class="rel-list">
+      <li>Чат с разработчиком прямо в приложении: Профиль → Поддержка. Можно приложить журнал или снимок экрана, ответ придёт в Сообщения.</li>
+      <li>Ассистент помнит, о чём шёл разговор, находит заказ и клиента по названию в любом регистре, а удаление спрашивает карточкой с кнопкой отката.</li>
+      <li>Подписки: честная лестница тарифов и открытая бета-рамка — сейчас всё бесплатно, ранним пользователям особые условия.</li>
+      <li>Документы: соглашение, политика и согласие на обработку данных читаются в приложении (Профиль → О приложении → Документы).</li>
+      <li>Клиенты: больше никаких пустых карточек из источника, удаление доступно прямо из карточки.</li>
+    </ul>
+  </div>
+
+  <div class="rel-item">
+    <div class="rel-head"><span class="rel-ver">1.4.14</span><span class="rel-date">23.07.2026</span></div>
+    <ul class="rel-list">
+      <li>Заблокированный экран ожил: знак дышит, а подсказки сами сменяются.</li>
+      <li>Заставка на простое: через пару минут без вас экран красиво засыпает и прячет данные, любое движение или клавиша будят.</li>
+      <li>Интерактивное обучение: тур проведёт по разделам и покажет, что где живёт (Профиль → Обучение).</li>
+      <li>Новый установщик — тёмный, аккуратный, ведёт за руку.</li>
+    </ul>
+  </div>
+
+  <div class="rel-item">
+    <div class="rel-head"><span class="rel-ver">1.4.13</span><span class="rel-date">23.07.2026</span></div>
+    <ul class="rel-list">
+      <li>Запуск стал мгновенным — окно открывается за секунду вместо долгого чёрного экрана.</li>
+      <li>Вход в приложение теперь плавный: верный пароль поднимает приложение анимацией, а не рывком, и так же красиво закрывает.</li>
+      <li>Починили ползунок масштаба интерфейса — на максимуме он больше не роняет «Профиль».</li>
+      <li>Компактная панель-таймер научилась привязывать время к заказу: нажми на строку под таймером и выбери, на что идёт работа.</li>
+    </ul>
+  </div>
+
+  <div class="rel-item">
+    <div class="rel-head"><span class="rel-ver">1.4.10</span><span class="rel-date">22.07.2026</span></div>
+    <ul class="rel-list">
+      <li>Крепкий вход: шифрование локальной базы прямо на устройстве, ключ в аппаратном хранилище Windows.</li>
+      <li>Вход по биометрии (Windows Hello) и автоблокировка, когда сворачиваешь окно или отходишь.</li>
+      <li>Честный экран запуска — видно, что реально включено.</li>
+    </ul>
+  </div>
+
+  <div class="rel-item">
+    <div class="rel-head"><span class="rel-ver">1.4.8</span><span class="rel-date">21.07.2026</span></div>
+    <ul class="rel-list">
+      <li>«Подрядчики»: карточки больше не наезжают друг на друга, имя и ставка читаются целиком, два действия собраны в одно меню.</li>
+      <li>Верх окна называет именно то, что открыто, а не соседний раздел, и рядом появилась кнопка «Назад».</li>
+      <li>Плотный режим: доход по месяцам собран в аккуратную таблицу.</li>
+    </ul>
+  </div>
+
+  <div class="rel-item">
+    <div class="rel-head"><span class="rel-ver">1.4.7</span><span class="rel-date">21.07.2026</span></div>
+    <ul class="rel-list">
+      <li>Тихое обновление прямо из приложения: новая версия скачивается, проверяется по контрольной сумме и ставится сама, без похода на сайт.</li>
+      <li>Экран «Новости» пересобран: аварийные сообщения и история версий приходят в одну ленту.</li>
+    </ul>
+  </div>
+
+  <div class="rel-item">
+    <div class="rel-head"><span class="rel-ver">1.4.6</span><span class="rel-date">21.07.2026</span></div>
+    <ul class="rel-list">
+      <li>Первый установщик для Windows: ставится в два клика и обновляется сам.</li>
+      <li>Команда стала расчётной: в ведомости виден долг по каждому человеку.</li>
+      <li>Ставка часа считается медианой по заказам, а не общим котлом.</li>
+    </ul>
+  </div>
+
+  <div class="rel-item">
+    <div class="rel-head"><span class="rel-ver">1.4.5</span><span class="rel-date">21.07.2026</span></div>
+    <ul class="rel-list">
+      <li>По каждому подрядчику видно, сколько начислено, выплачено и сколько вы ему должны.</li>
+      <li>Финансовая схема собрана в мастер-деталь: выбор режима и ставок слева, живой итог и сравнение налоговых режимов справа.</li>
+    </ul>
+  </div>
+
+  <div class="pager" aria-label="Дальше по сайту">
+    <a href="index.html">
+      <span class="pg-k">Назад</span>
+      <span class="pg-t">← Главная — что умеет приложение</span>
+    </a>
+    <a class="next" href="product.html">
+      <span class="pg-k">Дальше</span>
+      <span class="pg-t">Продукт и план для инвесторов →</span>
+    </a>
+  </div>
+
+  <div class="footer">
+    МОНОЛИТ — AI-оператор для вашего дела<br>
+    <a href="index.html">Главная</a> ·
+    <a href="product.html#market-title">Модель продукта</a> ·
+    <a href="download.html" aria-current="page">Скачать</a> ·
+    <a href="product.html">Инвесторам</a> ·
+
+
+    <a href="https://t.me/monolithappru" target="_blank" rel="noopener">Канал разработки</a><br>
+    © 2026 МОНОЛИТ · Основатель — Савелий Бубнов · <a href="https://t.me/sbphotoshoter" target="_blank" rel="noopener">@sbphotoshoter</a><br>
+    <span style="color:#6B6E80;font-size:13px;">Самозанятый Сальманов Артём Гранитович · ИНН 861713780411 · ХМАО-Югра, Сургутский район, п. Нижнесортымский</span>
+  </div>
+</main>
+</body>
+</html>
