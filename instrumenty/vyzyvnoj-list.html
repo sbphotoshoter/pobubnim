@@ -44,7 +44,7 @@
 ]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://pobubnim.ru/"}, {"@type": "ListItem", "position": 2, "name": "Инструменты", "item": "https://pobubnim.ru/instrumenty/"}, {"@type": "ListItem", "position": 3, "name": "Вызывной лист онлайн", "item": "https://pobubnim.ru/instrumenty/vyzyvnoj-list.html"}]}</script>
 <link rel="stylesheet" href="../assets/css/callsheet.css">
-<script src="../assets/js/analytics.js?v=4" defer></script>
+<!-- На листе с личными данными нет счётчика с записью сессии и отслеживанием адреса. -->
 </head>
 <body class="cs-page" data-draft-key="pobubnim-callsheet-v1" data-share-label="Ссылка на лист" data-draft-extra="pobubnim-callsheet-logo" data-own-undo>
 
@@ -255,14 +255,14 @@
         </div>
       </div>
       <div class="paper-opts">
-        <label class="chk"><input type="checkbox" id="f-nophones"> Версия для клиента — без телефонов группы</label>
+        <label class="chk"><input type="checkbox" id="f-nophones"> Версия для клиента — без телефонов группы (кроме выбранного контакта)</label>
         <span class="paper-links">
           <button type="button" class="lnk" id="btn-next">Следующая смена</button>
           <button type="button" class="lnk danger" id="btn-clear">Очистить лист</button>
         </span>
       </div>
       <p class="draft-note" id="draft-note" hidden>Черновик восстановлен из памяти браузера — продолжайте с того же места.</p>
-      <p class="priv">Лист сохраняется в этом браузере сам. Телефоны и адреса остаются на вашем устройстве: страница их никуда не отправляет, мессенджер и карты открываются уже у вас. В сеть уходят только координаты точки — и только по кнопке прогноза.</p>
+      <p class="priv">Лист сохраняется в этом браузере сам. Телефоны и адреса остаются в браузере до отправки. Клиентская ссылка исключает телефоны группы (кроме явно выбранного контакта) и историю рассылки. Проверьте свободный текст перед отправкой. Рабочая ссылка и резервная копия содержат все данные. Открытие полученного листа требует согласия на замену черновика. Прогноз отправляет координаты только по запросу.</p>
     </div>
   </div>
 
@@ -376,9 +376,9 @@
 <script src="../assets/js/docx.js" defer></script>
 <script src="../assets/js/sun.js" defer></script>
 <script src="../assets/js/qr.js" defer></script>
-<script src="../assets/js/share.js" defer></script>
-<script src="../assets/js/callsheet.js" defer></script>
-<script src="../assets/js/callsheet-out.js" defer></script>
+<script src="../assets/js/share.js?v=20261224" defer></script>
+<script src="../assets/js/callsheet.js?v=20261224" defer></script>
+<script src="../assets/js/callsheet-out.js?v=20261224" defer></script>
 <script src="../assets/js/nav.js" defer></script>
 <script src="/assets/js/lead.js" defer></script>
 </body>

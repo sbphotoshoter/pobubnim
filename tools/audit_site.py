@@ -230,7 +230,13 @@ def main():
         # МОНОЛИТ имеет собственную политику: его счетчик отключён, пока нет согласования.
         is_monolith = rel.startswith("monolith/")
         monolith_no_tracking = is_monolith and any(s == "metrika.js" for s in p.scripts) and "var METRIKA_ID = '';" in open(os.path.join(ROOT, "monolith", "metrika.js"), encoding="utf-8").read()
-        if not service and not monolith_no_tracking and not any("analytics.js" in s for s in p.scripts):
+        # Вызывной лист хранит персональные данные и может принимать их в URL.
+        # Здесь сознательно нет счётчика с записью сессий и трекингом hash.
+        callsheet_private = rel == "instrumenty/vyzyvnoj-list.html"
+        has_analytics = any("analytics.js" in s for s in p.scripts)
+        if callsheet_private and has_analytics:
+            err(rel, "на вызывном листе не должно быть analytics.js")
+        if not service and not monolith_no_tracking and not callsheet_private and not has_analytics:
             err(rel, "не подключён analytics.js")
 
         for ld in p.jsonld:

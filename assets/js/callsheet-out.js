@@ -277,12 +277,26 @@
     add("ЛОКАЦИИ"); add("Локация", "Адрес", "Снимаем с", "Как попасть");
     locs().forEach(function (l) { add(l.name, l.addr, l.time, l.how); });
     add();
-    add("ГРУППА"); add("Роль", "Имя", "Телефон", "Вызов", "Статус");
-    C.people("crew").forEach(function (p) { add(p.role, p.who, p.phone, p.at || (k.call ? k.call.t : ""), ST[p.st || ""]); });
+    add("ГРУППА");
+    if (S.noPhones) {
+      add("Роль", "Имя", "Вызов");
+      C.people("crew").forEach(function (p) { add(p.role, p.who, p.at || (k.call ? k.call.t : "")); });
+      var c = C.contact();
+      if (c) add("На связи", c.who, c.phone);
+    } else {
+      add("Роль", "Имя", "Телефон", "Вызов", "Статус");
+      C.people("crew").forEach(function (p) { add(p.role, p.who, p.phone, p.at || (k.call ? k.call.t : ""), ST[p.st || ""]); });
+    }
     if (S.on.cast && C.people("cast").length) {
       add();
-      add("В КАДРЕ"); add("Кто", "В кадре как", "Телефон", "Вызов", "В кадре с", "Статус");
-      C.people("cast").forEach(function (p) { add(p.who, p.part, p.phone, p.at, p.ready, ST[p.st || ""]); });
+      add("В КАДРЕ");
+      if (S.noPhones) {
+        add("Кто", "В кадре как", "Вызов", "В кадре с");
+        C.people("cast").forEach(function (p) { add(p.who, p.part, p.at, p.ready); });
+      } else {
+        add("Кто", "В кадре как", "Телефон", "Вызов", "В кадре с", "Статус");
+        C.people("cast").forEach(function (p) { add(p.who, p.part, p.phone, p.at, p.ready, ST[p.st || ""]); });
+      }
     }
     return "\ufeff" + rows.join("\r\n") + "\r\n";
   }

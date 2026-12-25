@@ -485,7 +485,7 @@
   function contact() {
     var crew = people("crew"), hit = null;
     crew.forEach(function (p) { if (!hit && S.contact && p.who === S.contact) hit = p; });
-    crew.forEach(function (p) { if (!hit && p.who && p.phone) hit = p; });
+    if (!S.noPhones) crew.forEach(function (p) { if (!hit && p.who && p.phone) hit = p; });
     return hit;
   }
 
@@ -758,11 +758,11 @@
     /* кто на связи */
     var named = people("crew").filter(function (p) { return p.who; });
     var cs = $("f-contact");
-    cs.innerHTML = '<option value="">первый в списке с телефоном</option>' + named.map(function (p) {
+    cs.innerHTML = '<option value="">' + (S.noPhones ? 'не включать контакт' : 'первый в списке с телефоном') + '</option>' + named.map(function (p) {
       return '<option value="' + esc(p.who) + '">' + esc(p.who) + (p.role ? " — " + esc(p.role) : "") + "</option>";
     }).join("");
     cs.value = named.some(function (p) { return p.who === S.contact; }) ? S.contact : "";
-    $("contact-box").hidden = named.length < 2;
+    $("contact-box").hidden = named.length < 1;
     $("starter").hidden = !isEmpty();
     $("f-nophones").checked = !!S.noPhones;
   }
@@ -915,7 +915,11 @@
     if (e.target.id === "f-hosptel") { e.target.value = fmtPhone(e.target.value); changed(); }
   });
   form.addEventListener("submit", function (e) { e.preventDefault(); });
-  $("f-nophones").addEventListener("change", function () { S.noPhones = this.checked; changed(); });
+  $("f-nophones").addEventListener("change", function () {
+    S.noPhones = this.checked;
+    $("f-contact").options[0].textContent = S.noPhones ? "не включать контакт" : "первый в списке с телефоном";
+    changed();
+  });
   $("add-sched").addEventListener("click", function () { addRow("sched"); });
   $("add-loc").addEventListener("click", function () { addRow("locs"); });
   $("add-crew").addEventListener("click", function () { addRow("crew"); });
@@ -1071,7 +1075,10 @@
     clearTimeout(timer);                       /* пустой лист в хранилище не кладём */
   }
 
+  var initialSnapshot = JSON.stringify(snapshot());
   window.PobubnimCallsheet = {
+    hasDraft: function () { return JSON.stringify(snapshot()) !== initialSnapshot; },
+    cancelPendingSave: function () { clearTimeout(timer); },
     sun: sunOfDay, key: keyTimes, state: function () { return S; }, snapshot: snapshot, restore: restore,
     people: people, contact: contact, parsePeople: parsePeople, checks: function () { return checks(sunOfDay(), keyTimes()); },
     lightNotes: function () { return lightNotes(sunOfDay(), keyTimes()); }, wxSummary: wxSummary,
